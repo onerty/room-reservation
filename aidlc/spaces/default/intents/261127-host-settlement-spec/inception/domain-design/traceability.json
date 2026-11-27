@@ -1,64 +1,386 @@
 {
   "stage": "domain-design",
-  "upstream_ids": ["FR1.1","FR1.2","FR2.1","FR2.2","FR3.1","FR3.2","FR4.1","FR4.2","FR5.1","FR6.1","FR6.2","FR7.1","FR8.1","FR8.2","FR9.1","FR9.2","FR9.3","FR10.1","FR11.1","FR11.2","FR12.1","FR12.2","FR12.3","FR13.1","FR14.1","FR14.2","FR14.3","FR14.4","FR14.5","FR15.1","FR15.2","FR15.3","FR16.1","FR16.2","FR16.3","FR16.4","FR17.1","FR17.2","FR17.3","FR17.4","FR18.1","FR18.2","FR18.3","FR18.4","FR19.1","FR19.2","FR19.3","FR19.4","FR20.1","FR20.2","FR20.3","FR21.1","FR21.2","FR21.3","FR21.4","FR22.1","FR22.2"],
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR2.1",
+    "FR2.2",
+    "FR3.1",
+    "FR3.2",
+    "FR4.1",
+    "FR4.2",
+    "FR5.1",
+    "FR6.1",
+    "FR6.2",
+    "FR7.1",
+    "FR8.1",
+    "FR8.2",
+    "FR9.1",
+    "FR9.2",
+    "FR9.3",
+    "FR10.1",
+    "FR11.1",
+    "FR11.2",
+    "FR12.1",
+    "FR12.2",
+    "FR12.3",
+    "FR13.1",
+    "FR14.1",
+    "FR14.2",
+    "FR14.3",
+    "FR14.4",
+    "FR14.5",
+    "FR15.1",
+    "FR15.2",
+    "FR15.3",
+    "FR16.1",
+    "FR16.2",
+    "FR16.3",
+    "FR16.4",
+    "FR17.1",
+    "FR17.2",
+    "FR17.3",
+    "FR17.4",
+    "FR18.1",
+    "FR18.2",
+    "FR18.3",
+    "FR18.4",
+    "FR19.1",
+    "FR19.2",
+    "FR19.3",
+    "FR19.4",
+    "FR20.1",
+    "FR20.2",
+    "FR20.3",
+    "FR21.1",
+    "FR21.2",
+    "FR21.3",
+    "FR21.4",
+    "FR22.1",
+    "FR22.2",
+    "FR11.3",
+    "FR18.5",
+    "FR19.5",
+    "FR23.1",
+    "FR23.2",
+    "FR23.3"
+  ],
   "coverage": [
-    { "id": "FR1.1", "status": "OK", "target": "Payment" },
-    { "id": "FR1.2", "status": "OK", "target": "Payment" },
-    { "id": "FR2.1", "status": "OK", "target": "PaymentCancel" },
-    { "id": "FR2.2", "status": "OK", "target": "PaymentCancel" },
-    { "id": "FR3.1", "status": "OK", "target": "Reservation" },
-    { "id": "FR3.2", "status": "OK", "target": "Reservation" },
-    { "id": "FR4.1", "status": "OK", "target": "SettlementEvent" },
-    { "id": "FR4.2", "status": "OK", "target": "Payment" },
-    { "id": "FR5.1", "status": "OK", "target": "Reservation" },
-    { "id": "FR6.1", "status": "OK", "target": "PaymentAttempt" },
-    { "id": "FR6.2", "status": "OK", "target": "Payment" },
-    { "id": "FR7.1", "status": "OK", "target": "IdentityAccess" },
-    { "id": "FR8.1", "status": "OK", "target": "Inventory" },
-    { "id": "FR8.2", "status": "OK", "target": "RoomTypeStock" },
-    { "id": "FR9.1", "status": "OK", "target": "ReservationExpiry" },
-    { "id": "FR9.2", "status": "OK", "target": "ReservationExpiry" },
-    { "id": "FR9.3", "status": "OK", "target": "ReservationExpiry" },
-    { "id": "FR10.1", "status": "N/A", "target": "횡단 관심사: 특정 컴포넌트가 아니라 스키마 관리 방식이며 decisions.md ADR-009에서 결정함" },
-    { "id": "FR11.1", "status": "OK", "target": "HostCredential" },
-    { "id": "FR11.2", "status": "OK", "target": "AdminUser" },
-    { "id": "FR12.1", "status": "OK", "target": "CommissionRateVersion" },
-    { "id": "FR12.2", "status": "OK", "target": "CommissionPolicy" },
-    { "id": "FR12.3", "status": "OK", "target": "CommissionPolicy" },
-    { "id": "FR13.1", "status": "OK", "target": "SourceTransaction" },
-    { "id": "FR14.1", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR14.2", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR14.3", "status": "OK", "target": "SettlementLineItem" },
-    { "id": "FR14.4", "status": "OK", "target": "SourceTransactionIngestion" },
-    { "id": "FR14.5", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR15.1", "status": "OK", "target": "SettlementLineItem" },
-    { "id": "FR15.2", "status": "OK", "target": "SettlementLineItem" },
-    { "id": "FR15.3", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR16.1", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR16.2", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR16.3", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR16.4", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR17.1", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR17.2", "status": "OK", "target": "SettlementAdjustment" },
-    { "id": "FR17.3", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR17.4", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR18.1", "status": "OK", "target": "SettlementAdjustment" },
-    { "id": "FR18.2", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR18.3", "status": "OK", "target": "SettlementAdjustment" },
-    { "id": "FR18.4", "status": "OK", "target": "SettlementAdjustment" },
-    { "id": "FR19.1", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR19.2", "status": "OK", "target": "PayoutRecord" },
-    { "id": "FR19.3", "status": "OK", "target": "StatementStatusHistory" },
-    { "id": "FR19.4", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR20.1", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR20.2", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR20.3", "status": "OK", "target": "SettlementStatement" },
-    { "id": "FR21.1", "status": "OK", "target": "Dispute" },
-    { "id": "FR21.2", "status": "OK", "target": "SettlementDispute" },
-    { "id": "FR21.3", "status": "OK", "target": "SettlementDispute" },
-    { "id": "FR21.4", "status": "OK", "target": "Dispute" },
-    { "id": "FR22.1", "status": "OK", "target": "SettlementLineItem" },
-    { "id": "FR22.2", "status": "OK", "target": "SettlementStatement" }
+    {
+      "id": "FR1.1",
+      "status": "OK",
+      "target": "Payment"
+    },
+    {
+      "id": "FR1.2",
+      "status": "OK",
+      "target": "Payment"
+    },
+    {
+      "id": "FR2.1",
+      "status": "OK",
+      "target": "PaymentCancel"
+    },
+    {
+      "id": "FR2.2",
+      "status": "OK",
+      "target": "PaymentCancel"
+    },
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "Reservation"
+    },
+    {
+      "id": "FR3.2",
+      "status": "OK",
+      "target": "Reservation"
+    },
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "SettlementEvent"
+    },
+    {
+      "id": "FR4.2",
+      "status": "OK",
+      "target": "Payment"
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "Reservation"
+    },
+    {
+      "id": "FR6.1",
+      "status": "OK",
+      "target": "PaymentAttempt"
+    },
+    {
+      "id": "FR6.2",
+      "status": "OK",
+      "target": "Payment"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "IdentityAccess"
+    },
+    {
+      "id": "FR8.1",
+      "status": "OK",
+      "target": "Inventory"
+    },
+    {
+      "id": "FR8.2",
+      "status": "OK",
+      "target": "RoomTypeStock"
+    },
+    {
+      "id": "FR9.1",
+      "status": "OK",
+      "target": "ReservationExpiry"
+    },
+    {
+      "id": "FR9.2",
+      "status": "OK",
+      "target": "ReservationExpiry"
+    },
+    {
+      "id": "FR9.3",
+      "status": "OK",
+      "target": "ReservationExpiry"
+    },
+    {
+      "id": "FR10.1",
+      "status": "N/A",
+      "target": "횡단 관심사: 특정 컴포넌트가 아니라 스키마 관리 방식이며 decisions.md ADR-009에서 결정함"
+    },
+    {
+      "id": "FR11.1",
+      "status": "OK",
+      "target": "HostCredential"
+    },
+    {
+      "id": "FR11.2",
+      "status": "OK",
+      "target": "AdminUser"
+    },
+    {
+      "id": "FR12.1",
+      "status": "OK",
+      "target": "CommissionRateVersion"
+    },
+    {
+      "id": "FR12.2",
+      "status": "OK",
+      "target": "CommissionPolicy"
+    },
+    {
+      "id": "FR12.3",
+      "status": "OK",
+      "target": "CommissionPolicy"
+    },
+    {
+      "id": "FR13.1",
+      "status": "OK",
+      "target": "SourceTransaction"
+    },
+    {
+      "id": "FR14.1",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR14.2",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR14.3",
+      "status": "OK",
+      "target": "SettlementLineItem"
+    },
+    {
+      "id": "FR14.4",
+      "status": "OK",
+      "target": "SourceTransactionIngestion"
+    },
+    {
+      "id": "FR14.5",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR15.1",
+      "status": "OK",
+      "target": "SettlementLineItem"
+    },
+    {
+      "id": "FR15.2",
+      "status": "OK",
+      "target": "SettlementLineItem"
+    },
+    {
+      "id": "FR15.3",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR16.1",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR16.2",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR16.3",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR16.4",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR17.1",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR17.2",
+      "status": "OK",
+      "target": "SettlementAdjustment"
+    },
+    {
+      "id": "FR17.3",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR17.4",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR18.1",
+      "status": "OK",
+      "target": "SettlementAdjustment"
+    },
+    {
+      "id": "FR18.2",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR18.3",
+      "status": "OK",
+      "target": "SettlementAdjustment"
+    },
+    {
+      "id": "FR18.4",
+      "status": "OK",
+      "target": "SettlementAdjustment"
+    },
+    {
+      "id": "FR19.1",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR19.2",
+      "status": "OK",
+      "target": "PayoutRecord"
+    },
+    {
+      "id": "FR19.3",
+      "status": "OK",
+      "target": "StatementStatusHistory"
+    },
+    {
+      "id": "FR19.4",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR20.1",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR20.2",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR20.3",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR21.1",
+      "status": "OK",
+      "target": "Dispute"
+    },
+    {
+      "id": "FR21.2",
+      "status": "OK",
+      "target": "SettlementDispute"
+    },
+    {
+      "id": "FR21.3",
+      "status": "OK",
+      "target": "SettlementDispute"
+    },
+    {
+      "id": "FR21.4",
+      "status": "OK",
+      "target": "Dispute"
+    },
+    {
+      "id": "FR22.1",
+      "status": "OK",
+      "target": "SourceRefund"
+    },
+    {
+      "id": "FR22.2",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR11.3",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR18.5",
+      "status": "OK",
+      "target": "CarryoverAdjustment"
+    },
+    {
+      "id": "FR19.5",
+      "status": "OK",
+      "target": "PayoutRecord"
+    },
+    {
+      "id": "FR23.1",
+      "status": "OK",
+      "target": "SettlementStatement"
+    },
+    {
+      "id": "FR23.2",
+      "status": "OK",
+      "target": "SettlementBackfill"
+    },
+    {
+      "id": "FR23.3",
+      "status": "OK",
+      "target": "AttributionReview"
+    }
   ],
   "reverse": []
 }

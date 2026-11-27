@@ -68,3 +68,5 @@
 
 <!-- Project-specific corrections from human feedback. -->
 <!-- Format: NEVER/ALWAYS [behavior] (learned [date]) -->
+- 설계 문서에는 현 단계에서 확정한 도메인 정책과 후속 단계(Contract/Functional Design 등)에서 정할 구현 사항을 구분해 적는다. (learned 2026-11-27) <!-- cid:261127-host-settlement-spec:domain-design:e98e9ed2f9e71f470a9a329518601b86d9f8bd98edd9080c2bb4f849d0fc37b0 -->
+- 사이드 프로젝트 규모에 맞춰 진행한다: 기존 요구사항과 범위를 유지하고, 데이터 정합성이나 금전적 손실에 직접 영향을 주는 중대한 정책만 질문한다. 바꾸기 쉬운 정책과 세부 구현은 합리적 기본값으로 정하고 근거만 남기며, 범위 밖 예외를 가정해 요구사항을 늘리지 않는다. 문서 작성과 반복 검토·승인은 최소화하고, 구현하며 검증할 수 있는 사항은 개발 단계로 넘긴다. 구현을 막는 중대한 문제가 없으면 추가 질문 없이 다음 단계로 진행한다. (learned 2026-11-27) <!-- cid:261127-host-settlement-spec:domain-design:7d1812315f30024a7d656b51236b4f6263521b0fbb5ac9e3632e4e0e2fff8a72 -->
