@@ -19,7 +19,7 @@
 | ADR-013 | 기존 데이터 초기 반영과 귀속 확인 | Accepted | 리뷰 R-04, Q11, Q12, FR23 |
 | ADR-014 | 정산서의 트랜잭션 소유, 부호 기반 상태, 이월 조정 | Accepted | 리뷰 R-06, Q13~Q16, FR18.2, FR18.5, FR19 |
 
-> Contract Design 필수 결정 사항(리뷰 R-03): 아웃박스 사건 순번의 누락 방지와 빈틈 감지 방식(ADR-003). 이 결정 없이 Contract Design을 승인하지 않습니다.
+> Contract Design 필수 결정 사항: (1) 아웃박스 사건 순번의 누락 방지와 빈틈 감지 방식(ADR-003, Domain Design 리뷰 R-03). (2) 초기 반영 사건의 "확인 필요" 표시와 귀속 미확정 상태 형식(ADR-013, Units Generation 리뷰 R-02). 이 결정 없이 Contract Design을 승인하지 않습니다.
 
 ---
 

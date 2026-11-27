@@ -23,8 +23,8 @@
 - **Review Override**: adversarial
 - **Guard Policy**: off (from scope bugfix)
 - **Sensors**: on (from scope bugfix)
-- **Learnings**: on (set by you)
-- **Summary Confirmation**: on (set by you)
+- **Learnings**: off (set by you)
+- **Summary Confirmation**: off (set by you)
 - **Plan Approval**: on (from scope bugfix)
 - **Collaborators**: off (from scope bugfix)
 
@@ -36,8 +36,8 @@
 
 ## Execution Plan Summary
 - **Total Stages**: 12
-- **Completed**: 9
-- **In Progress**: units-generation
+- **Completed**: 10
+- **In Progress**: contract-design
 
 ## Runtime State
 - **Revision Count**: 1
@@ -75,8 +75,8 @@
 - [ ] user-stories — SKIP
 - [ ] refined-mockups — SKIP
 - [x] domain-design — EXECUTE
-- [-] units-generation — EXECUTE
-- [ ] contract-design — EXECUTE
+- [x] units-generation — EXECUTE
+- [-] contract-design — EXECUTE
 - [ ] delivery-planning — EXECUTE
 
 ### CONSTRUCTION PHASE
@@ -99,12 +99,12 @@
 
 ## Current Status
 - **Lifecycle Phase**: INCEPTION
-- **Current Stage**: units-generation
-- **Next Stage**: contract-design
+- **Current Stage**: contract-design
+- **Next Stage**: delivery-planning
 - **Status**: Running
-- **Last Updated**: 2026-11-27T12:39:51Z
+- **Last Updated**: 2026-11-27T12:46:23Z
 
 ## Session Resume Point
-- **Last Completed Stage**: domain-design
-- **Next Action**: Execute Units Generation
+- **Last Completed Stage**: units-generation
+- **Next Action**: Execute Contract Design
 - **Pending Artifacts**: none

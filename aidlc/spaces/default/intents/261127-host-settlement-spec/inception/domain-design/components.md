@@ -121,8 +121,6 @@ components:
         interaction: "[런타임 호출] 호스트 계정을 Host와 연결"
         style: sync
     dependents:
-      - component: Reservation
-        interaction: "[런타임 호출] 예약 생성 요청자 본인 확인"
       - component: Payment
         interaction: "[런타임 호출] 결제·취소 요청자 본인 확인 (FR7)"
       - component: CommissionPolicy
@@ -176,9 +174,6 @@ components:
         style: sync
       - component: AccommodationCatalog
         interaction: "[런타임 호출] 숙소 ID와 호스트 ID 스냅샷 조회"
-        style: sync
-      - component: IdentityAccess
-        interaction: "[런타임 호출] 요청 고객 확인"
         style: sync
       - component: SettlementOutbox
         interaction: "[런타임 호출] 상태 변경 사건 기록 (같은 트랜잭션)"
@@ -667,7 +662,6 @@ flowchart LR
     IA -->|"호스트 계정 연결"| AC
     RES -->|"객실 점유"| INV
     RES -->|"귀속 스냅샷"| AC
-    RES -->|"고객 확인"| IA
     RES -->|"사건 기록"| OB
     PAY -->|"상태 전이"| RES
     PAY -->|"재고 복구"| INV
@@ -711,8 +705,8 @@ flowchart LR
 |---|---|---|---|---|
 | AccommodationCatalog | 호스트·숙소·객실타입 소유 관계 | - | Reservation, IdentityAccess, SettlementBackfill | Host, Accommodation, RoomType, ActualRoom |
 | Inventory | 날짜별 객실·재고 점유·복구 | - | Reservation, Payment, ReservationExpiry | Room, RoomTypeStock |
-| IdentityAccess | 고객·호스트·관리자 인증, 토큰 계약 정의 | AccommodationCatalog | Reservation, Payment (런타임), CommissionPolicy, SourceTransactionIngestion, SettlementStatement, PayoutRecord, SettlementDispute (토큰 계약) | User, HostCredential, AdminUser |
-| Reservation | 예약 상태, 취소 유형, 귀속 고정 | Inventory, AccommodationCatalog, IdentityAccess, SettlementOutbox | Payment, ReservationExpiry, SettlementBackfill | Reservation |
+| IdentityAccess | 고객·호스트·관리자 인증, 토큰 계약 정의 | AccommodationCatalog | Payment (런타임), CommissionPolicy, SourceTransactionIngestion, SettlementStatement, PayoutRecord, SettlementDispute (토큰 계약) | User, HostCredential, AdminUser |
+| Reservation | 예약 상태, 취소 유형, 귀속 고정 | Inventory, AccommodationCatalog, SettlementOutbox | Payment, ReservationExpiry, SettlementBackfill | Reservation |
 | Payment | 결제 시도·확정 결제·환불 기록 | Reservation, Inventory, IdentityAccess, SettlementOutbox | SettlementBackfill | Payment, PaymentAttempt, PaymentCancel |
 | ReservationExpiry | 5분 주기 미결제 만료 | Reservation, Inventory, SettlementOutbox | - | - |
 | SettlementBackfill | 기존 데이터 초기 반영(일회성), 복원 불확실 표시 | Reservation, Payment, AccommodationCatalog, SettlementOutbox | - | - |
@@ -832,7 +826,7 @@ stateDiagram-v2
 | 확정 정책 | 초기 반영 범위 | 운영 시작 월 이후 체크아웃하는 예약만 대상이다. 복원이 불확실하면 귀속 확인 목록으로 보내고 관리자가 지정한다. 현재 코드에는 숙소 소유를 바꾸는 경로가 없어 대부분 복원할 수 있을 것으로 보지만, 이력으로 증명할 수 없는 경우는 확인 대상으로 둔다. | FR23, ADR-013 |
 | 확정 정책 | 트랜잭션 소유 | 정산서 변경(조정, 상태 전이, 완료 기록)은 SettlementStatement가 정산서 단위 트랜잭션으로 소유한다. | ADR-014 |
 | Contract Design | 아웃박스 누락 방지(필수) | 순번 발급 방식과 늦게 커밋된 사건이 소비자에게 보이도록 보장하는 방식, 순번 빈틈 감지·재확인 방법 | ADR-003, NFR7 |
-| Contract Design | 사건 형식 | 사건 유형 목록, 필드, 초기 반영 사건의 귀속 상태 표시 형식, 버전 정책 | ADR-003 |
+| Contract Design | 사건 형식 (필수) | 사건 유형 목록, 필드, 버전 정책, 초기 반영 사건의 "확인 필요" 표시와 귀속 미확정 상태 형식(SettlementBackfill이 기록하고 SourceTransactionIngestion이 귀속 확인 목록으로 받음) | ADR-003, ADR-013 |
 | Contract Design | 토큰 계약 | 서명 방식(대칭·비대칭), 클레임, 만료 시간, 키 교체 절차 | ADR-005 |
 | Contract Design | 정산 API | 관리자·운영자 API 경로, 요청·응답, 오류 코드 | FR17, FR19~FR21 |
 | Functional Design | 확정 시 미반영 사건 처리 | 확정을 막을지, 경고만 할지 | NFR7, 요구사항 리뷰 R-02 |
