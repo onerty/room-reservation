@@ -4555,3 +4555,492 @@
 **Stage**: units-generation
 
 ---
+
+## Artifact Created
+**Timestamp**: 2026-11-27T12:48:39Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:48:49Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/domain-design/decisions.md
+**Context**: inception > domain-design > decisions.md
+**Summary Authorization Id**: 6de5b93f35347f531de344bead2b253ffe64a88ab255e1c5e0442aaa88445d65
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-27T12:48:51Z
+**Event**: SENSOR_FIRED
+**Fire id**: cdebbe90
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-27T12:48:51Z
+**Event**: SENSOR_PASSED
+**Fire id**: cdebbe90
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Duration ms**: 299
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-27T12:48:51Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7f241024
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-27T12:48:52Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7f241024
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Duration ms**: 246
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-27T12:48:52Z
+**Event**: REVIEW_REQUESTED
+**Stage**: contract-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:fab4d750acb439f3c7fd5809871641fc4d911533159f7f54f1f50d8c0611e26c
+**Request Id**: review:0cfc17142929d644507017ecd8a187d9
+**Review File**: .aidlc-engine/reviews/contract-design/stage/6758385bc464e3ba/1.0cfc17142929d644507017ecd8a187d9.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-27T12:49:08Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-27T12:49:58Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/contract-design/stage/6758385bc464e3ba/1.0cfc17142929d644507017ecd8a187d9.review.md
+**Context**: .aidlc-engine > reviews > contract-design > stage > 6758385bc464e3ba > 1.0cfc17142929d644507017ecd8a187d9.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-27T12:50:08Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a6fa1fba7ee4bacdd
+**Review File Digest**: .aidlc-engine/reviews/contract-design/stage/6758385bc464e3ba/1.0cfc17142929d644507017ecd8a187d9.review.md=9d3ee5ccd584fdbfddd34a20db6c6c2ea002b6c80cabc466b56502464b6bfdce
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-27T12:50:10Z
+**Event**: HOST_TURN
+**Session**: d68d16c1-8480-4155-9d60-1c60a1b48ff5
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-27T12:50:17Z
+**Event**: REVIEW_COMPLETED
+**Stage**: contract-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:fab4d750acb439f3c7fd5809871641fc4d911533159f7f54f1f50d8c0611e26c
+**Artifact Fingerprint**: sha256:fab4d750acb439f3c7fd5809871641fc4d911533159f7f54f1f50d8c0611e26c
+**Request Id**: review:0cfc17142929d644507017ecd8a187d9
+**Review Record**: .aidlc-engine/reviews/contract-design/stage/6758385bc464e3ba/1.json
+**Review Record Digest**: sha256:16696a8a36ff9d1261a496fcbe2c36076cf35dbfdd414a685a9b6b50bd97a47d
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-27T12:50:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: f00135ca
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-27T12:50:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: f00135ca
+**Sensor ID**: required-sections
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Duration ms**: 232
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-27T12:50:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: e34ea902
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-27T12:50:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: e34ea902
+**Sensor ID**: upstream-coverage
+**Stage slug**: contract-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Duration ms**: 221
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-11-27T12:50:30Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: contract-design
+**Next Stage**: delivery-planning
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md=passed; upstream-coverage@aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md=passed
+**Open Decisions**: 0
+**Question Id**: 9c60aa3b
+**Question Type**: gate
+**Question Chat**: d68d16c1-8480-4155-9d60-1c60a1b48ff5
+**Question Shows**: sha256:4d2cd44bb5114e5ceeba0ebec90ad0384bea9ad96cd5e926ec600db41cb1b069
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-27T12:53:50Z
+**Event**: HUMAN_TURN
+**Session**: d68d16c1-8480-4155-9d60-1c60a1b48ff5
+**Origin**: person
+**Source**: picker
+**Picked**: ["R-01~R-06 모두 수용합니다.\r\r- R-01: 기존 환불 기록 ID를 복원할 수 없는 초기 반영 환불은 합산 금액으로 관리하고 개별 환불 조정 대상에서 제외합니다. 초기 반영과 신규 환불 사건 간 중복 차감을 방지할 기준을 명시합니다. 관리자 확인 시 paymentId, checkOutDate 등 정산에 필요한 필수 정보도 확정하도록 합니다.\r- R-02: B안을 선택합니다. 초기 반영은 reservationId 기반으로 멱등 처리하고, 원천 결제 거래는 paymentId 기반으로 중복을 방지합니다. 정상 결제 완료 사건과 초기 반영 사건 간 충돌 시에도 중복 생성하거나 최신 데이터를 덮어쓰지 않도록 합니다.\r- R-03: 만료된 빈틈도 확정 위치와 별개로 재조회합니다. 늦게 커밋된 사건은 정상 처리하고 해결 상태로 변경합니다. 전체 건수 일치만으로 빈틈을 해결 처리하지 않습니다.\r- R-04: 대사에 필요한 기존 테이블에 한해 읽기 권한을 허용하고 관련 계약과 ADR을 일치시킵니다.\r- R-05: 오류 사건을 격리하고 관리자 확인 및 재처리가 가능하도록 합니다. 미처리 사건을 대사에서 제외하지 않습니다.\r- R-06: 초기 반영, 정상 수집, 확인 대기 건을 구분하여 대사 기준을 정의합니다.\r\r세부 구현 방식은 Functional Design에서 결정합니다. 관련 계약을 수정하고 중대한 정합성 문제가 없다면 추가 승인 요청 없이 다음 단계로 진행해주세요."]
+**Message Id**: cab20a94
+**Open Questions**: 9c60aa3b
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-27T12:53:51Z
+**Event**: QUESTION_REPLIED
+**Session**: d68d16c1-8480-4155-9d60-1c60a1b48ff5
+**Question**: Contract Design이 끝났습니다. 어떻게 진행할까요?\n\nApprove accepts the open review findings R-01 (초기 반영 사건에는 환불 기록 ID(`refundId`)가 없고 `refundAmount` 하나만 있습니다. 그런데 ADR-012는...), R-02 ("같은 예약의 초기 반영 사건은 한 번만"(ADR-013, U7)이라는 요구를 지킬 키가 계약에 없습니다. 아웃박스의...), R-03 (필수 결정 1(빈틈 방지)은 대체로 구체적입니다. 확정 위치 규칙, 최대 500건 읽기, 10분 대기, 대사 3종이 모두 있습니다. 다만...), R-04 (ADR-001은 정산 서비스가 읽는 기존 스키마를 "아웃박스 테이블 하나로 제한"한다고 쓰지만, ADR-002와 계약 1.1절은...), R-05 (형식이 잘못된 사건 한 건이 뒤의 모든 사건 수집을 멈추게 하는데, 건너뛰기 절차는 열린 질문으로 남아 있습니다. 정산 정합성을...) and R-06 (사건 대사는 날짜별 원천 건수와 정산 반영 건수를 비교합니다. 하지만 초기 반영된 예약(운영 시작 전에 결제됨)과...) as risk; you can also approve and ask for one to be fixed, or reject one as not applying, saying why.
+**Reply**: R-01~R-06 모두 수용합니다.\n\n- R-01: 기존 환불 기록 ID를 복원할 수 없는 초기 반영 환불은 합산 금액으로 관리하고 개별 환불 조정 대상에서 제외합니다. 초기 반영과 신규 환불 사건 간 중복 차감을 방지할 기준을 명시합니다. 관리자 확인 시 paymentId, checkOutDate 등 정산에 필요한 필수 정보도 확정하도록 합니다.\n- R-02: B안을 선택합니다. 초기 반영은 reservationId 기반으로 멱등 처리하고, 원천 결제 거래는 paymentId 기반으로 중복을 방지합니다. 정상 결제 완료 사건과 초기 반영 사건 간 충돌 시에도 중복 생성하거나 최신 데이터를 덮어쓰지 않도록 합니다.\n- R-03: 만료된 빈틈도 확정 위치와 별개로 재조회합니다. 늦게 커밋된 사건은 정상 처리하고 해결 상태로 변경합니다. 전체 건수 일치만으로 빈틈을 해결 처리하지 않습니다.\n- R-04: 대사에 필요한 기존 테이블에 한해 읽기 권한을 허용하고 관련 계약과 ADR을 일치시킵니다.\n- R-05: 오류 사건을 격리하고 관리자 확인 및 재처리가 가능하도록 합니다. 미처리 사건을 대사에서 제외하지 않습니다.\n- R-06: 초기 반영, 정상 수집, 확인 대기 건을 구분하여 대사 기준을 정의합니다.\n\n세부 구현 방식은 Functional Design에서 결정합니다. 관련 계약을 수정하고 중대한 정합성 문제가 없다면 추가 승인 요청 없이 다음 단계로 진행해주세요.
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-27T12:54:22Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: grant
+**Grant**: turn-marker
+**Actor**: main
+**Stage**: contract-design
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:54:23Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-27T12:54:38Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: grant
+**Grant**: turn-marker
+**Actor**: main
+**Stage**: contract-design
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:54:39Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-27T12:54:42Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: grant
+**Grant**: turn-marker
+**Actor**: main
+**Stage**: contract-design
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:54:43Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-27T12:54:45Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: grant
+**Grant**: turn-marker
+**Actor**: main
+**Stage**: contract-design
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:54:46Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-27T12:54:47Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: grant
+**Grant**: turn-marker
+**Actor**: main
+**Stage**: contract-design
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:54:48Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-27T12:54:57Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: grant
+**Grant**: turn-marker
+**Actor**: main
+**Stage**: contract-design
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:54:57Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-27T12:55:01Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: grant
+**Grant**: turn-marker
+**Actor**: main
+**Stage**: contract-design
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:55:02Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-27T12:55:04Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: grant
+**Grant**: turn-marker
+**Actor**: main
+**Stage**: contract-design
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:55:05Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Context**: inception > contract-design > contract-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:55:06Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/domain-design/decisions.md
+**Context**: inception > domain-design > decisions.md
+**Summary Authorization Id**: 6de5b93f35347f531de344bead2b253ffe64a88ab255e1c5e0442aaa88445d65
+
+---
+
+## Session Start
+**Timestamp**: 2026-11-27T12:55:22Z
+**Event**: SESSION_STARTED
+**Source**: startup
+**Session**: 00a89046-f472-442d-a5e8-08c0ad42ce3a
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:55:25Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/domain-design/components.md
+**Context**: inception > domain-design > components.md
+**Summary Authorization Id**: 6de5b93f35347f531de344bead2b253ffe64a88ab255e1c5e0442aaa88445d65
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-27T12:55:28Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/inception/domain-design/components.md
+**Context**: inception > domain-design > components.md
+**Summary Authorization Id**: 6de5b93f35347f531de344bead2b253ffe64a88ab255e1c5e0442aaa88445d65
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-27T12:55:30Z
+**Event**: HUMAN_TURN
+**Session**: 00a89046-f472-442d-a5e8-08c0ad42ce3a
+**Origin**: person
+**Source**: typed
+**Message Id**: b1582a80
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-27T12:55:33Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: contract-design
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md
+**Recorded**: sha256:fab4d750acb439f3c7fd5809871641fc4d911533159f7f54f1f50d8c0611e26c
+**Current**: sha256:d98cd1c11c874f656769f75e4038fb37f3971c95ab2b348cdc946594a8e4be84
+**Details**: aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md changed after the Contract Design review; carrying on.
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-11-27T12:55:34Z
+**Event**: GATE_APPROVED
+**Stage**: contract-design
+**User Input**: Approve
+**Person Reply**: R-01~R-06 모두 수용합니다.\n\n- R-01: 기존 환불 기록 ID를 복원할 수 없는 초기 반영 환불은 합산 금액으로 관리하고 개별 환불 조정 대상에서 제외합니다. 초기 반영과 신규 환불 사건 간 중복 차감을 방지할 기준을 명시합니다. 관리자 확인 시 paymentId, checkOutDate 등 정산에 필요한 필수 정보도 확정하도록 합니다.\n- R-02: B안을 선택합니다. 초기 반영은 reservationId 기반으로 멱등 처리하고, 원천 결제 거래는 paymentId 기반으로 중복을 방지합니다. 정상 결제 완료 사건과 초기 반영 사건 간 충돌 시에도 중복 생성하거나 최신 데이터를 덮어쓰지 않도록 합니다.\n- R-03: 만료된 빈틈도 확정 위치와 별개로 재조회합니다. 늦게 커밋된 사건은 정상 처리하고 해결 상태로 변경합니다. 전체 건수 일치만으로 빈틈을 해결 처리하지 않습니다.\n- R-04: 대사에 필요한 기존 테이블에 한해 읽기 권한을 허용하고 관련 계약과 ADR을 일치시킵니다.\n- R-05: 오류 사건을 격리하고 관리자 확인 및 재처리가 가능하도록 합니다. 미처리 사건을 대사에서 제외하지 않습니다.\n- R-06: 초기 반영, 정상 수집, 확인 대기 건을 구분하여 대사 기준을 정의합니다.\n\n세부 구현 방식은 Functional Design에서 결정합니다. 관련 계약을 수정하고 중대한 정합성 문제가 없다면 추가 승인 요청 없이 다음 단계로 진행해주세요.
+**Message Id**: cab20a94
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md","id":"R-01","fingerprint":"sha256:f70eeca714f5d644c6f426d057be966d97958600ea18d0744f35c0fc612aff93","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/contract-design/stage/6758385bc464e3ba/1.json","digest":"sha256:16696a8a36ff9d1261a496fcbe2c36076cf35dbfdd414a685a9b6b50bd97a47d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md","id":"R-02","fingerprint":"sha256:eb75c758ca8293a165d59409894e428c0232318f2af7e8964c5b6b1205527de4","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/contract-design/stage/6758385bc464e3ba/1.json","digest":"sha256:16696a8a36ff9d1261a496fcbe2c36076cf35dbfdd414a685a9b6b50bd97a47d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md","id":"R-03","fingerprint":"sha256:d5f853d73739d48b9b2ef17618064bf7baa5635e98f6e96ddf3ee7be030553af","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/contract-design/stage/6758385bc464e3ba/1.json","digest":"sha256:16696a8a36ff9d1261a496fcbe2c36076cf35dbfdd414a685a9b6b50bd97a47d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md","id":"R-04","fingerprint":"sha256:2148feab9220d4c16abaeb429513af616e22437b148aca3beab62cff6049b9b7","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/contract-design/stage/6758385bc464e3ba/1.json","digest":"sha256:16696a8a36ff9d1261a496fcbe2c36076cf35dbfdd414a685a9b6b50bd97a47d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md","id":"R-05","fingerprint":"sha256:818547236549e216082c157902ffe55c93e37f4752103dea8d8cb87e20d18676","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/contract-design/stage/6758385bc464e3ba/1.json","digest":"sha256:16696a8a36ff9d1261a496fcbe2c36076cf35dbfdd414a685a9b6b50bd97a47d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/inception/contract-design/contract-summary.md","id":"R-06","fingerprint":"sha256:47b5e75b76efe4e1fb80f91cf47f190471a4c914da04ac8f23b7bc27af349cd1","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/contract-design/stage/6758385bc464e3ba/1.json","digest":"sha256:16696a8a36ff9d1261a496fcbe2c36076cf35dbfdd414a685a9b6b50bd97a47d"}}]}
+**Brief Digest**: sha256:69004f82b4b5efe043406f7206fbc163c96077c65cf22d0a200d1f7bc97b5c5c
+**Git Name**: onerty
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-11-27T12:55:34Z
+**Event**: STAGE_COMPLETED
+**Stage**: contract-design
+**Validation Basis**: {"graphContract":"sha256:ad5599bf4da38de3dec2bfb4bf705de33d27113e18b6a160549a97c4b694fea3","inputs":[{"artifact":"components","contentHash":"sha256:0154f882ce7453eca1be12978a586424e3b40ba5ed60870bf31f16cf0a79f0e4","instanceCount":1,"presentCount":1,"producer":"domain-design","required":false,"structureHash":"sha256:2a8783f4c6a822fe496ca3aa9f5f612c261db5b1d6a5e86fc9e6a0054830f4be"},{"artifact":"requirements","contentHash":"sha256:247ed7cfde11c8a9829c9c0773a12b73721b744b4dd0c8761c374efad7a26f28","instanceCount":1,"presentCount":1,"producer":"requirements-analysis","required":false,"structureHash":"sha256:eed21ac2f98bdb99c836d61afb093ab069e06f2a947538e00f907faccd9e1ca5"},{"artifact":"unit-of-work-dependency","contentHash":"sha256:8db10543821bcbd8e152fa4647721234ab55f5496d7a5744ea1dc587f6c93e52","instanceCount":1,"presentCount":1,"producer":"units-generation","required":true,"structureHash":"sha256:93d9232a51aa768ffaac161bfc5393a3833840d53f1f770bb4832b98c72dec02"},{"artifact":"unit-of-work","contentHash":"sha256:f5b925e479bb84505eb3a7e967d86c01dbaafbc246984d108eaec63968cc76b0","instanceCount":1,"presentCount":1,"producer":"units-generation","required":true,"structureHash":"sha256:99efc316df15840eb50a995eeac39e0d62918bb743fffcd194d1a181c250d69e"}],"outputs":[{"artifact":"contract-summary","contentHash":"sha256:c71332a6920e737dae971181b8508ec486e56aa1512f891ca352f90fa4033f79","instanceCount":1,"presentCount":1,"producer":"contract-design","required":true,"structureHash":"sha256:df976319f149fef77cba5f519ef8ceb2f849418dfdafbf710a016f0ee7016dbe"}],"projectType":"brownfield","schema":3}
+**Details**: Stage Contract Design approved by gate
+**Tokens In**: 36
+**Tokens Out**: 38088
+**Cache Read**: 10178738
+**Cache Write**: 151190
+**Cost USD**: 3.40
+**By Model**: opus-5-5=3.07; sonnet-5-5=0.33
+**By Agent**: main=3.07; aidlc-architecture-reviewer-agent=0.33
+**Tokens By Model**: opus-5-5=30/30.6k/10M/56.8k; sonnet-5-5=6/7.5k/141.8k/94.3k
+**Tokens By Agent**: main=30/30.6k/10M/56.8k; aidlc-architecture-reviewer-agent=6/7.5k/141.8k/94.3k
+
+---
+
+## Stage Start
+**Timestamp**: 2026-11-27T12:55:34Z
+**Event**: STAGE_STARTED
+**Stage**: delivery-planning
+**Agent**: aidlc-delivery-agent
+**Answer Mode**: file (reused from intent-capture)
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-27T12:55:40Z
+**Event**: HUMAN_TURN
+**Session**: 00a89046-f472-442d-a5e8-08c0ad42ce3a
+**Origin**: person
+**Source**: typed
+**Message Id**: 2b986ebc
+
+---

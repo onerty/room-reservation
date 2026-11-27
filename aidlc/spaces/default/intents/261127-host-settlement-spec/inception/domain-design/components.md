@@ -426,7 +426,7 @@ components:
     entities:
       - name: SourceTransaction
         identifier: reservationId
-        attributes: [paymentId, accommodationId, hostId, checkOutDate, paidAmount, paidAt, refundedAmountTotal, appliedRateVersionId, appliedRate, origin, lastEventSequence]
+        attributes: [paymentId, accommodationId, hostId, checkOutDate, paidAmount, paidAt, backfilledRefundAmount, refundedAmountTotal, appliedRateVersionId, appliedRate, origin, lastEventSequence]
         references:
           - entity: Reservation
             owned_by: Reservation
@@ -736,7 +736,7 @@ flowchart LR
 | PaymentCancel | Payment | id | refundAmount, canceledAt, reason, cancelType(신규), paymentId | Payment |
 | SettlementEvent (신규) | SettlementOutbox | eventId | sequence, eventType, aggregateType, aggregateId, reservationId, paymentId, refundId, previousStatus, newStatus, cause, occurredAt, attributionStatus, payload | - |
 | CommissionRateVersion (신규) | CommissionPolicy | id | rate, effectiveFrom, createdBy, createdAt | AdminUser |
-| SourceTransaction (신규) | SourceTransactionIngestion | reservationId | paymentId, accommodationId, hostId, checkOutDate, paidAmount, paidAt, refundedAmountTotal, appliedRateVersionId, appliedRate, origin, lastEventSequence | Reservation, Payment, CommissionRateVersion |
+| SourceTransaction (신규) | SourceTransactionIngestion | reservationId (paymentId도 유일) | paymentId, accommodationId, hostId, checkOutDate, paidAmount, paidAt, backfilledRefundAmount, refundedAmountTotal, appliedRateVersionId, appliedRate, origin, lastEventSequence | Reservation, Payment, CommissionRateVersion |
 | SourceRefund (신규) | SourceTransactionIngestion | refundId | reservationId, paymentId, refundAmount, canceledAt, eventId | PaymentCancel, SourceTransaction |
 | AttributionReview (신규) | SourceTransactionIngestion | id | reservationId, eventId, reason, status, resolvedHostId, resolvedAccommodationId, resolvedAmount, resolvedBy, resolvedAt | SettlementEvent, AdminUser |
 | IngestionCheckpoint (신규) | SourceTransactionIngestion | consumerName | lastPosition, updatedAt | - |
