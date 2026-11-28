@@ -1,0 +1,44 @@
+{
+  "stage": "functional-design",
+  "unit": "u11-settlement-dispute",
+  "upstream_ids": [
+    "FR21.1",
+    "FR21.2",
+    "FR21.3",
+    "FR21.4"
+  ],
+  "coverage": [
+    {
+      "id": "FR21.1",
+      "status": "OK",
+      "target": "BR1.1, BR1.2, BR1.3, BR1.4, BR2.5"
+    },
+    {
+      "id": "FR21.2",
+      "status": "OK",
+      "target": "BR2.1, BR2.3, BR2.6, BR4.1"
+    },
+    {
+      "id": "FR21.3",
+      "status": "OK",
+      "target": "BR2.2, BR2.4"
+    },
+    {
+      "id": "FR21.4",
+      "status": "OK",
+      "target": "BR1.5, BR2.4, BR2.6"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR3.1",
+      "status": "N/A",
+      "target": "NFR3(동시성) 설계 규칙"
+    },
+    {
+      "id": "BR3.2",
+      "status": "N/A",
+      "target": "NFR4(정합성 점검)"
+    }
+  ]
+}

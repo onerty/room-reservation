@@ -18185,3 +18185,186 @@
 **Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:5bba018707708b1196f6286a8b984ace4bb9bbe043dbedd9dc56b1335cbc5ae9","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:e95c5678f30a6822bcfad36c85e461cede738907192cccdda9d556f6c4189eac"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:7a8a67cf79c2621cc18ca2137c4af503adedae3c8c4b9d1cab9428da3b9c08cc","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:e95c5678f30a6822bcfad36c85e461cede738907192cccdda9d556f6c4189eac"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:a5381dfd759b61ff7e6fb2936e55cbef307c71bcdd7a34523aae10c8c20ca06b","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:e95c5678f30a6822bcfad36c85e461cede738907192cccdda9d556f6c4189eac"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:f3dda328132e72a2d0180f1347140d1073d1f92b303359f403bbb3d7beaeee28","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:e95c5678f30a6822bcfad36c85e461cede738907192cccdda9d556f6c4189eac"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:1d4bfd12a96b8a3a6d938d3b8398c3a08a153642eb843e24561bd107cd822609","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:f387739e715f536b56a61118ed0cdecea79a6b254900d2479de8b1a1ec752f4a"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:564cbf6737d4f87ec7da6a26ede62c47a56a90d870ec7fe4dd27f5fcdeba375b","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:f387739e715f536b56a61118ed0cdecea79a6b254900d2479de8b1a1ec752f4a"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:2fbcd64aa088f73582666683e3affa261163df582bff68135e97fac124429fd7","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:f387739e715f536b56a61118ed0cdecea79a6b254900d2479de8b1a1ec752f4a"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:fff474bf6c64ecf12ae4498912290ad984126284e15a504d54d83ab05abd7a7d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:f387739e715f536b56a61118ed0cdecea79a6b254900d2479de8b1a1ec752f4a"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:a5aea045121803c8cc6184e2f4b4d73fe5eef61ce7b867a34a995de7b70e6f83","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:f387739e715f536b56a61118ed0cdecea79a6b254900d2479de8b1a1ec752f4a"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md","id":"R-06","fingerprint":"sha256:81243463207647b6352854b8f2389044cfa5916969aaf6b9f80f3d38d24b227d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:f387739e715f536b56a61118ed0cdecea79a6b254900d2479de8b1a1ec752f4a"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/infrastructure-design/cicd-pipeline.md","id":"R-04","fingerprint":"sha256:97cc1538a8dd6eec0ca5aa1209a7ca282f354f88eab8ca5043e2e9abf4ae91d6","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u6-reservation-expiry/1de8f7fd3c65264b/2.json","digest":"sha256:94c8dd8e90f04b1ec4b19b15de9d0dd8c5a9249f53708c72140ed631e20037a6"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/security-design.md","id":"R-01","fingerprint":"sha256:e8a023133128347f2e0ed45751343086a70574d568935fd3574378796eeee86d","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:4a726d1c347c8eacaaf106d25d3416c09bf3893e1c582ff976d56803c960cfdc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/security-design.md","id":"R-02","fingerprint":"sha256:be0f2e98af55063a4ab1dd52b24487a8d320d9bc6f6629474dca6f9eda467952","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:4a726d1c347c8eacaaf106d25d3416c09bf3893e1c582ff976d56803c960cfdc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/security-design.md","id":"R-03","fingerprint":"sha256:3e59627cbb5b315f30064ebff7cce63677d77d4a09ae8cc23be33cf359f7a224","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:4a726d1c347c8eacaaf106d25d3416c09bf3893e1c582ff976d56803c960cfdc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/security-design.md","id":"R-04","fingerprint":"sha256:33233c13652df1fd4dc74c6ca47599b293dcd9fe3df0374e83f6a6791b3edf2e","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:4a726d1c347c8eacaaf106d25d3416c09bf3893e1c582ff976d56803c960cfdc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/security-design.md","id":"R-05","fingerprint":"sha256:0527b24e7c8a2bd5edecb277382f349ebfea90db3db1b3352181baffb063229d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:4a726d1c347c8eacaaf106d25d3416c09bf3893e1c582ff976d56803c960cfdc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/security-design.md","id":"R-06","fingerprint":"sha256:353ab67a5b7e37f33f5c27af0493aa9a0b2646fafc1b8b2a05f19ca46c9d7e8d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:4a726d1c347c8eacaaf106d25d3416c09bf3893e1c582ff976d56803c960cfdc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-requirements/security-requirements.md","id":"R-01","fingerprint":"sha256:183889eb787563b19e2977392d8480ad8ec7cca723735746b59c0495833bb896","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:1de5c81099a41d7eea00a01e458df17a674c75217baf2d10cd929db95cff02ea"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-requirements/security-requirements.md","id":"R-02","fingerprint":"sha256:350cbb96e8c7bec75aa05ad0f4c27a29ea79a62fa7f85fb06d15a96139ca66ec","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:1de5c81099a41d7eea00a01e458df17a674c75217baf2d10cd929db95cff02ea"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-requirements/security-requirements.md","id":"R-03","fingerprint":"sha256:7b7577c0c76b5f5debf0d0dd89066b745575160333adfd6f37a5aecc3bf9b81a","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:1de5c81099a41d7eea00a01e458df17a674c75217baf2d10cd929db95cff02ea"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-requirements/security-requirements.md","id":"R-04","fingerprint":"sha256:b222d5bebd382a00764445a95a236007197a9b640753d971f07262befdf83c56","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:1de5c81099a41d7eea00a01e458df17a674c75217baf2d10cd929db95cff02ea"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-requirements/security-requirements.md","id":"R-05","fingerprint":"sha256:580125591232da0a2e037202d0a408929d56b5becdc844a7489d7284856270ef","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json","digest":"sha256:1de5c81099a41d7eea00a01e458df17a674c75217baf2d10cd929db95cff02ea"}}]}
 
 ---
+
+## Workflow Parked
+**Timestamp**: 2026-11-28T23:51:45Z
+**Event**: WORKFLOW_PARKED
+**Stage**: functional-design
+**Person Reply**: 1
+**Message Id**: 63f2e802
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T23:52:06Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a66829b2d5c4df812
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T23:52:17Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 6231617b
+**Open Questions**: afb42fc9, 2e48b65b, e7792707
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-generation-questions.md","entries":{"Plan Approval":"d2ba0a41708287be"}}
+
+---
+
+## Workflow Unparked
+**Timestamp**: 2026-11-28T23:52:27Z
+**Event**: WORKFLOW_UNPARKED
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T23:55:02Z
+**Event**: SENSOR_FIRED
+**Fire id**: bc4f4fbc
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/traceability.json
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-28T23:55:02Z
+**Event**: SENSOR_FAILED
+**Fire id**: bc4f4fbc
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/traceability.json
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/functional-design/traceability-bc4f4fbc.md
+**Findings count**: 2
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T23:55:02Z
+**Event**: SENSOR_FIRED
+**Fire id**: 892812c4
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T23:55:02Z
+**Event**: SENSOR_PASSED
+**Fire id**: 892812c4
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/functional-spec.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T23:55:02Z
+**Event**: SENSOR_FIRED
+**Fire id**: 55a031bf
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T23:55:02Z
+**Event**: SENSOR_PASSED
+**Fire id**: 55a031bf
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/functional-spec.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T23:55:02Z
+**Event**: SENSOR_FIRED
+**Fire id**: 33106c1c
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T23:55:02Z
+**Event**: SENSOR_PASSED
+**Fire id**: 33106c1c
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/entities.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T23:55:02Z
+**Event**: SENSOR_FIRED
+**Fire id**: 76e14232
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T23:55:02Z
+**Event**: SENSOR_PASSED
+**Fire id**: 76e14232
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/entities.md
+**Duration ms**: 79
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T23:55:03Z
+**Event**: SENSOR_FIRED
+**Fire id**: 2475e261
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T23:55:03Z
+**Event**: SENSOR_PASSED
+**Fire id**: 2475e261
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/rules.md
+**Duration ms**: 79
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T23:55:03Z
+**Event**: SENSOR_FIRED
+**Fire id**: 59f7f37f
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T23:55:03Z
+**Event**: SENSOR_PASSED
+**Fire id**: 59f7f37f
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/rules.md
+**Duration ms**: 144
+
+---
