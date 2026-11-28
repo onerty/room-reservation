@@ -1,0 +1,219 @@
+{
+  "stage": "functional-design",
+  "unit": "u10-settlement-statement",
+  "upstream_ids": [
+    "FR11.1",
+    "FR11.3",
+    "FR14.1",
+    "FR14.2",
+    "FR14.3",
+    "FR14.5",
+    "FR15.1",
+    "FR15.2",
+    "FR15.3",
+    "FR16.1",
+    "FR16.2",
+    "FR16.3",
+    "FR16.4",
+    "FR17.1",
+    "FR17.2",
+    "FR17.3",
+    "FR17.4",
+    "FR18.1",
+    "FR18.2",
+    "FR18.3",
+    "FR18.4",
+    "FR18.5",
+    "FR19.1",
+    "FR19.2",
+    "FR19.3",
+    "FR19.4",
+    "FR19.5",
+    "FR20.1",
+    "FR20.2",
+    "FR20.3",
+    "FR21.3",
+    "FR22.1",
+    "FR22.2",
+    "FR23.1"
+  ],
+  "coverage": [
+    {
+      "id": "FR11.1",
+      "status": "OK",
+      "target": "BR7.1"
+    },
+    {
+      "id": "FR11.3",
+      "status": "OK",
+      "target": "BR7.1, BR1.1"
+    },
+    {
+      "id": "FR14.1",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "FR14.2",
+      "status": "OK",
+      "target": "BR1.2"
+    },
+    {
+      "id": "FR14.3",
+      "status": "OK",
+      "target": "BR1.3"
+    },
+    {
+      "id": "FR14.5",
+      "status": "OK",
+      "target": "BR1.4, BR5.3, BR5.5"
+    },
+    {
+      "id": "FR15.1",
+      "status": "OK",
+      "target": "BR2.1"
+    },
+    {
+      "id": "FR15.2",
+      "status": "OK",
+      "target": "BR2.2"
+    },
+    {
+      "id": "FR15.3",
+      "status": "OK",
+      "target": "BR2.3"
+    },
+    {
+      "id": "FR16.1",
+      "status": "OK",
+      "target": "BR3.1"
+    },
+    {
+      "id": "FR16.2",
+      "status": "OK",
+      "target": "BR3.2"
+    },
+    {
+      "id": "FR16.3",
+      "status": "OK",
+      "target": "BR3.3"
+    },
+    {
+      "id": "FR16.4",
+      "status": "OK",
+      "target": "BR3.4"
+    },
+    {
+      "id": "FR17.1",
+      "status": "OK",
+      "target": "BR4.1, BR4.2, BR8.1, BR8.2, BR8.3, BR9.1, BR7.5"
+    },
+    {
+      "id": "FR17.2",
+      "status": "OK",
+      "target": "BR4.3"
+    },
+    {
+      "id": "FR17.3",
+      "status": "OK",
+      "target": "BR2.4"
+    },
+    {
+      "id": "FR17.4",
+      "status": "OK",
+      "target": "BR3.5"
+    },
+    {
+      "id": "FR18.1",
+      "status": "OK",
+      "target": "BR5.2, BR5.5"
+    },
+    {
+      "id": "FR18.2",
+      "status": "OK",
+      "target": "BR5.4"
+    },
+    {
+      "id": "FR18.3",
+      "status": "OK",
+      "target": "BR5.2"
+    },
+    {
+      "id": "FR18.4",
+      "status": "OK",
+      "target": "BR5.1"
+    },
+    {
+      "id": "FR18.5",
+      "status": "OK",
+      "target": "BR5.6"
+    },
+    {
+      "id": "FR19.1",
+      "status": "OK",
+      "target": "BR4.1, BR6.1, BR10.1"
+    },
+    {
+      "id": "FR19.2",
+      "status": "OK",
+      "target": "BR6.2"
+    },
+    {
+      "id": "FR19.3",
+      "status": "OK",
+      "target": "BR6.3"
+    },
+    {
+      "id": "FR19.4",
+      "status": "OK",
+      "target": "BR6.4"
+    },
+    {
+      "id": "FR19.5",
+      "status": "OK",
+      "target": "BR6.5, BR6.2"
+    },
+    {
+      "id": "FR20.1",
+      "status": "OK",
+      "target": "BR7.2"
+    },
+    {
+      "id": "FR20.2",
+      "status": "OK",
+      "target": "BR7.2"
+    },
+    {
+      "id": "FR20.3",
+      "status": "OK",
+      "target": "BR7.1"
+    },
+    {
+      "id": "FR21.3",
+      "status": "OK",
+      "target": "BR10.1"
+    },
+    {
+      "id": "FR22.1",
+      "status": "OK",
+      "target": "BR7.3"
+    },
+    {
+      "id": "FR22.2",
+      "status": "OK",
+      "target": "BR7.3, BR7.4"
+    },
+    {
+      "id": "FR23.1",
+      "status": "OK",
+      "target": "BR1.2"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR10.2",
+      "status": "N/A",
+      "target": "U11이 쓰는 내부 읽기 함수(계약 C9)"
+    }
+  ]
+}

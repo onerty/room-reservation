@@ -13,6 +13,7 @@ from sqlalchemy.exc import DBAPIError, IntegrityError, StatementError
 from sqlalchemy.orm import Session
 
 import settlement.source_ingestion.models  # noqa: F401  U9 표를 메타데이터에 등록합니다(모델 대 마이그레이션 비교).
+import settlement.statement.models  # noqa: F401  U10 표도 등록합니다.
 from settlement.commission_policy.models import CommissionRateVersion
 from settlement.db import Base, SettlementLock
 

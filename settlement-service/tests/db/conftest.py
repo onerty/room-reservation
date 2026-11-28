@@ -18,6 +18,19 @@ from sqlalchemy.orm import Session
 from settlement.commission_policy.models import CommissionRateVersion
 from settlement.db import create_session_factory
 
+# U10 표는 U9 원천 거래·원천 환불과 수수료율 버전을 참조하므로 가장 먼저 지웁니다(참조하는 쪽부터).
+# settlement_lock의 statement_jobs 행은 지우지 않습니다.
+_U10_TABLES = (
+    "refund_reflection",
+    "carryover_adjustment",
+    "settlement_adjustment",
+    "payout_record",
+    "statement_status_history",
+    "settlement_line_item",
+    "statement_generation_run",
+    "settlement_statement",
+)
+
 # U9 표는 수수료율 버전을 외래 키로 참조하므로 먼저 지웁니다(참조하는 쪽부터).
 _U9_TABLES = (
     "quarantined_event",
@@ -34,7 +47,7 @@ _U9_TABLES = (
 
 def _clear(engine: Engine) -> None:
     with Session(engine) as session:
-        for table in _U9_TABLES:
+        for table in (*_U10_TABLES, *_U9_TABLES):
             session.execute(text(f"DELETE FROM `{table}`"))  # noqa: S608  표 이름은 위 고정 목록
         session.execute(
             text(

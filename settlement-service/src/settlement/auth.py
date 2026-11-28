@@ -196,3 +196,11 @@ def require_admin(request: Request, principal: Principal = Depends(get_principal
         logger.warning("auth.rejected reason=forbidden_typ path=%s", clean(request.url.path))
         raise ApiError(403, FORBIDDEN, FORBIDDEN_MESSAGE)
     return principal
+
+
+def require_host(request: Request, principal: Principal = Depends(get_principal)) -> Principal:  # noqa: B008
+    """호스트 전용 경로(U10 BR7.1). typ가 HOST가 아니면 403입니다. hostId는 토큰 검증에서 이미 필수입니다."""
+    if principal.principal_type != HOST or principal.host_id is None:
+        logger.warning("auth.rejected reason=forbidden_typ path=%s", clean(request.url.path))
+        raise ApiError(403, FORBIDDEN, FORBIDDEN_MESSAGE)
+    return principal

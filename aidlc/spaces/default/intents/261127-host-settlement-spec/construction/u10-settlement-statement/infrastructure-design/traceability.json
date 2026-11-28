@@ -1,0 +1,134 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u10-settlement-statement",
+  "upstream_ids": [
+    "NFR1.4",
+    "NFR1.5",
+    "NFR1.6",
+    "NFR1.7",
+    "NFR7.28",
+    "NFR2.2",
+    "NFR6.26",
+    "NFR6.27",
+    "NFR6.29",
+    "NFR6.28",
+    "NFR6.30",
+    "NFR5.4",
+    "NFR3.10",
+    "NFR3.11",
+    "NFR3.13",
+    "NFR4.3",
+    "NFR7.41",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR7.39",
+    "NFR7.40"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.4",
+      "status": "Deferred",
+      "target": "code-generation"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "Deferred",
+      "target": "code-generation"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "OK",
+      "target": "cicd-pipeline 2: 미반영 환불 1,000건 매 검증"
+    },
+    {
+      "id": "NFR1.7",
+      "status": "OK",
+      "target": "cicd-pipeline 2: 상세·목록 1,000건 매 검증"
+    },
+    {
+      "id": "NFR7.28",
+      "status": "OK",
+      "target": "monitoring SLIs: 확정 전 대사 조회는 U9 기준"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 계산 단위 시험"
+    },
+    {
+      "id": "NFR6.26",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 권한 시험"
+    },
+    {
+      "id": "NFR6.27",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 권한 시험"
+    },
+    {
+      "id": "NFR6.29",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 입력 검증 시험"
+    },
+    {
+      "id": "NFR6.28",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 이력·감사 시험"
+    },
+    {
+      "id": "NFR6.30",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 로그 시험"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "infrastructure-specification 1: 0003 만들기만, 파괴 문장 검사"
+    },
+    {
+      "id": "NFR3.10",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 동시성·주기 작업 시험, infrastructure-specification 1 잠금 행"
+    },
+    {
+      "id": "NFR3.11",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 동시성 시험"
+    },
+    {
+      "id": "NFR3.13",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 동시성 시험, infrastructure-specification 1 유일 제약"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 정합성·늦은 반영 시험"
+    },
+    {
+      "id": "NFR7.41",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 실패 격리 시험"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 정합성 시험"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 정합성 시험"
+    },
+    {
+      "id": "NFR7.39",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 대사 점검 시험"
+    },
+    {
+      "id": "NFR7.40",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1 늦은 반영 시험"
+    }
+  ]
+}

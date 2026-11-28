@@ -1,7 +1,7 @@
 # 정산 서비스 (settlement-service)
 
 숙소 운영자 정산 기능의 Python 서비스입니다. 지금은 공통 골격(설정, DB, 인증, 오류 형식, 상태 확인, Alembic)과
-플랫폼 수수료율 버전 관리(U8), 원천 거래 수집과 대사(U9)가 들어 있습니다.
+플랫폼 수수료율 버전 관리(U8), 원천 거래 수집과 대사(U9), 정산서(U10)가 들어 있습니다.
 
 - Python 3.14(`.python-version`), 의존성 도구 [uv](https://docs.astral.sh/uv/)
 - FastAPI, SQLAlchemy 2, PyMySQL, Alembic, PyJWT
@@ -14,6 +14,13 @@
     - `GET /api/v1/admin/attribution-reviews`, `POST /api/v1/admin/attribution-reviews/{id}/resolve`: 귀속 확인 건 목록과 귀속 지정·제외
     - `GET /api/v1/admin/reconciliation?from=&to=`: 수집 위치와 대사 결과(KST 날짜)
     - `POST /api/v1/admin/reconciliation/gaps/{sequence}/confirm-rollback`: 만료 빈틈을 롤백으로 확인
+  - U10 정산서 API
+    - 관리자(ADMIN 토큰)
+      - `GET /api/v1/admin/statements?targetMonth=&status=&overdue=&limit=&offset=`, `GET /api/v1/admin/statements/{id}`
+      - `POST /api/v1/admin/statements/drafts` `{"targetMonth": "YYYY-MM"}`: 끝난 달의 초안 생성·재생성
+      - `POST /api/v1/admin/statements/{id}/confirm`: `If-Match: <version>`, 관련 대사 경고가 있으면 `{"overrideReason": "..."}`
+      - `POST /api/v1/admin/statements/{id}/payout-records`: `If-Match`, `{"recordType": "PAID" 또는 "RECOVERED", "memo": "..."}`
+    - 호스트(HOST 토큰, 자기에게 귀속된 확정 이후 정산서만): `GET /api/v1/host/statements`, `GET /api/v1/host/statements/{id}`
 
 ## 환경 변수
 
@@ -28,6 +35,8 @@
 | `SETTLEMENT_INGESTION_INTERVAL_SECONDS` | 아니요 | `60` (10~3600) | 수집 주기 |
 | `SETTLEMENT_GAP_WAIT_SECONDS` | 아니요 | `600` (1~86400) | 순번 빈틈을 늦은 커밋으로 기다리는 시간. 운영 값은 측정 최대 지연×10과 10분 중 큰 값 |
 | `SETTLEMENT_INGESTION_BATCH_SIZE` | 아니요 | `500` (1~5000) | 한 번에 읽는 아웃박스 행 수 |
+| `SETTLEMENT_STATEMENT_JOBS_ENABLED` | 아니요 | `false` | `true`이면 앱 안에서 정산서 작업(끝난 달 초안 생성, 확정 후 환불·늦은 거래 반영)을 주기 실행 |
+| `SETTLEMENT_STATEMENT_JOBS_INTERVAL_SECONDS` | 아니요 | `300` (60~3600) | 정산서 작업 주기 |
 | `SETTLEMENT_OPERATION_STARTED_AT` | 아니요 | `2026-12-01T00:00:00+09:00` | 운영 시작 시각(시간대 필수). 그 전 환불은 충돌로 격리하고, 대사 원천 쪽은 그 뒤만 셈 |
 
 - 비밀번호에 특수 문자가 있으면 URL 인코딩해서 넣습니다(`python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe=""))' '<비밀번호>'`).
@@ -35,6 +44,8 @@
 - 기존 앱이 8081~8085를 쓰므로 기본 포트는 8086입니다.
 - 앱 계정은 기존 스키마에 SELECT만 하면 됩니다. 앱은 기존 스키마로 가는 문장이 잠금 없는 SELECT인지 실행 전에 확인합니다.
 - 수집을 한 번만 돌리려면 `uv run python -m settlement.source_ingestion`를 씁니다(같은 환경 변수 사용).
+- 정산서 작업을 한 번만 돌리려면 `uv run python -m settlement.statement generate --month YYYY-MM` 또는 `uv run python -m settlement.statement reflect`를 씁니다.
+- 운영 시작 시각(`SETTLEMENT_OPERATION_STARTED_AT`)은 U9와 U10이 같이 씁니다. U10은 그 시각이 속한 KST 월보다 이른 달은 정산하지 않습니다.
 
 ## 로컬 실행
 
@@ -97,3 +108,4 @@ VERIFY_DB_NAME=yeogi_verify_<브랜치 요약> ./scripts/verify-settlement.sh
 - U9 DB 테스트는 정산 격리 스키마 이름 뒤에 `_src`를 붙인 기존 스키마 대역을 만들고 지웁니다.
 - 끝단 간 시험(`tests/e2e`, 표시 `e2e`)은 평소 실행에서 빠지고 `scripts/e2e/run-e2e.sh`(검증 단계 3)가 실행합니다.
   Spring 생산자 시험과 함께 `${VERIFY_DB_NAME}_e2e`, `${VERIFY_DB_NAME}_e2e_stl` 스키마를 만들고 지웁니다.
+- U10 성능 시험(`perf`)의 월 초안 생성은 기본이 축소판(호스트 100명, 거래 1만 건)입니다. 전체 규모(호스트 1,000명, 거래 10만 건, 상한 10분)는 `SETTLEMENT_PERF_FULL=1 VERIFY_DB_NAME=yeogi_verify_<요약> ./scripts/verify-settlement.sh`로 실행합니다.

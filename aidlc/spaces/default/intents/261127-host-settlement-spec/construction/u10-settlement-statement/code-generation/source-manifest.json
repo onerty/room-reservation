@@ -1,0 +1,112 @@
+{
+  "stage": "code-generation",
+  "unit": "u10-settlement-statement",
+  "version": 1,
+  "writes": [
+    {
+      "path": "settlement-service/README.md"
+    },
+    {
+      "path": "settlement-service/migrations/env.py"
+    },
+    {
+      "path": "settlement-service/migrations/versions/0003_settlement_statement.py"
+    },
+    {
+      "path": "settlement-service/pyproject.toml"
+    },
+    {
+      "path": "settlement-service/src/settlement/auth.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/startup.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/__init__.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/__main__.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/aggregate.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/api.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/calculation.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/consistency.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/generation.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/jobs.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/jobs_lock.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/models.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/months.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/reflection.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/service.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/settings.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/views.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/statement/warnings.py"
+    },
+    {
+      "path": "settlement-service/tests/db/conftest.py"
+    },
+    {
+      "path": "settlement-service/tests/db/statement/__init__.py"
+    },
+    {
+      "path": "settlement-service/tests/db/statement/conftest.py"
+    },
+    {
+      "path": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "path": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "path": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "path": "settlement-service/tests/db/statement/test_jobs.py"
+    },
+    {
+      "path": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "path": "settlement-service/tests/db/statement/test_performance.py"
+    },
+    {
+      "path": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "path": "settlement-service/tests/db/test_schema.py"
+    },
+    {
+      "path": "settlement-service/tests/test_migrations.py"
+    },
+    {
+      "path": "settlement-service/tests/test_statement_unit.py"
+    }
+  ]
+}

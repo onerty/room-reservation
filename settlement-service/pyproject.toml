@@ -53,4 +53,5 @@ markers = [
     "db: 실제 MySQL 정산 격리 스키마가 필요합니다 (SETTLEMENT_DB_URL 없으면 오류로 실패)",
     "e2e: 끝단 간 워킹 스켈레톤. scripts/e2e/run-e2e.sh가 -m e2e로만 실행합니다(U9)",
     "perf: 성능 측정 (db와 함께 붙음)",
+    "allow_inconsistency: U10 정합성 점검 실패를 일부러 만드는 시험(자동 점검을 건너뜀)",
 ]

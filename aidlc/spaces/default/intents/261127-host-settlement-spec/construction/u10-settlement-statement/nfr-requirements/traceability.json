@@ -1,0 +1,56 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u10-settlement-statement",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "NFR1.4, NFR1.5, NFR1.6, NFR1.7"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "NFR2.2"
+    },
+    {
+      "id": "NFR3",
+      "status": "OK",
+      "target": "NFR3.10, NFR3.11, NFR3.12, NFR3.13"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "NFR4.1, NFR4.2, NFR4.3"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "NFR5.4"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "NFR6.26, NFR6.27, NFR6.28, NFR6.29, NFR6.30"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "NFR7.39, NFR7.40, NFR7.41, NFR7.42, NFR7.43, NFR7.44, NFR7.45"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR8.10, NFR8.11"
+    }
+  ]
+}
