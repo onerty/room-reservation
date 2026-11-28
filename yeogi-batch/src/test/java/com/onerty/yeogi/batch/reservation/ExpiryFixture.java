@@ -85,4 +85,35 @@ final class ExpiryFixture {
     static LocalDateTime utcNowMinusMinutes(long minutes) {
         return LocalDateTime.now(java.time.ZoneOffset.UTC).minusMinutes(minutes);
     }
+
+    /** 예약에 결제 행 하나를 연결합니다. */
+    long payment(long reservationId, String status) {
+        jdbc.update("INSERT INTO payment (amount, paid_at, status, reservation_id) VALUES (?, ?, ?, ?)", PRICE_PER_NIGHT * 2,
+                "PENDING".equals(status) ? null : LocalDateTime.of(2026, 1, 1, 0, 0), status, reservationId);
+        return jdbc.queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+    }
+
+    /** 사건 유형:원인 목록(순번 순). */
+    String eventTypes(long reservationId) {
+        return jdbc.queryForObject("SELECT GROUP_CONCAT(CONCAT(event_type, IFNULL(CONCAT(':', JSON_UNQUOTE(JSON_EXTRACT(payload, "
+                + "'$.cause'))), '')) ORDER BY sequence) FROM settlement_event WHERE JSON_EXTRACT(payload, '$.reservationId') = ?",
+                String.class, reservationId);
+    }
+
+    /** 다른 연결에서 행을 잡아 두는 질의를 실행합니다(커밋하지 않음). */
+    static void hold(java.sql.Connection connection, String sql) throws java.sql.SQLException {
+        connection.setAutoCommit(false);
+        try (java.sql.Statement statement = connection.createStatement()) {
+            statement.executeQuery(sql).close();
+        }
+    }
+
+    /** UTC 순간을 엔티티·질의에 넘기는 JVM 시간대 값으로 바꿉니다. */
+    static LocalDateTime jvm(java.time.Instant instant) {
+        return LocalDateTime.ofInstant(instant, java.time.ZoneId.systemDefault());
+    }
+
+    static java.time.Instant utc(LocalDateTime utcRaw) {
+        return utcRaw.toInstant(java.time.ZoneOffset.UTC);
+    }
 }

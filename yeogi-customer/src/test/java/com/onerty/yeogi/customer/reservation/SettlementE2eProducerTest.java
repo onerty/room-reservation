@@ -1,5 +1,8 @@
 package com.onerty.yeogi.customer.reservation;
 
+import java.time.LocalDateTime;
+import com.onerty.yeogi.common.reservation.ReservationExpiry;
+import com.onerty.yeogi.common.reservation.ExpiryOutcome;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import org.springframework.http.MediaType;
@@ -49,6 +52,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  *   <li>R4·R5(U5): 다음 달 체크아웃 예약 두 건을 실제 결제 API로 결제합니다. Python이 첫 수집 뒤 그 달 정산서를 만들고
  *   확정한 다음 `ingest1.done`을 씁니다. 그 뒤 R5를 실제 취소 API로 취소하고(`PaymentRefunded`), 환불 순번을
  *   `fixture2.json`에 적은 다음 `phase2.ready`를 씁니다.</li>
+ *   <li>R6(U6): 실제 예약 API로 만들고 생성 시각을 20분 당긴 뒤, 배치와 같은 건별 만료 기능({@code ReservationExpiry})으로
+ *   만료합니다. 사건 순번은 R4·R5 결제 뒤, R1 사건 앞입니다.</li>
  *   <li>롤백 순번: 기록 뒤 롤백해 자동 증가 순번 하나를 빈틈으로 남깁니다.</li>
  *   <li>늦은 커밋 쌍: X가 R2 결제를 기록하고 커밋하지 않은 채, Y가 R3 결제를 기록하고 먼저 커밋합니다. X는 Python 첫
  *   수집이 끝났다는 신호(`ingest1.done`)를 받은 뒤 커밋합니다.</li>
@@ -73,6 +78,8 @@ class SettlementE2eProducerTest {
     private PlatformTransactionManager transactionManager;
     @Autowired
     private ObjectMapper objectMapper;
+    @Autowired
+    private ReservationExpiry expiry;
 
     private long sequenceOf(UUID eventId) {
         return jdbc.queryForObject("SELECT sequence FROM settlement_event WHERE event_id = ?", Long.class, eventId.toString());
@@ -139,6 +146,20 @@ class SettlementE2eProducerTest {
             paidReservations.add(reservationId);
             paidPayments.add(objectMapper.readTree(paid.getResponse().getContentAsString()).get("data").get("id").asLong());
         }
+
+        // U6: R6을 만들고 미결제 만료로 정리합니다(정산 대상이 아님, FR14.4).
+        LocalDate expiredCheckIn = paidCheckIn.plusDays(3);
+        fx.open(expiredCheckIn, 1, 1);
+        long expiredUser = fx.newUser();
+        MvcResult expiredReserved = mvc.perform(ReservationTestFixture.reservation(issuer, fx.body(expiredUser, expiredCheckIn,
+                expiredCheckIn.plusDays(1)))).andReturn();
+        assertThat(expiredReserved.getResponse().getStatus()).isEqualTo(200);
+        long expiredReservation = objectMapper.readTree(expiredReserved.getResponse().getContentAsString()).get("data")
+                .get("reservationId").asLong();
+        jdbc.update("UPDATE reservation SET created_at = created_at - INTERVAL 20 MINUTE, updated_at = updated_at - INTERVAL 20 MINUTE "
+                + "WHERE id = ?", expiredReservation);
+        assertThat(expiry.expireOne(expiredReservation, LocalDateTime.now().minusMinutes(15)).result())
+                .isEqualTo(ExpiryOutcome.Result.EXPIRED);
 
         Instant paidAt = Instant.now().truncatedTo(ChronoUnit.MILLIS);
         long[] payments = {9_000_000L + reservations.get(0), 9_000_000L + reservations.get(1), 9_000_000L + reservations.get(2)};
@@ -213,6 +234,7 @@ class SettlementE2eProducerTest {
         fixture.put("paidReservations", paidReservations);
         fixture.put("paidPayments", paidPayments);
         fixture.put("paidCheckOutDate", paidCheckOut.toString());
+        fixture.put("expiredReservation", expiredReservation);
         Files.writeString(dir.resolve("fixture.json"), objectMapper.writeValueAsString(fixture));
         Files.writeString(dir.resolve("phase1.ready"), "ok");
 

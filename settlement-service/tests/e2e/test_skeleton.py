@@ -101,6 +101,7 @@ class Scenario:
     reflection: ReflectionResult | None = None
     adjustments: list[tuple[Any, ...]] = field(default_factory=list)
     reflected: tuple[Any, ...] = ()
+    expiry_counts: tuple[Any, ...] = ()
 
 
 def _snapshot(engine: Any, result: RunResult, started: float, fixture: dict[str, Any]) -> Snapshot:
@@ -218,6 +219,23 @@ def _statement_state(
     return adjustments, state
 
 
+def _expiry_counts(engine: Any, reservation_id: int) -> tuple[Any, ...]:
+    """U6: 만료 기록, 원천 거래, 정산서 항목, 격리 사건 수."""
+    with engine.connect() as connection:
+        return tuple(
+            connection.execute(
+                text(
+                    "SELECT (SELECT COUNT(*) FROM unpaid_expiry WHERE reservation_id = :id), "
+                    "(SELECT COUNT(*) FROM source_transaction WHERE reservation_id = :id), "
+                    "(SELECT COUNT(*) FROM settlement_line_item l JOIN source_transaction t "
+                    "ON t.id = l.source_transaction_id WHERE t.reservation_id = :id), "
+                    "(SELECT COUNT(*) FROM quarantined_event WHERE reservation_id = :id)"
+                ),
+                {"id": reservation_id},
+            ).one()
+        )
+
+
 @pytest.fixture(scope="module")
 def scenario() -> Iterator[Scenario]:
     directory = Path(_env("SETTLEMENT_E2E_DIR"))
@@ -275,6 +293,7 @@ def scenario() -> Iterator[Scenario]:
         found.runs.append(_snapshot(engine, run_once(factory, settings), started, fixture))
         started = time.monotonic()
         found.runs.append(_snapshot(engine, run_once(factory, settings), started, fixture))
+        found.expiry_counts = _expiry_counts(engine, fixture["expiredReservation"])
         print(
             f"[e2e] runs={[(s.committed, s.scanned, s.result.applied) for s in found.runs]} "
             f"gaps={found.runs[-1].gaps} first_seen_ms={found.first_seen_ms} "
@@ -389,3 +408,9 @@ def test_real_refund_becomes_source_refund_and_refund_adjustment(scenario: Scena
     assert scenario.adjustments == [("REFUND", "REFUND", -45000, 45000, 0)]
     assert scenario.reflected[1:] == (-45000, 45000)
     assert scenario.runs[3].refunds == second.refunds  # 다시 수집해도 환불은 한 건
+
+
+def test_expiry_becomes_unpaid_expiry_without_source_transaction(scenario: Scenario) -> None:
+    # U6 NFR7.66, FR14.4: 실제 예약 API로 만든 R6의 미결제 만료 사건이 만료 기록이 되고,
+    # 원천 거래·정산서 항목·격리가 없습니다.
+    assert scenario.expiry_counts == (1, 0, 0, 0)

@@ -44,6 +44,8 @@ class PaymentFlowTest {
     private JdbcTemplate jdbc;
     @Autowired
     private ObjectMapper objectMapper;
+    @Autowired
+    private com.onerty.yeogi.common.reservation.ReservationExpiry expiry;
 
     private PaymentTestSupport t;
     private ListAppender<ILoggingEvent> logs;
@@ -294,5 +296,22 @@ class PaymentFlowTest {
         System.out.println("[payment] uncontended pay=" + payMillis + "ms cancel=" + cancelMillis + "ms (target 1000ms)");
         assertThat(payMillis).isLessThan(10_000L);
         assertThat(cancelMillis).isLessThan(10_000L);
+    }
+
+    @Test
+    void paymentAfterUnpaidExpiryIs409R0002AndLegacyPendingPaymentIsKept() throws Exception {
+        // U6 사람 결정 Q1 A: 이전 PENDING 결제가 연결된 예약도 만료되고, 결제 행은 그대로이며 그 뒤 결제는 409 r0002입니다.
+        long id = t.reservation();
+        jdbc.update("INSERT INTO payment (amount, paid_at, status, reservation_id) VALUES (100000, NULL, 'PENDING', ?)", id);
+        jdbc.update("UPDATE reservation SET created_at = created_at - INTERVAL 20 MINUTE WHERE id = ?", id);
+
+        assertThat(expiry.expireOne(id, LocalDateTime.now().minusMinutes(15)).result())
+                .isEqualTo(com.onerty.yeogi.common.reservation.ExpiryOutcome.Result.EXPIRED);
+        MvcResult result = t.pay(id, 100_000);
+
+        assertThat(result.getResponse().getStatus()).isEqualTo(409);
+        assertThat(t.code(result)).isEqualTo("r0002");
+        assertThat(t.state(id)).isEqualTo("CANCELED|PENDING|rooms=0|cancel=0");
+        assertThat(jdbc.queryForObject("SELECT cancel_type FROM reservation WHERE id = ?", String.class, id)).isEqualTo("UNPAID_EXPIRED");
     }
 }
