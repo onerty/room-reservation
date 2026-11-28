@@ -15,7 +15,7 @@
 | 순서 | 단위 | Bolt | 선행 단위 | 이슈 | 브랜치 | PR | 상태 |
 |---|---|---|---|---|---|---|---|
 | 1 | U1 u1-schema-migration | B1 | - (선행: #23) | [#1](https://github.com/onerty/room-reservation/issues/1) | `feature-1/u1-schema-migration-pr` | [#26](https://github.com/onerty/room-reservation/pull/26) | 머지됨 |
-| 2 | U8 u8-commission-policy | B2 | - | [#2](https://github.com/onerty/room-reservation/issues/2) | `feature-2/u8-commission-policy` | - | 구현 중 |
+| 2 | U8 u8-commission-policy | B2 | - | [#2](https://github.com/onerty/room-reservation/issues/2) | `feature-2/u8-commission-policy` | [#36](https://github.com/onerty/room-reservation/pull/36) | PR 열림 |
 | 3 | U2 u2-settlement-outbox | B1 | U1 (#1) | [#3](https://github.com/onerty/room-reservation/issues/3) | - | - | 이슈 생성 |
 | 4 | U3 u3-identity-access | B3 | U1 (#1) | [#4](https://github.com/onerty/room-reservation/issues/4) | - | - | 이슈 생성 |
 | 5 | U4 u4-reservation-integrity | B3 | U1, U2 (#1, #3) | [#5](https://github.com/onerty/room-reservation/issues/5) | - | - | 이슈 생성 |
@@ -117,3 +117,4 @@ bolt-plan이 Bolt에만 배정하고 단위를 정하지 않았던 5건(U9 끝�
 - 2026-11-28: U8(#2) 작업을 다른 PC에서 옮겨 와(커밋 `a553a2d`) worktree `build/worktrees/feature`, 브랜치 `feature-2/u8-commission-policy`에서 이어감. 이 PC에는 AI-DLC 로컬 실행 상태가 없어, 사람 확인(메시지 b5c4fe45) 후 산출물을 다시 만들지 않고 U8 Code Generation으로 이동함. PR #30(#13·#25)은 브랜치에 이미 포함됨(`3731978`). 계획 Step 10~13 구현: DB 테스트 3개 파일(API 26, 상태·시작 확인 9, 성능 2), `scripts/verify-settlement.sh`, `verify.sh`의 `stage_python`, CI uv 단계, `settlement-service/README.md`.
 - 2026-11-28: U8 검증(격리 스키마 `yeogi_verify_u8`·`_hib`·`_stl`, 개발 스키마 `yeogi-v2`는 건드리지 않음). `VERIFY_DB_NAME=yeogi_verify_u8 ./scripts/verify.sh` 종료 코드 0: 스키마 비교 2건 통과, Gradle 테스트 23건 실패 0, 정산 pytest 186 통과, 줄 커버리지 97.18%. 성능: 조회 1,000회 0.671초(목표 2초), 목록 0.016초·등록 0.008초(목표 0.3초). 기준선 키트(`BASELINE_PORT_OFFSET=10`, `BASELINE_REDIS_DB=0`) 22 PASS·12 FAIL, 회귀 0건. 이 PC의 앱 계정에는 격리 스키마 생성 권한이 없어, 사람 승인(메시지 df9605c1)으로 검증 실행 때만 `MIGRATION_DB_USERNAME=root`를 쓰고, 사람이 `yeogiuser`에 `yeogi\_verify\_%` 권한을 줌. 남은 작업: 리뷰, U8 단위 확인, 커밋·push·PR. 재개 지점: U8 Code Generation 리뷰.
 - 2026-11-28: U8 Code Generation 아키텍처 리뷰 READY(Minor 3건). 단위 확인 검증 `./scripts/verify.sh` 종료 코드 0(15:42Z). 사람이 U8을 승인함(메시지 8c97d78b). 지시에 따라 리뷰 지적 a(형식 검사 파일 수)와 b(이전부터 있던 3개 파일의 분류)를 `code-summary.md`·`source-manifest.json`에서 고침. 지적 c(리뷰어가 DB 검증을 직접 다시 실행하지 못함)는 `code-summary.md`에 "검증의 한계"로 기록함. root 계정 사용은 이번 검증 실행에만 한정하며, 앱 실행 설정에는 넣지 않음. 다음 작업: 커밋, `git push origin feature-2/u8-commission-policy`, `feature-try-ai-dlc` 대상 PR. 병합은 Main의 관리 규칙을 따름.
+- 2026-11-28: U8 PR [#36](https://github.com/onerty/room-reservation/pull/36) 열림(`feature-2/u8-commission-policy` → `feature-try-ai-dlc`, 커밋 `4eb2e8d`). 병합은 Main의 관리 규칙을 따르며, 다음 단위는 PR 머지 뒤 사람이 요청하면 시작함.
