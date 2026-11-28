@@ -32,6 +32,10 @@ from settlement.source_ingestion import api as source_ingestion_api
 from settlement.source_ingestion.scheduler import IngestionScheduler
 from settlement.source_ingestion.settings import IngestionSettings, load_ingestion_settings
 from settlement.source_ingestion.source import install_source_guard
+from settlement.statement import api as statement_api
+from settlement.statement.aggregate import statement_session_factory
+from settlement.statement.jobs import StatementScheduler
+from settlement.statement.settings import StatementSettings, load_statement_settings
 
 logger = logging.getLogger("settlement.startup")
 
@@ -52,6 +56,7 @@ class StartupResult:
     engine: Engine
     token_verifier: TokenVerifier
     ingestion_settings: IngestionSettings | None = None
+    statement_settings: StatementSettings | None = None
 
 
 def head_revision() -> str | None:
@@ -74,6 +79,7 @@ def run_startup_checks(environ: Mapping[str, str] | None = None) -> StartupResul
     try:
         settings = load_settings(environ)
         ingestion = load_ingestion_settings(environ)  # U9: 수집 설정(없으면 수집·대사 기능 꺼짐)
+        statements = load_statement_settings(environ)  # U10: 정산서 작업 설정
     except ConfigError as error:
         raise StartupError("config", str(error)) from error
     try:
@@ -102,7 +108,12 @@ def run_startup_checks(environ: Mapping[str, str] | None = None) -> StartupResul
     except StartupError:
         engine.dispose()
         raise
-    return StartupResult(engine=engine, token_verifier=verifier, ingestion_settings=ingestion)
+    return StartupResult(
+        engine=engine,
+        token_verifier=verifier,
+        ingestion_settings=ingestion,
+        statement_settings=statements,
+    )
 
 
 def build_app(
@@ -110,11 +121,16 @@ def build_app(
     engine: Engine,
     token_verifier: TokenVerifier,
     ingestion_settings: IngestionSettings | None = None,
+    statement_settings: StatementSettings | None = None,
 ) -> FastAPI:
     """확인을 마친 엔진과 검증기로 앱을 만듭니다. 테스트도 이 함수를 씁니다."""
     app = FastAPI(title="Settlement API", version="1.0.0")
     install_state(
-        app, engine=engine, token_verifier=token_verifier, ingestion_settings=ingestion_settings
+        app,
+        engine=engine,
+        token_verifier=token_verifier,
+        ingestion_settings=ingestion_settings,
+        statement_settings=statement_settings,
     )
     _configure(app)
     return app
@@ -126,9 +142,12 @@ def install_state(
     engine: Engine,
     token_verifier: TokenVerifier,
     ingestion_settings: IngestionSettings | None = None,
+    statement_settings: StatementSettings | None = None,
 ) -> None:
     app.state.engine = engine
     app.state.session_factory = create_session_factory(engine)
+    app.state.statement_session_factory = statement_session_factory(app.state.session_factory)
+    app.state.statement_settings = statement_settings or StatementSettings()
     app.state.token_verifier = token_verifier
     app.state.ingestion_settings = ingestion_settings
     if ingestion_settings is not None:
@@ -143,6 +162,8 @@ def _configure(app: FastAPI) -> None:
     app.include_router(health.router)
     app.include_router(commission_rates_api.router)
     app.include_router(source_ingestion_api.router)
+    app.include_router(statement_api.admin_router)
+    app.include_router(statement_api.host_router)
 
 
 def create_app(environ: Mapping[str, str] | None = None) -> FastAPI:
@@ -161,6 +182,7 @@ def create_app(environ: Mapping[str, str] | None = None) -> FastAPI:
             engine=result.engine,
             token_verifier=result.token_verifier,
             ingestion_settings=result.ingestion_settings,
+            statement_settings=result.statement_settings,
         )
         logger.info("startup.ready keys=%s", ",".join(sorted(result.token_verifier.key_ids)))
         scheduler = None
@@ -170,9 +192,20 @@ def create_app(environ: Mapping[str, str] | None = None) -> FastAPI:
             logger.info(
                 "source_ingestion.started interval=%s", result.ingestion_settings.interval_seconds
             )
+        statement_jobs = None
+        if result.statement_settings is not None and result.statement_settings.enabled:
+            statement_jobs = StatementScheduler(
+                result.engine, app.state.statement_session_factory, result.statement_settings
+            )
+            statement_jobs.start()
+            logger.info(
+                "statement_jobs.started interval=%s", result.statement_settings.interval_seconds
+            )
         try:
             yield
         finally:
+            if statement_jobs is not None:
+                await statement_jobs.stop()
             if scheduler is not None:
                 await scheduler.stop()
             result.engine.dispose()

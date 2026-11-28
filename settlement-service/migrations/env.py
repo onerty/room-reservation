@@ -12,6 +12,7 @@ from alembic import context
 
 import settlement.commission_policy.models  # noqa: F401  표를 메타데이터에 등록합니다.
 import settlement.source_ingestion.models  # noqa: F401  U9 표도 등록합니다.
+import settlement.statement.models  # noqa: F401  U10 표도 등록합니다.
 from settlement.config import mask_url, migration_db_url
 from settlement.db import Base, create_db_engine
 
