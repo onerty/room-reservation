@@ -29,11 +29,14 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class UserService {
 
+    static final String CERTIFICATION_SENT_MESSAGE = "인증번호가 발송되었습니다";
+
     private final UserRepository userRepository;
     private final AgreementRepository agreementRepository;
     private final TermRepository termRepository;
     private final NicknameRepository nicknameRepository;
     private final StringRedisTemplate redisTemplate;
+    private final CertificationCodeLogger certificationCodeLogger;
 
     public UserSignupResponse registerUser(UserSignupRequest signupDto) {
         validateDuplicateUserAttributes(signupDto.uid(), signupDto.nick());
@@ -161,7 +164,8 @@ public class UserService {
     public String sendCertification(String phoneNumber) {
         String code = String.valueOf((int) (Math.random() * 9000) + 1000);
         redisTemplate.opsForValue().set(phoneNumber, code, 5, TimeUnit.MINUTES);
-        return phoneNumber + " 로 인증번호가 발송되었습니다: " + code;
+        certificationCodeLogger.log(phoneNumber, code);
+        return CERTIFICATION_SENT_MESSAGE;
     }
 
     public void verifyCertification(VerifyCertificationRequest request) {

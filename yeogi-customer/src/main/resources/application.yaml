@@ -33,3 +33,18 @@ spring:
 
 server:
   port: 8083
+
+# 휴대폰 인증번호를 로그에 남길지(실제 SMS 연동 전 개발용). 기본은 남기지 않고, local·dev 프로필에서만 켭니다.
+# prod 프로필이 켜져 있으면 이 값과 관계없이 남기지 않습니다(CertificationCodeLogger).
+yeogi:
+  certification:
+    log-code: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local | dev
+yeogi:
+  certification:
+    log-code: true
