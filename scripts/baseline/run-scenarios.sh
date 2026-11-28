@@ -145,16 +145,16 @@ st() { sql "SELECT CONCAT(r.status,'|',IFNULL((SELECT GROUP_CONCAT(p.status) FRO
 A=$(d 3); B=$(d 5)
 res "$U" "$A" "$B"; R1=$(j .data.reservationId)
 rec RS1 customer "예약 생성(가입 고객, 2박)" "POST /api/reservation" "$(v '[ "$HTTP" = 200 ] && [ "$(st "$R1")" = "PENDING|-|rooms=2|stock=1,1|cancel=0" ]')" "200, PENDING, 객실 2개 연결, 재고 2→1" "HTTP $HTTP, $(st "$R1")"
-call POST "$CUSTOMER/api/payment" "{\"reservationId\":$R1,\"amount\":100000}"
+call POST "$CUSTOMER/api/payment" "{\"reservationId\":$R1,\"amount\":100000}" "$UAT"  # U5: 결제·취소는 예약한 고객의 토큰이 필요(C6)
 rec PY1 customer "결제(정확한 금액)" "POST /api/payment" "$(v '[ "$HTTP" = 200 ] && [ "$(st "$R1")" = "RESERVED|COMPLETED|rooms=2|stock=1,1|cancel=0" ]')" "200, 예약 RESERVED, 결제 COMPLETED" "HTTP $HTTP, $(st "$R1")"
-call DELETE "$CUSTOMER/api/payment" "{\"reservationId\":$R1}"; c1=$HTTP
-call DELETE "$CUSTOMER/api/payment" "{\"reservationId\":$R1}"; c2=$HTTP
+call DELETE "$CUSTOMER/api/payment" "{\"reservationId\":$R1}" "$UAT"; c1=$HTTP
+call DELETE "$CUSTOMER/api/payment" "{\"reservationId\":$R1}" "$UAT"; c2=$HTTP
 rec PY2 customer "결제 취소(환불·재고 반환)" "DELETE /api/payment" "$(v '[ "$c1" = 200 ] && [ "$(st "$R1")" = "CANCELED|CANCELED|rooms=0|stock=2,2|cancel=1" ] && [ "${c2:0:1}" = 4 ]')" "200, 예약·결제 CANCELED, 객실 해제, 재고 1→2, 환불 기록 1건, 재취소 4xx" "HTTP $c1, $(st "$R1"), 재취소 HTTP $c2"
 
 A=$(d 7); B=$(d 8)
 res "$U" "$A" "$B"; R2=$(j .data.reservationId)
-call POST "$CUSTOMER/api/payment" "{\"reservationId\":$R2,\"amount\":1}"; m1=$HTTP
-call POST "$CUSTOMER/api/payment" "{\"reservationId\":$R2,\"amount\":50000}"; m2=$HTTP
+call POST "$CUSTOMER/api/payment" "{\"reservationId\":$R2,\"amount\":1}" "$UAT"; m1=$HTTP
+call POST "$CUSTOMER/api/payment" "{\"reservationId\":$R2,\"amount\":50000}" "$UAT"; m2=$HTTP
 paid=$(sql "SELECT IFNULL(GROUP_CONCAT(CONCAT(status,':',IF(paid_at IS NULL,'시각없음','시각있음'))),'-') FROM payment WHERE reservation_id=$R2")
 rec PY3 customer "금액 불일치 결제 후 재결제" "POST /api/payment" "$(v '[ "${m1:0:1}" = 4 ] && [ "$m2" = 200 ] && [ "$(st "$R2" | cut -d"|" -f1)" = RESERVED ] && echo "$paid" | grep -q "COMPLETED"')" "1차 4xx, 2차 200, 예약 RESERVED와 COMPLETED 결제 1건" "1차 HTTP $m1, 2차 HTTP $m2, $(st "$R2" | cut -d'|' -f1-2), 결제 $paid"
 
@@ -162,7 +162,11 @@ A=$(d 9); B=$(d 10)
 res 900 "$A" "$B"; R3=$(j .data.reservationId)
 call POST "$CUSTOMER/api/payment" "{\"reservationId\":$R3,\"amount\":50000}"; o1=$HTTP
 call DELETE "$CUSTOMER/api/payment" "{\"reservationId\":$R3}"; o2=$HTTP
-rec PY4 customer "남의 예약 결제·취소 거부(인증 없이 호출)" "POST·DELETE /api/payment" "$(v '[ "${o1:0:1}" = 4 ] && [ "${o2:0:1}" = 4 ]')" "토큰 없는 결제·취소 401/403" "결제 HTTP $o1, 취소 HTTP $o2"
+# U5: R3은 시드 고객(900)의 예약입니다. 가입 고객 토큰으로 보내면 403 p0002여야 합니다.
+call POST "$CUSTOMER/api/payment" "{\"reservationId\":$R3,\"amount\":50000}" "$UAT"; o3=$HTTP; o3c=$(j .meta.code)
+call DELETE "$CUSTOMER/api/payment" "{\"reservationId\":$R3}" "$UAT"; o4=$HTTP; o4c=$(j .meta.code)
+o5=$(st "$R3" | cut -d"|" -f1-2)
+rec PY4 customer "남의 예약 결제·취소 거부(토큰 없음 401, 다른 고객 403)" "POST·DELETE /api/payment" "$(v '[ "$o1" = 401 ] && [ "$o2" = 401 ] && [ "$o3" = 403 ] && [ "$o3c" = p0002 ] && [ "$o4" = 403 ] && [ "$o4c" = p0002 ] && [ "$o5" = "PENDING|-" ]')" "토큰 없는 결제·취소 401, 다른 고객 토큰의 결제·취소 403 p0002, 예약·결제 그대로" "토큰 없음: 결제 HTTP $o1, 취소 HTTP $o2 / 다른 고객: 결제 HTTP $o3 $o3c, 취소 HTTP $o4 $o4c / $o5"
 
 A=$(d 11); B=$(d 12)
 for u in "$U" 900 "$U"; do curl -s -o /dev/null -X POST "$CUSTOMER/api/reservation" -H 'Content-Type: application/json' -H "Authorization: Bearer $(tok "$u")" -d "{\"userId\":$u,\"roomTypeId\":1,\"checkIn\":\"$A\",\"checkOut\":\"$B\",\"guestCount\":2}" & done; wait
