@@ -16,7 +16,10 @@ tasks.register('testKst', Test) {
     testClassesDirs = sourceSets.test.output.classesDirs
     classpath = sourceSets.test.runtimeClasspath
     useJUnitPlatform()
-    filter { includeTestsMatching 'com.onerty.yeogi.common.UtcStorageTest' }
+    filter {
+        includeTestsMatching 'com.onerty.yeogi.common.UtcStorageTest'
+        includeTestsMatching 'com.onerty.yeogi.common.settlement.outbox.SettlementEventTimeZoneTest'
+    }
     systemProperty 'user.timezone', 'Asia/Seoul'
     mustRunAfter tasks.named('test')
 }

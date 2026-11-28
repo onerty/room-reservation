@@ -40,6 +40,13 @@ def main():
         package, _, filename = source.rpartition("/")
         lines = ET.parse(report).findall(f"./package[@name='{package}']/sourcefile[@name='{filename}']/line")
         if not lines:
+            # JaCoCo leaves out classes without executable code (for example an interface with only
+            # abstract methods and constants). Accept that only when the compiled class exists, so a
+            # stale or missing report still fails.
+            compiled = Path(module, "build/classes/java/main", package, filename.removesuffix(".java") + ".class")
+            if compiled.is_file():
+                print(f"{path}: no executable lines")
+                continue
             parser.exit(1, f"Missing JaCoCo source: {path}\n")
         executable = [line for line in lines if int(line.attrib["nr"]) in changed]
         hits = sum(int(line.attrib["ci"]) > 0 for line in executable)

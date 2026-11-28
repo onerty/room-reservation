@@ -1,0 +1,31 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-settlement-outbox",
+  "version": 1,
+  "writes": [
+    { "path": "yeogi-migration/src/main/resources/db/migration/V3__settlement_event.sql" },
+    { "path": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java" },
+    { "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/settlement/outbox/AggregateType.java" },
+    { "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/settlement/outbox/InvalidSettlementEventException.java" },
+    { "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/settlement/outbox/JdbcSettlementEventStore.java" },
+    { "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/settlement/outbox/SettlementEvent.java" },
+    { "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventPayloadWriter.java" },
+    { "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventReader.java" },
+    { "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventRecorder.java" },
+    { "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventType.java" },
+    { "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/settlement/outbox/OutboxTestSupport.java" },
+    { "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventApiSurfaceTest.java" },
+    { "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventConcurrencyTest.java" },
+    { "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventPayloadWriterTest.java" },
+    { "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventRecorderTransactionTest.java" },
+    { "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventStoreIntegrationTest.java" },
+    { "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventTimeZoneTest.java" },
+    { "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventTypeTest.java" },
+    { "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/settlement/outbox/SettlementEventValidationTest.java" },
+    { "path": "yeogi-common/build.gradle" },
+    { "path": "scripts/migration/migration-only-tables.txt" },
+    { "path": "scripts/verify.sh" },
+    { "path": "scripts/coverage/diff-coverage.py" },
+    { "path": "scripts/coverage/test-diff-coverage.sh" }
+  ]
+}
