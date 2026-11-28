@@ -5,7 +5,7 @@
 > 근거 문서: `codekb/room-reservation-fork/code-quality-assessment.md`, `inception/requirements-analysis/requirements.md`, `inception/units-generation/unit-of-work.md`
 > 검증 키트: [`scripts/baseline/`](../../../../../../scripts/baseline/README.md) · 요약: 저장소 루트 `README.md`의 "기존 서비스 기능 검증 현황"
 
-**판정: 구현을 막는 선행 오류 없음.** 22개 검증 대상 중 PASS 10, FAIL 10, BLOCKED 1, NOT TESTED 1입니다. 정산의 원천 데이터와 직접 관련된 결함(예약·결제·취소)은 승인된 단위(U3·U4·U5·U6)에서 해결됩니다. 회원 인증 보안 결함, 숙소 객실 조회 오류, 객실 생성 배치 오류는 승인된 범위 밖이므로 별도 bugfix 후보로 분리합니다.
+**판정: 구현을 막는 선행 오류 없음.** 22개 검증 대상 중 PASS 10, FAIL 10, BLOCKED 1, NOT TESTED 1입니다(2026-11-29 #14 반영 후 23개 중 PASS 11: Redis 연결 설정 대상 추가). 정산의 원천 데이터와 직접 관련된 결함(예약·결제·취소)은 승인된 단위(U3·U4·U5·U6)에서 해결됩니다. 회원 인증 보안 결함, 숙소 객실 조회 오류, 객실 생성 배치 오류는 승인된 범위 밖이므로 별도 bugfix 후보로 분리합니다.
 
 ## 1. 검증 대상 식별
 
@@ -26,6 +26,7 @@ Controller와 Batch 코드(`@RestController`, `@*Mapping`, `JobBuilder`, `Applic
 - 커밋: `feature-try-ai-dlc` `644bdd7` 기준 (소스 코드 변경 없음)
 - DB: 로컬 `compose.yaml`의 MySQL 8.4, **격리 스키마 `yeogi_baseline`** (개발 스키마 `yeogi-v2`는 건드리지 않음). 실행마다 비우고 각 앱의 자동 스키마 갱신으로 테이블을 만듦
 - Redis: 앱이 실제로 쓰는 `localhost:6379` DB 0. 앱은 `.env`의 `REDIS_HOST/REDIS_PORT`를 무시합니다(`RedissonConfig`의 고정 주소를 Redisson 스타터가 Spring Data Redis에도 씀). 그래서 테스트용 키만 만들고 실행 후 지움
+  - 2026-11-29 #14([PR #32](https://github.com/onerty/room-reservation/pull/32)) 이후: 앱이 `spring.data.redis.*`(`REDIS_HOST`·`REDIS_PORT`)를 읽음. 키트는 `.env`의 Redis와 `BASELINE_REDIS_DB`(1~15)를 써서 브랜치마다 Redis 키를 분리함
 - 앱: admin(8082), customer(8083), host(8084), batch(8085)를 boot jar로 실행. batch만 `P6SPY_DB_URL`, `SPRING_BATCH_JDBC_INITIALIZE_SCHEMA=always`를 실행 시 환경 변수로 지정
 - 외부 부작용: SMS 발송과 PG 연동 코드가 없음(인증번호는 Redis에만 저장, 결제는 금액 비교만). 외부 호출 없음
 - 실행: 2026-11-28 1차(예약·결제·취소·동시성·만료·객실 생성), 같은 날 2차(전체 22개 대상, 키트로 재실행). 두 실행에서 겹치는 항목의 결과는 같았습니다.
@@ -67,6 +68,7 @@ Controller와 Batch 코드(`@RestController`, `@*Mapping`, `JobBuilder`, `Applic
 | CA1b | 로그인 응답 | 비밀번호 비노출 | **응답의 `user` 객체에 비밀번호 포함** | FAIL |
 | CA2 | 내 정보 | 토큰 있으면 200, 없으면 401/403 | 200 / **500** (인증 주체가 없을 때 처리 안 됨) | FAIL |
 | CA3 | 토큰 갱신 | 200, 새 access 토큰 | 200 (새 access 토큰이 `refreshToken` 필드에 담김) | PASS |
+| RD1 | 앱이 지정한 Redis 사용 (2026-11-29 추가) | `.env`·`BASELINE_REDIS_DB`가 지정한 Redis에 키 저장, `localhost:6379` DB 0에는 없음 | #14 수정 후 지정한 Redis·DB에 저장, DB 0에 없음 | PASS (신규) |
 | CA4 | 로그아웃 | 200, 블랙리스트 등록, 이후 그 토큰과 refresh 토큰 거부 | 200, 등록됨, **로그아웃한 토큰으로 /me 200, refresh 갱신 200** (블랙리스트를 아무도 확인하지 않음) | FAIL |
 
 참고: 회원가입은 휴대폰 인증을 마쳤는지 확인하지 않습니다(인증 없이 가입 가능). 요구사항이 정의되지 않아 판정 대상에서 뺐습니다.
@@ -124,7 +126,7 @@ BA1 참고: 만료 배치는 앱을 띄울 때 한 번만 돌고 주기 실행�
 | 숙소의 예약 가능 객실 유형 조회 | FAIL | **별도 bugfix 후보 (범위 밖)** | 정산과 무관하고, 예약 API는 객실 유형 ID로 바로 호출할 수 있어 흐름을 막지 않음 |
 | 객실 생성 배치 | FAIL | **별도 bugfix 후보 (범위 밖)** | 테스트는 숙소 등록으로 객실을 만들 수 있어 구현을 막지 않음. 운영에서는 다음 달 말 이후 예약이 불가능해짐 |
 | 앱과 DB의 시각 기준 차이 (앱 KST, MySQL `NOW()` UTC) | 결정됨 | decisions ADR-015: 저장 UTC, 업무 날짜·기간 KST. U1에서 세션 UTC 설정, 각 Unit에 적용 | 2026-11-28 사람 결정 |
-| Redis 설정 무시 (`.env` 대신 `localhost:6379` 고정) | 주의 | U3 (#4) 참고 사항 | U3가 RS256 키 주입 방식을 정할 때 같은 설정 방식 문제를 확인 |
+| Redis 설정 무시 (`.env` 대신 `localhost:6379` 고정) | 해결 (RD1 PASS) | #14, [PR #32](https://github.com/onerty/room-reservation/pull/32) 머지(2026-11-29) | 기준선 회귀 0건. U3가 RS256 키 주입 방식을 정할 때 같은 `spring.*` 설정 방식을 참고 |
 
 ## 6. 특성 테스트 기대값으로 쓸 현재 동작
 

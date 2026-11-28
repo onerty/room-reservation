@@ -87,17 +87,17 @@ bolt-plan이 Bolt에만 배정하고 단위를 정하지 않았던 5건(U9 끝�
 
 | 이슈 | 내용 | 기준선 항목 | 겹치는 정산 Unit | 권장 병합 시점 | 상태 |
 |---|---|---|---|---|---|
-| [#13](https://github.com/onerty/room-reservation/issues/13) | 기준선 키트 병렬 실행 지원 | - | 없음 | 가장 먼저 | 이슈 생성 |
-| [#14](https://github.com/onerty/room-reservation/issues/14) | Redis 설정이 .env 무시 | 신규 | U4, U1(설정 파일) | U4 전 | 이슈 생성 |
-| [#15](https://github.com/onerty/room-reservation/issues/15) | 인증번호 응답 노출 | CU3b | 없음 | 아무 때나 | 이슈 생성 |
+| [#13](https://github.com/onerty/room-reservation/issues/13) | 기준선 키트 병렬 실행 지원 | - | 없음 | 가장 먼저 | [PR #30](https://github.com/onerty/room-reservation/pull/30) 머지됨 |
+| [#14](https://github.com/onerty/room-reservation/issues/14) | Redis 설정이 .env 무시 | 신규 | U4, U1(설정 파일) | U4 전 | [PR #32](https://github.com/onerty/room-reservation/pull/32) 머지됨 |
+| [#15](https://github.com/onerty/room-reservation/issues/15) | 인증번호 응답 노출 | CU3b | 없음 | 아무 때나 | 구현 중 (`bugfix-15/certification-exposure`) |
 | [#16](https://github.com/onerty/room-reservation/issues/16) | 비밀번호 평문 저장·비교 | CU5b | U3 | U3 전 | 이슈 생성 |
 | [#17](https://github.com/onerty/room-reservation/issues/17) | 로그인 응답 비밀번호 노출 | CA1b | U3 | U3 전 | 이슈 생성 |
 | [#18](https://github.com/onerty/room-reservation/issues/18) | 로그아웃 토큰 계속 동작 | CA4 | U3, #14 | U3 후·U5 전 | 이슈 생성 |
 | [#19](https://github.com/onerty/room-reservation/issues/19) | 토큰 없는 /me 500 | CA2 | U3, U5 | U3 후·U5 전 | 이슈 생성 |
 | [#20](https://github.com/onerty/room-reservation/issues/20) | 객실 유형 조회 500 | RO3 | 없음 | 아무 때나 | 이슈 생성 |
 | [#21](https://github.com/onerty/room-reservation/issues/21) | 객실 생성 배치 실패 | BA2 | U6, U7, U1(설정 파일) | U6 전 | 이슈 생성 |
-| [#23](https://github.com/onerty/room-reservation/issues/23) | JDK 17에서 yeogi-batch 컴파일 실패(하위 모듈 toolchain 미적용, `removeFirst`) | 빌드 | U1(검증 선행 조건), #21(같은 파일) | U1 검증 전, #21 전 | [PR #24](https://github.com/onerty/room-reservation/pull/24) 열림 |
-| [#25](https://github.com/onerty/room-reservation/issues/25) | 배치 검증이 만료 Job 완료 전에 앱 종료(BA1 간헐 실패, 키트 경쟁 조건) | BA1 | 없음(#13과 같은 키트 파일) | #13과 함께 | 이슈 생성 |
+| [#23](https://github.com/onerty/room-reservation/issues/23) | JDK 17에서 yeogi-batch 컴파일 실패(하위 모듈 toolchain 미적용, `removeFirst`) | 빌드 | U1(검증 선행 조건), #21(같은 파일) | U1 검증 전, #21 전 | [PR #24](https://github.com/onerty/room-reservation/pull/24) 머지됨 |
+| [#25](https://github.com/onerty/room-reservation/issues/25) | 배치 검증이 만료 Job 완료 전에 앱 종료(BA1 간헐 실패, 키트 경쟁 조건) | BA1 | 없음(#13과 같은 키트 파일) | #13과 함께 | [PR #30](https://github.com/onerty/room-reservation/pull/30) 머지됨 |
 - 2026-11-28: 기준선 커밋 2개 push. 범위 밖 bugfix 이슈 #13~#21 등록, 병합 순서와 PR 검증 규칙을 #12와 project.md에 기록. 시각 기준 결정(ADR-015)을 설계 문서와 #3·#6에 반영.
 - 2026-11-28: `0321fdd` push. 시각 기준(ADR-015) 섹션을 단위 이슈 #1·#2·#5·#7·#8·#9·#10·#11에 추가(#3·#6은 앞서 반영). U3(#4)는 영향 없음(JWT 만료는 epoch 기준).
 - 2026-11-28: U1 Code Generation 계획 승인(변경 요청 1회 반영). 구현 중 JDK 17 컴파일 실패를 발견해 #23 등록, `bugfix-23/java17-build` PR #24. U1 검증(계획 Step 15)과 `yeogi-v2` 적용(Step 14)은 #24 머지 후.
