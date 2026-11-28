@@ -2,6 +2,7 @@ package com.onerty.yeogi.customer.reservation;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import com.onerty.yeogi.common.identity.token.TokenIssuer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -41,6 +42,8 @@ class ReservationConcurrencyTest {
     @Autowired
     private MockMvc mvc;
     @Autowired
+    private TokenIssuer issuer;
+    @Autowired
     private JdbcTemplate jdbc;
     @Autowired
     private HikariDataSource dataSource;
@@ -65,7 +68,7 @@ class ReservationConcurrencyTest {
                 futures.add(pool.submit(() -> {
                     ready.countDown();
                     start.await();
-                    return mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON).content(body))
+                    return mvc.perform(ReservationTestFixture.reservation(issuer, body))
                             .andReturn().getResponse().getStatus();
                 }));
             }
@@ -115,8 +118,7 @@ class ReservationConcurrencyTest {
         int reservationsBefore = fx.reservations(in);
         int stockBefore = fx.stock(in);
 
-        int status = mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON)
-                .content(fx.body(fx.newUser(), in, in.plusDays(1)))).andReturn().getResponse().getStatus();
+        int status = mvc.perform(ReservationTestFixture.reservation(issuer, fx.body(fx.newUser(), in, in.plusDays(1)))).andReturn().getResponse().getStatus();
 
         System.out.println("[rs3] status=" + status + " reservations=" + reservationsBefore + "->" + fx.reservations(in)
                 + " stock=" + stockBefore + "->" + fx.stock(in) + " withoutRoom=" + fx.reservationsWithoutRoom(in));
@@ -163,8 +165,7 @@ class ReservationConcurrencyTest {
                         + " AND date = '" + held + "' FOR UPDATE").close();
             }
             long started = System.nanoTime();
-            int status = mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON)
-                    .content(fx.body(fx.userId, free, free.plusDays(1)))).andReturn().getResponse().getStatus();
+            int status = mvc.perform(ReservationTestFixture.reservation(issuer, fx.body(fx.userId, free, free.plusDays(1)))).andReturn().getResponse().getStatus();
             long millis = (System.nanoTime() - started) / 1_000_000;
             holder.rollback();
 
@@ -180,8 +181,7 @@ class ReservationConcurrencyTest {
         fx.open(in, 2, 2);
         List<Long> paid = new ArrayList<>();
         for (int i = 0; i < 2; i++) {
-            String response = mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON)
-                    .content(fx.body(fx.newUser(), in, in.plusDays(1)))).andReturn().getResponse().getContentAsString();
+            String response = mvc.perform(ReservationTestFixture.reservation(issuer, fx.body(fx.newUser(), in, in.plusDays(1)))).andReturn().getResponse().getContentAsString();
             long id = objectMapper.readTree(response).get("data").get("reservationId").asLong();
             mvc.perform(post("/api/payment").contentType(MediaType.APPLICATION_JSON)
                     .content("{\"reservationId\":" + id + ",\"amount\":" + ReservationTestFixture.PRICE_PER_NIGHT + "}"));
@@ -200,8 +200,7 @@ class ReservationConcurrencyTest {
                 }));
                 futures.add(pool.submit(() -> {
                     start.await();
-                    return mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON)
-                            .content(fx.body(fx.newUser(), in, in.plusDays(1)))).andReturn().getResponse().getStatus();
+                    return mvc.perform(ReservationTestFixture.reservation(issuer, fx.body(fx.newUser(), in, in.plusDays(1)))).andReturn().getResponse().getStatus();
                 }));
             }
             start.countDown();

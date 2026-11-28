@@ -37,7 +37,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     // 회원 전용 경로 관리
     private boolean isProtectedPath(String path) {
-        return path.startsWith("/api/users");
+        // 예약 생성은 예약자를 토큰에서 정하므로 같은 필터를 거칩니다(#63). 결제·취소(/api/payment)는 U5 범위라 그대로입니다.
+        return path.startsWith("/api/users") || path.startsWith("/api/reservation");
     }
 
     @Override

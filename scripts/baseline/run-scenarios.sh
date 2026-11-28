@@ -135,7 +135,11 @@ rec RO3 customer "숙소의 예약 가능 객실 유형 조회" "GET /api/rooms/
 
 # ───────── customer: 예약·결제·취소 ─────────
 U=${UID_:-900}
-res() { call POST "$CUSTOMER/api/reservation" "{\"userId\":$1,\"roomTypeId\":1,\"checkIn\":\"$2\",\"checkOut\":\"$3\",\"guestCount\":2}"; }
+# 예약은 인증이 필요하고 예약자는 토큰의 회원입니다(#63). 가입 고객(CA4에서 로그아웃함)과 보조 고객(900)으로 새로 로그인합니다.
+login_at() { call POST "$CUSTOMER/api/users/v1/auth/token" "{\"email\":\"$1\",\"password\":\"$2\"}"; j '.data.accessToken'; }
+UAT=$(login_at "$EMAIL" "$PW"); SAT=$(login_at seed-user@baseline.test 'Seed1234!')
+tok() { if [ "$1" = 900 ]; then echo "$SAT"; else echo "$UAT"; fi; }
+res() { call POST "$CUSTOMER/api/reservation" "{\"userId\":$1,\"roomTypeId\":1,\"checkIn\":\"$2\",\"checkOut\":\"$3\",\"guestCount\":2}" "$(tok "$1")"; }
 st() { sql "SELECT CONCAT(r.status,'|',IFNULL((SELECT GROUP_CONCAT(p.status) FROM payment p WHERE p.reservation_id=r.id),'-'),'|rooms=',(SELECT COUNT(*) FROM room m WHERE m.reservation_id=r.id AND m.status='RESERVED'),'|stock=',(SELECT GROUP_CONCAT(stock ORDER BY date) FROM room_type_stock WHERE date>=r.check_in AND date<r.check_out),'|cancel=',(SELECT COUNT(*) FROM payment_cancel)) FROM reservation r WHERE r.id=$1"; }
 
 A=$(d 3); B=$(d 5)
@@ -161,14 +165,20 @@ call DELETE "$CUSTOMER/api/payment" "{\"reservationId\":$R3}"; o2=$HTTP
 rec PY4 customer "남의 예약 결제·취소 거부(인증 없이 호출)" "POST·DELETE /api/payment" "$(v '[ "${o1:0:1}" = 4 ] && [ "${o2:0:1}" = 4 ]')" "토큰 없는 결제·취소 401/403" "결제 HTTP $o1, 취소 HTTP $o2"
 
 A=$(d 11); B=$(d 12)
-for u in "$U" 900 "$U"; do curl -s -o /dev/null -X POST "$CUSTOMER/api/reservation" -H 'Content-Type: application/json' -d "{\"userId\":$u,\"roomTypeId\":1,\"checkIn\":\"$A\",\"checkOut\":\"$B\",\"guestCount\":2}" & done; wait
+for u in "$U" 900 "$U"; do curl -s -o /dev/null -X POST "$CUSTOMER/api/reservation" -H 'Content-Type: application/json' -H "Authorization: Bearer $(tok "$u")" -d "{\"userId\":$u,\"roomTypeId\":1,\"checkIn\":\"$A\",\"checkOut\":\"$B\",\"guestCount\":2}" & done; wait
 cc=$(sql "SELECT CONCAT('예약 ',COUNT(*),'건, 객실 연결 ',(SELECT COUNT(*) FROM room WHERE date='$A' AND reservation_id IS NOT NULL),'개, 재고 ',(SELECT stock FROM room_type_stock WHERE date='$A')) FROM reservation WHERE check_in='$A'")
 rec RS2 customer "동시 예약(객실 2개에 3건)" "POST /api/reservation" "$(v '[ "$cc" = "예약 2건, 객실 연결 2개, 재고 0" ]')" "2건만 성공, 객실 2개 연결, 재고 0" "$cc"
 res 900 "$A" "$B"; x=$HTTP
 cc=$(sql "SELECT CONCAT('예약 ',COUNT(*),'건, 재고 ',(SELECT stock FROM room_type_stock WHERE date='$A')) FROM reservation WHERE check_in='$A'")
 rec RS3 customer "매진 날짜 예약 거부" "POST /api/reservation" "$(v '[ "${x:0:1}" = 4 ]')" "4xx(재고 없음)" "HTTP $x, $cc"
-call POST "$CUSTOMER/api/reservation" "{\"userId\":$U,\"roomTypeId\":999,\"checkIn\":\"$A\",\"checkOut\":\"$B\",\"guestCount\":2}"
+call POST "$CUSTOMER/api/reservation" "{\"userId\":$U,\"roomTypeId\":999,\"checkIn\":\"$A\",\"checkOut\":\"$B\",\"guestCount\":2}" "$UAT"
 rec RS4 customer "없는 객실 유형 예약 거부" "POST /api/reservation" "$(v '[ "${HTTP:0:1}" = 4 ]')" "4xx" "HTTP $HTTP $(j .message)"
+
+A=$(d 17); B=$(d 18)
+call POST "$CUSTOMER/api/reservation" "{\"userId\":$U,\"roomTypeId\":1,\"checkIn\":\"$A\",\"checkOut\":\"$B\",\"guestCount\":2}"; n1=$HTTP
+call POST "$CUSTOMER/api/reservation" "{\"userId\":900,\"roomTypeId\":1,\"checkIn\":\"$A\",\"checkOut\":\"$B\",\"guestCount\":2}" "$UAT"; n2=$HTTP; n2c=$(j .meta.code)
+cc=$(sql "SELECT CONCAT('예약 ',COUNT(*),'건, 재고 ',(SELECT stock FROM room_type_stock WHERE date='$A')) FROM reservation WHERE check_in='$A'")
+rec RS5 customer "예약 본인 확인(토큰 필요, 남의 회원 id 거부)" "POST /api/reservation" "$(v '[ "$n1" = 401 ] && [ "$n2" = 403 ] && [ "$n2c" = r0007 ] && [ "$cc" = "예약 0건, 재고 2" ]')" "토큰 없음 401, 다른 회원 id 403(r0007), 예약·재고 변화 없음" "토큰 없음 HTTP $n1, 다른 회원 id HTTP $n2 $n2c, $cc"
 
 # 만료 배치 대상 준비 (run-batch.sh 가 검증)
 A=$(d 14); B=$(d 15)
