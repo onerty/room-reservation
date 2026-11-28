@@ -52,4 +52,13 @@ class ErrorTypeTest {
         assertThat(type.getCode()).isEqualTo("r0008");
         assertThat(java.util.Arrays.stream(ErrorType.values()).filter(t -> t.getCode().equals("r0008"))).hasSize(1);
     }
+
+    @Test
+    void roomCapacityExceededIsBadRequestWithUniqueCode() {
+        ErrorType type = ErrorType.ROOM_CAPACITY_EXCEEDED;
+
+        assertThat(type.getHttpStatus()).isEqualTo(HttpStatus.BAD_REQUEST);
+        assertThat(type.getCode()).isEqualTo("r0009");
+        assertThat(java.util.Arrays.stream(ErrorType.values()).filter(t -> t.getCode().equals("r0009"))).hasSize(1);
+    }
 }
