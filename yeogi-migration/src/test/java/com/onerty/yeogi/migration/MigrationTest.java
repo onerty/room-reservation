@@ -24,6 +24,7 @@ class MigrationTest {
     private static final String V1_1 = "V1_1__convert_kst_to_utc.sql";
     private static final String V2 = "V2__spring_batch_metadata.sql";
     private static final String V3 = "V3__settlement_event.sql";
+    private static final String V4 = "V4__identity_accounts.sql";
     private String schema;
     private String url;
     private String username;
@@ -57,11 +58,11 @@ class MigrationTest {
 
     @Test
     void createsBusinessTablesAndBatchMetadataOnEmptySchema() throws SQLException {
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(4);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(5);
         assertThat(read("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() "
-                + "AND table_name <> 'flyway_schema_history'")).isEqualTo("23");
-        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IN ('1','1.1','2','3')"))
-                .isEqualTo("4");
+                + "AND table_name <> 'flyway_schema_history'")).isEqualTo("25");
+        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IN ('1','1.1','2','3','4')"))
+                .isEqualTo("5");
     }
 
     @Test
@@ -97,6 +98,39 @@ class MigrationTest {
     }
 
     @Test
+    void createsIdentityAccountTablesWithCaseSensitiveLoginIds() throws SQLException {
+        flyway().migrate();
+        assertThat(read("SELECT GROUP_CONCAT(CONCAT(TABLE_NAME, ':', COLLATION_NAME) ORDER BY TABLE_NAME) "
+                + "FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND COLUMN_NAME = 'login_id'"))
+                .isEqualTo("admin_user:utf8mb4_bin,host_credential:utf8mb4_bin");
+        assertThat(read("SELECT GROUP_CONCAT(DISTINCT CONCAT(TABLE_NAME, '.', INDEX_NAME) ORDER BY TABLE_NAME, INDEX_NAME) "
+                + "FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() "
+                + "AND TABLE_NAME IN ('admin_user', 'host_credential') AND NON_UNIQUE = 0 AND INDEX_NAME <> 'PRIMARY'"))
+                .isEqualTo("admin_user.uk_admin_user_login_id,host_credential.uk_host_credential_host,"
+                        + "host_credential.uk_host_credential_login_id");
+        assertThat(read("SELECT CONSTRAINT_NAME FROM information_schema.REFERENTIAL_CONSTRAINTS "
+                + "WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = 'host_credential'"))
+                .isEqualTo("fk_host_credential_host");
+    }
+
+    @Test
+    void identityAccountConstraintsAcceptCaseVariantsAndRejectUnknownHost() throws SQLException {
+        flyway().migrate();
+        String admin = "INSERT INTO admin_user (login_id, password_hash, created_at) VALUES ('%s', 'h', '2026-01-01 00:00:00')";
+        execute(url, admin.formatted("Admin"));
+        execute(url, admin.formatted("admin"));
+        assertThatThrownBy(() -> execute(url, admin.formatted("admin"))).isInstanceOf(SQLException.class);
+        assertThat(read("SELECT COUNT(*) FROM admin_user")).isEqualTo("2");
+        execute(url, "INSERT INTO host (host_id) VALUES (5)");
+        String host = "INSERT INTO host_credential (host_id, login_id, password_hash, created_at) "
+                + "VALUES (%d, '%s', 'h', '2026-01-01 00:00:00')";
+        execute(url, host.formatted(5, "host5"));
+        assertThatThrownBy(() -> execute(url, host.formatted(999, "nohost")))
+                .isInstanceOf(SQLException.class).hasMessageContaining("fk_host_credential_host");
+        assertThatThrownBy(() -> execute(url, host.formatted(5, "second"))).isInstanceOf(SQLException.class);
+    }
+
+    @Test
     void rerunMakesNoChanges() {
         flyway().migrate();
         assertThat(flyway().migrate().migrationsExecuted).isZero();
@@ -105,7 +139,7 @@ class MigrationTest {
     @Test
     void baselinesExistingSchemaAndPreservesBusinessData() throws Exception {
         existingSchema();
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(3);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(4);
         assertThat(read("SELECT type FROM flyway_schema_history WHERE version='1'")).isEqualTo("BASELINE");
         assertThat(read("SELECT nickname FROM users WHERE user_id=73")).isEqualTo("fixture");
         assertThat(read("SELECT COUNT(*) FROM users")).isEqualTo("1");
@@ -196,7 +230,7 @@ class MigrationTest {
     }
 
     private void copyMigrations(Path directory) throws Exception {
-        for (String name : new String[]{V1, V1_1, V2, V3}) {
+        for (String name : new String[]{V1, V1_1, V2, V3, V4}) {
             try (var input = getClass().getResourceAsStream("/db/migration/" + name)) {
                 Files.copy(input, directory.resolve(name));
             }

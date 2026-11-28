@@ -16,6 +16,8 @@ if [[ -f .env ]]; then
     export "${supplied[@]}"
   fi
 fi
+# U3: 사람이 .env에 둔 시드 계정 변수는 검증용 격리 스키마(없는 Host)에 적용되지 않게 지웁니다.
+unset IDENTITY_SEED_HOST_ID IDENTITY_SEED_HOST_LOGIN_ID IDENTITY_SEED_HOST_PASSWORD IDENTITY_SEED_ADMIN_LOGIN_ID IDENTITY_SEED_ADMIN_PASSWORD
 
 stage_spring() (
   : "${DB_URL:?Set DB_URL to a MySQL JDBC URL}"
@@ -99,7 +101,10 @@ stage_spring() (
   ./gradlew :yeogi-migration:bootRun
   ./gradlew :yeogi-customer:bootJar
   log=build/verify/hibernate.log
-  DB_URL="$endpoint$hibernate_schema$query" java -jar yeogi-customer/build/libs/yeogi-customer-0.0.1-SNAPSHOT.jar \
+  # U3: customer는 서명 키 없이 시작하지 않으므로 시험용 키를 만들어 넘깁니다(scripts/identity/dev-keys.sh).
+  identity_env=()
+  while IFS= read -r line; do identity_env+=("$line"); done < <(bash scripts/identity/dev-keys.sh build/verify/identity-keys)
+  env "${identity_env[@]}" DB_URL="$endpoint$hibernate_schema$query" java -jar yeogi-customer/build/libs/yeogi-customer-0.0.1-SNAPSHOT.jar \
     --server.port=0 --spring.jpa.hibernate.ddl-auto=update >"$log" 2>&1 &
   hibernate_pid=$!
   for ((attempt=0; attempt<90; attempt++)); do
@@ -116,14 +121,19 @@ stage_spring() (
   hibernate_pid=
   bash scripts/migration/compare-schema.sh "$VERIFY_DB_NAME" "$hibernate_schema"
   echo "Fresh Flyway schema matches the existing business schema"
+  # U3: V1 이후 마이그레이션이 만드는 엔티티 표는 기존 DB(V1 기준선)에 없으므로, 기준선 경로에서는 지우고 Flyway가 만들게 합니다.
+  while IFS= read -r table; do
+    [[ -z $table || $table == \#* ]] && continue
+    mysql_cli --execute "DROP TABLE \`$hibernate_schema\`.\`$table\`;"
+  done < scripts/migration/post-baseline-entity-tables.txt
   DB_URL="$endpoint$hibernate_schema$query" ./gradlew :yeogi-migration:bootRun
   bash scripts/migration/compare-schema.sh --all-tables "$VERIFY_DB_NAME" "$hibernate_schema"
   fresh_history="$(mysql_cli --batch --skip-column-names "$VERIFY_DB_NAME" --execute \
     "SELECT CONCAT_WS(':', version, type, success) FROM flyway_schema_history ORDER BY installed_rank")"
   existing_history="$(mysql_cli --batch --skip-column-names "$hibernate_schema" --execute \
     "SELECT CONCAT_WS(':', version, type, success) FROM flyway_schema_history ORDER BY installed_rank")"
-  if [[ $fresh_history != $'1:SQL:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1' ||
-        $existing_history != $'1:BASELINE:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1' ]]; then
+  if [[ $fresh_history != $'1:SQL:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1\n4:SQL:1' ||
+        $existing_history != $'1:BASELINE:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1\n4:SQL:1' ]]; then
     echo "Unexpected Flyway migration history" >&2
     exit 1
   fi

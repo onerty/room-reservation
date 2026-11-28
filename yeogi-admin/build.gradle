@@ -1,5 +1,8 @@
 dependencies {
     implementation(project(":yeogi-common"))
+    // 테스트에서 발급된 토큰의 머리글·클레임을 읽습니다(U3). 버전은 yeogi-common과 같습니다.
+    testImplementation 'com.nimbusds:nimbus-jose-jwt:9.37.3'
+    implementation 'org.springframework.security:spring-security-crypto'
 }
 
 dependencies {

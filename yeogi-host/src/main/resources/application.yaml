@@ -51,3 +51,15 @@ logging:
             JdbcTemplate: DEBUG
             StatementCreatorUtils: TRACE
           datasource: DEBUG
+
+yeogi:
+  identity:
+    enabled: true
+    # U3: 서명 키는 파일 경로와 kid만 환경 변수로 받습니다(키 내용·비밀번호는 저장소에 두지 않음).
+    jwt:
+      private-key-file: ${IDENTITY_JWT_PRIVATE_KEY_FILE:}
+      kid: ${IDENTITY_JWT_KID:}
+      public-keys-dir: ${IDENTITY_JWT_PUBLIC_KEYS_DIR:}
+    # 시드 계정은 실행 환경의 IDENTITY_SEED_* 변수로만 만듭니다(없으면 건너뜀, BR5.1).
+    seed:
+      account-type: HOST

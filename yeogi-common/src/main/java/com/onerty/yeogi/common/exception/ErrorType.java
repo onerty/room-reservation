@@ -26,6 +26,7 @@ public enum ErrorType {
     EXPIRED_ACCESS_TOKEN("b0005", HttpStatus.UNAUTHORIZED, "만료된 액세스 토큰입니다"),
     EXPIRED_REFRESH_TOKEN("b0006", HttpStatus.FORBIDDEN, "만료된 리프레시 토큰입니다"),
     LOGGED_OUT_TOKEN("b0007", HttpStatus.UNAUTHORIZED, "로그아웃된 토큰입니다"),
+    INVALID_CREDENTIALS("b0008", HttpStatus.UNAUTHORIZED, "아이디 또는 비밀번호가 올바르지 않습니다"),
 
     ALREADY_EXIST_TERM("t0001", HttpStatus.CONFLICT, "이미 존재하는 약관입니다."),
     TERM_NOT_FOUND("t0002", HttpStatus.NOT_FOUND, "해당 약관을 찾을 수 없습니다."),

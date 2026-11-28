@@ -39,6 +39,13 @@ server:
 yeogi:
   certification:
     log-code: false
+  identity:
+    enabled: true
+    # U3: 서명 키는 파일 경로와 kid만 환경 변수로 받습니다(키 내용·비밀번호는 저장소에 두지 않음).
+    jwt:
+      private-key-file: ${IDENTITY_JWT_PRIVATE_KEY_FILE:}
+      kid: ${IDENTITY_JWT_KID:}
+      public-keys-dir: ${IDENTITY_JWT_PUBLIC_KEYS_DIR:}
 
 ---
 spring:

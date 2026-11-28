@@ -23,6 +23,30 @@ configurations {
     }
 }
 
+// U3: customer·host·admin 테스트가 쓰는 시험용 RSA 키 쌍(실행 중 생성, 저장소에 두지 않음)
+def testIdentityKeysDir = layout.buildDirectory.dir('test-identity-keys')
+tasks.register('generateTestIdentityKeys') {
+    description = 'Generates a throwaway RSA key pair for identity tests (U3).'
+    def outputDir = testIdentityKeysDir.get().asFile
+    outputs.dir(outputDir)
+    doLast {
+        def privateFile = new File(outputDir, 'test-1.private.pem')
+        def publicFile = new File(outputDir, 'public/test-1.pem')
+        if (privateFile.isFile() && publicFile.isFile()) {
+            return
+        }
+        publicFile.parentFile.mkdirs()
+        def generator = java.security.KeyPairGenerator.getInstance('RSA')
+        generator.initialize(2048)
+        def pair = generator.generateKeyPair()
+        def pem = { String type, byte[] der ->
+            "-----BEGIN ${type}-----\n" + java.util.Base64.getMimeEncoder(64, '\n'.bytes).encodeToString(der) + "\n-----END ${type}-----\n"
+        }
+        privateFile.text = pem('PRIVATE KEY', pair.private.encoded)
+        publicFile.text = pem('PUBLIC KEY', pair.public.encoded)
+    }
+}
+
 // 공통 dependencies (하위 모듈에서 중복 제거)
 subprojects {
     apply plugin: 'java'
@@ -60,6 +84,13 @@ subprojects {
     tasks.named('test') {
         useJUnitPlatform()
         finalizedBy tasks.named('jacocoTestReport')
+        if (project.name in ['yeogi-customer', 'yeogi-host', 'yeogi-admin']) {
+            dependsOn rootProject.tasks.named('generateTestIdentityKeys')
+            def keys = rootProject.layout.buildDirectory.dir('test-identity-keys').get().asFile
+            systemProperty 'yeogi.identity.jwt.private-key-file', new File(keys, 'test-1.private.pem').path
+            systemProperty 'yeogi.identity.jwt.kid', 'test-1'
+            systemProperty 'yeogi.identity.jwt.public-keys-dir', new File(keys, 'public').path
+        }
     }
 
     tasks.named('jacocoTestReport') {

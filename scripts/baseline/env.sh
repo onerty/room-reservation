@@ -27,6 +27,8 @@ if [ ! -f "$ENV_FILE" ]; then
   exit 1
 fi
 set -a; . "$ENV_FILE"; set +a
+# U3: 사람이 .env에 둔 시드 계정 변수는 검증용 격리 스키마(없는 Host)에 적용되지 않게 지웁니다.
+unset IDENTITY_SEED_HOST_ID IDENTITY_SEED_HOST_LOGIN_ID IDENTITY_SEED_HOST_PASSWORD IDENTITY_SEED_ADMIN_LOGIN_ID IDENTITY_SEED_ADMIN_PASSWORD
 
 # 브랜치 요약: 브랜치 이름의 첫 '/' 앞부분(bugfix-13/x → bugfix_13). 소문자·숫자·_만 남기고 30자로 자릅니다.
 BRANCH="$(git -C "$ROOT" rev-parse --abbrev-ref HEAD 2>/dev/null || echo local)"
@@ -62,6 +64,8 @@ export DB_URL="$BASE_DB_URL"
 export P6SPY_DB_URL="${BASE_DB_URL/jdbc:mysql:/jdbc:p6spy:mysql:}"
 export SPRING_BATCH_JDBC_INITIALIZE_SCHEMA=never
 export SPRING_DATA_REDIS_DATABASE="$BASELINE_REDIS_DB"   # 앱(customer)이 읽는 Redis DB 번호
+# U3: 앱(admin·customer·host)은 서명 키 없이 시작하지 않으므로 시험용 키를 만들어 내보냅니다.
+while IFS= read -r identity_line; do export "$identity_line"; done < <(bash "$ROOT/scripts/identity/dev-keys.sh" "$OUT/identity-keys")
 
 ADMIN_PORT=$((8082 + BASELINE_PORT_OFFSET))
 CUSTOMER_PORT=$((8083 + BASELINE_PORT_OFFSET))
