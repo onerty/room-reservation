@@ -1,5 +1,9 @@
 package com.onerty.yeogi.customer.reservation;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import org.springframework.http.MediaType;
+import com.onerty.yeogi.common.identity.token.TokenType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.onerty.yeogi.common.identity.token.TokenIssuer;
 import com.onerty.yeogi.common.settlement.outbox.AggregateType;
@@ -41,7 +45,10 @@ import static org.assertj.core.api.Assertions.assertThat;
  * <p>실제 Spring 트랜잭션으로 아웃박스에 씁니다.
  * <ul>
  *   <li>예약 API(고객 토큰) 세 번: U4가 {@code ReservationStatusChanged} 세 건을 커밋합니다.</li>
- *   <li>R1의 {@code PaymentCompleted}: U2 기록 기능. 실제 결제 API의 사건 기록은 U5가 만듭니다.</li>
+ *   <li>R1의 {@code PaymentCompleted}: U2 기록 기능으로 직접 씁니다(순번 시나리오용).</li>
+ *   <li>R4·R5(U5): 다음 달 체크아웃 예약 두 건을 실제 결제 API로 결제합니다. Python이 첫 수집 뒤 그 달 정산서를 만들고
+ *   확정한 다음 `ingest1.done`을 씁니다. 그 뒤 R5를 실제 취소 API로 취소하고(`PaymentRefunded`), 환불 순번을
+ *   `fixture2.json`에 적은 다음 `phase2.ready`를 씁니다.</li>
  *   <li>롤백 순번: 기록 뒤 롤백해 자동 증가 순번 하나를 빈틈으로 남깁니다.</li>
  *   <li>늦은 커밋 쌍: X가 R2 결제를 기록하고 커밋하지 않은 채, Y가 R3 결제를 기록하고 먼저 커밋합니다. X는 Python 첫
  *   수집이 끝났다는 신호(`ingest1.done`)를 받은 뒤 커밋합니다.</li>
@@ -111,6 +118,28 @@ class SettlementE2eProducerTest {
             assertThat(result.getResponse().getStatus()).isEqualTo(200);
             reservations.add(objectMapper.readTree(result.getResponse().getContentAsString()).get("data").get("reservationId").asLong());
         }
+        // U5: 실제 결제 API로 R4·R5를 결제합니다. 사건 순번이 R1 이후 사건보다 앞서도록 여기서 합니다.
+        LocalDate paidCheckIn = checkOut.plusMonths(1).withDayOfMonth(1);
+        LocalDate paidCheckOut = paidCheckIn.plusDays(1);
+        fx.open(paidCheckIn, 2, 2);
+        List<Long> paidReservations = new ArrayList<>();
+        List<Long> paidPayments = new ArrayList<>();
+        List<Long> paidUsers = List.of(fx.newUser(), fx.newUser());
+        for (long user : paidUsers) {
+            MvcResult reserved = mvc.perform(ReservationTestFixture.reservation(issuer, fx.body(user, paidCheckIn, paidCheckOut)))
+                    .andReturn();
+            assertThat(reserved.getResponse().getStatus()).isEqualTo(200);
+            long reservationId = objectMapper.readTree(reserved.getResponse().getContentAsString()).get("data")
+                    .get("reservationId").asLong();
+            MvcResult paid = mvc.perform(post("/api/payment").contentType(MediaType.APPLICATION_JSON)
+                    .header("Authorization", "Bearer " + issuer.issueAccess(TokenType.CUSTOMER, user, null))
+                    .content("{\"reservationId\":" + reservationId + ",\"amount\":" + ReservationTestFixture.PRICE_PER_NIGHT + "}"))
+                    .andReturn();
+            assertThat(paid.getResponse().getStatus()).isEqualTo(200);
+            paidReservations.add(reservationId);
+            paidPayments.add(objectMapper.readTree(paid.getResponse().getContentAsString()).get("data").get("id").asLong());
+        }
+
         Instant paidAt = Instant.now().truncatedTo(ChronoUnit.MILLIS);
         long[] payments = {9_000_000L + reservations.get(0), 9_000_000L + reservations.get(1), 9_000_000L + reservations.get(2)};
 
@@ -181,12 +210,29 @@ class SettlementE2eProducerTest {
         fixture.put("lateSequence", lateSequence.get());
         fixture.put("earlyEventId", early.toString());
         fixture.put("earlySequence", earlySequence);
+        fixture.put("paidReservations", paidReservations);
+        fixture.put("paidPayments", paidPayments);
+        fixture.put("paidCheckOutDate", paidCheckOut.toString());
         Files.writeString(dir.resolve("fixture.json"), objectMapper.writeValueAsString(fixture));
         Files.writeString(dir.resolve("phase1.ready"), "ok");
 
         x.join(TimeUnit.SECONDS.toMillis(SIGNAL_WAIT_SECONDS + 5));
         assertThat(x.isAlive()).isFalse();
         assertThat(xFailure.get()).isNull();
+
+        // U5: 첫 수집과 정산서 확정 뒤 R5를 실제 취소 API로 취소합니다.
+        long canceled = paidReservations.get(1);
+        MvcResult cancel = mvc.perform(delete("/api/payment").contentType(MediaType.APPLICATION_JSON)
+                .header("Authorization", "Bearer " + issuer.issueAccess(TokenType.CUSTOMER, paidUsers.get(1), null))
+                .content("{\"reservationId\":" + canceled + "}")).andReturn();
+        assertThat(cancel.getResponse().getStatus()).isEqualTo(200);
+        Map<String, Object> second = new LinkedHashMap<>();
+        second.put("refundId", jdbc.queryForObject("SELECT c.id FROM payment_cancel c JOIN payment p ON p.id = c.payment_id "
+                + "WHERE p.reservation_id = ?", Long.class, canceled));
+        second.put("refundSequence", jdbc.queryForObject("SELECT sequence FROM settlement_event WHERE event_type = 'PAYMENT_REFUNDED' "
+                + "AND JSON_EXTRACT(payload, '$.reservationId') = ?", Long.class, canceled));
+        second.put("lastSequence", jdbc.queryForObject("SELECT MAX(sequence) FROM settlement_event", Long.class));
+        Files.writeString(dir.resolve("fixture2.json"), objectMapper.writeValueAsString(second));
         Files.writeString(dir.resolve("phase2.ready"), "ok");
     }
 }

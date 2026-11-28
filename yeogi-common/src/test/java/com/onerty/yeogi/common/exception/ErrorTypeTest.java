@@ -70,4 +70,15 @@ class ErrorTypeTest {
         assertThat(type.getCode()).isEqualTo("r0010");
         assertThat(java.util.Arrays.stream(ErrorType.values()).filter(t -> t.getCode().equals("r0010"))).hasSize(1);
     }
+
+    @Test
+    void paymentErrorTypesUseU5StatusAndUniqueCodes() {
+        assertThat(ErrorType.PAYMENT_RESERVATION_FORBIDDEN.getHttpStatus()).isEqualTo(HttpStatus.FORBIDDEN);
+        assertThat(ErrorType.PAYMENT_RESERVATION_FORBIDDEN.getCode()).isEqualTo("p0002");
+        assertThat(ErrorType.PAYMENT_PENDING_REVIEW.getHttpStatus()).isEqualTo(HttpStatus.CONFLICT);
+        assertThat(ErrorType.PAYMENT_PENDING_REVIEW.getCode()).isEqualTo("p0003");
+        for (String code : java.util.List.of("p0002", "p0003")) {
+            assertThat(java.util.Arrays.stream(ErrorType.values()).filter(t -> t.getCode().equals(code))).hasSize(1);
+        }
+    }
 }

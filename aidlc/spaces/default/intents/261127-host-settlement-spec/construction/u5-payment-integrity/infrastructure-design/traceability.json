@@ -1,0 +1,122 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u5-payment-integrity",
+  "upstream_ids": [
+    "NFR8.12",
+    "NFR8.13",
+    "NFR7.46",
+    "NFR7.47",
+    "NFR7.48",
+    "NFR7.50",
+    "NFR5.5",
+    "NFR3.14",
+    "NFR3.15",
+    "NFR3.17",
+    "NFR3.16",
+    "NFR3.18",
+    "NFR7.51",
+    "NFR7.53",
+    "NFR7.54",
+    "NFR7.55",
+    "NFR7.56",
+    "NFR7.49",
+    "NFR8.15"
+  ],
+  "coverage": [
+    {
+      "id": "NFR8.12",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentFlowTest), monitoring SLIs"
+    },
+    {
+      "id": "NFR8.13",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentLockTimeoutTest)"
+    },
+    {
+      "id": "NFR7.46",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentAuthorizationTest), infrastructure-specification 2"
+    },
+    {
+      "id": "NFR7.47",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentAuthorizationTest)"
+    },
+    {
+      "id": "NFR7.48",
+      "status": "OK",
+      "target": "infrastructure-specification 1.1(payment_attempt 열)"
+    },
+    {
+      "id": "NFR7.50",
+      "status": "OK",
+      "target": "monitoring-design 로그 내용 제한"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "infrastructure-specification 1(check-destructive)"
+    },
+    {
+      "id": "NFR3.14",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentConcurrencyTest)"
+    },
+    {
+      "id": "NFR3.15",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentConcurrencyTest)"
+    },
+    {
+      "id": "NFR3.17",
+      "status": "OK",
+      "target": "infrastructure-specification(새 인프라 없음, DB 잠금만)"
+    },
+    {
+      "id": "NFR3.16",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentConcurrencyTest)"
+    },
+    {
+      "id": "NFR3.18",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentLockTimeoutTest)"
+    },
+    {
+      "id": "NFR7.51",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentFailureInjectionTest)"
+    },
+    {
+      "id": "NFR7.53",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentFlowTest)"
+    },
+    {
+      "id": "NFR7.54",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentFlowTest, testKst)"
+    },
+    {
+      "id": "NFR7.55",
+      "status": "OK",
+      "target": "cicd-pipeline 1(MigrationTest, PaymentFlowTest), monitoring Metrics"
+    },
+    {
+      "id": "NFR7.56",
+      "status": "OK",
+      "target": "cicd-pipeline 1(끝단 간), monitoring SLIs"
+    },
+    {
+      "id": "NFR7.49",
+      "status": "OK",
+      "target": "cicd-pipeline 1(PaymentEventPayloadTest)"
+    },
+    {
+      "id": "NFR8.15",
+      "status": "OK",
+      "target": "cicd-pipeline 1·2(기준선 키트 갱신, 2.1 변경 전 실행)"
+    }
+  ]
+}

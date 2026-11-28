@@ -12641,3 +12641,2582 @@
 **Message Id**: 4c325180
 
 ---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:57:12Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a8324a6fda006b50f
+**Message**: (No suggestion — the next step is Main's merge and assignment of the next unit.)
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T20:58:20Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 7adbc3f0
+**Open Questions**: afb42fc9
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/code-generation/code-generation-questions.md","entries":{"Plan Approval":"2b278efbc7c6877e"}}
+
+---
+
+## Workflow Unparked
+**Timestamp**: 2026-11-28T20:58:27Z
+**Event**: WORKFLOW_UNPARKED
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:00:05Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-design-questions.md
+**Context**: construction > u5-payment-integrity > functional-design > functional-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-11-28T21:00:09Z
+**Event**: DECISION_RECORDED
+**Stage**: functional-design
+**Decision**: U5 FD 정책 2건(Q1 기존 실패·대기 결제 행 처리, Q2 귀속 스냅샷 없는 예약의 결제)
+**Options**: Q1·Q2 각 A(권장)/B/C/X
+**Unit**: u5-payment-integrity
+**Question Id**: 2e48b65b
+**Question Type**: stage-question
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:d54a44fcdc6969082cb729d063ba5ef15b03aea82705e106d9f48a330d3fab33
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T21:04:30Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: picker
+**Picked**: ["1번 방향으로 진행하되 다음 조건을 충족해 주세요.\n\n- FAILED와 PENDING을 구분하여 처리합니다.\n- 최종 실패가 확인된 결제만 연결을 해제하고 재결제를 허용합니다.\n- PENDING은 PG 결제 상태 및 만료 여부를 확인하여 이중 결제 가능성을 방지합니다.\n- 기존 결제 식별자, 예약 연결 정보, 결제 시도 이력을 보존합니다.\n- reservation_id의 NULL 허용이 기존 조회, 결제 콜백, 취소·환불, 정산 로직에 미치는 영향을 검토합니다.\n- 마이그레이션 전후 데이터 정합성과 재결제 멱등성을 검증합니다.\n- 기존 승인 명세와 충돌하는 정책이 있다면 구현 전에 보고해 주세요.","결제 거부 409 (Recommended)"]
+**Message Id**: 7bb0b4ab
+**Open Questions**: afb42fc9, 2e48b65b
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-design-questions.md","entries":{"Q1":"664ca4806316acfc","Q2":"9782842d2efdf988"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T21:04:31Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: Q1. 기존 payment 표에 남아 있는 FAILED·PENDING 결제 행을 어떻게 처리할까요? (reservation_id가 유일 키라 이 행이 있으면 같은 예약을 다시 결제할 수 없습니다. 마이그레이션 검사 때문에 행을 지울 수는 없습니다.)
+**Reply**: 1번 방향으로 진행하되 다음 조건을 충족해 주세요.\n\n- FAILED와 PENDING을 구분하여 처리합니다.\n- 최종 실패가 확인된 결제만 연결을 해제하고 재결제를 허용합니다.\n- PENDING은 PG 결제 상태 및 만료 여부를 확인하여 이중 결제 가능성을 방지합니다.\n- 기존 결제 식별자, 예약 연결 정보, 결제 시도 이력을 보존합니다.\n- reservation_id의 NULL 허용이 기존 조회, 결제 콜백, 취소·환불, 정산 로직에 미치는 영향을 검토합니다.\n- 마이그레이션 전후 데이터 정합성과 재결제 멱등성을 검증합니다.\n- 기존 승인 명세와 충돌하는 정책이 있다면 구현 전에 보고해 주세요.
+**Options**: ["시도 표로 복사·연결 해제 (Recommended)","성공 시 FAILED 행 덮어쓰기","손대지 않음"]
+**Recommended**: ["시도 표로 복사·연결 해제"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T21:04:31Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: Q2. 숙소·호스트 귀속 스냅샷이 없는 예약(U4 이전에 만들어진 미결제 예약)이 결제를 요청하면 어떻게 할까요? 결제 완료 사건에는 숙소·호스트 ID가 필수입니다.
+**Reply**: 결제 거부 409 (Recommended)
+**Options**: ["결제 거부 409 (Recommended)","현재 호스트로 채워 결제","결제만 받고 사건 보류"]
+**Recommended**: ["결제 거부 409"]
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T21:05:38Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: picker
+**Picked**: ["1번으로 진행해 주세요.\n\n추가로 기존 PENDING 예약이 U6 미결제 만료 배치에서 어떻게 처리되는지 확인해 주세요. 재결제 차단으로 인해 예약 및 재고가 영구적으로 점유되거나, 만료 처리로 인해 결제 정합성이 훼손되지 않아야 합니다.\n\n기존 명세와 충돌하지 않는다면 추가 정책 변경 없이 진행해 주세요."]
+**Message Id**: 3fa2f65e
+**Open Questions**: afb42fc9, 2e48b65b
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-design-questions.md","entries":{"Q1":"664ca4806316acfc","Q2":"9782842d2efdf988"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T21:05:39Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: Q1 보완: PG 연동이 없어(AS7) PENDING의 PG 상태는 확인할 수 없고, PENDING을 만드는 코드도 없습니다. FAILED는 즉시 확정되는 최종 실패입니다. 공통으로 기존 행과 ID는 지우지 않고, 결제 시도 표에 원래 결제 ID·예약 ID·상태·금액·시각을 그대로 복사해 보존합니다. 마이그레이션 전후 건수 대조와 재결제 멱등 시험도 넣습니다. 이 조건에서 기존 PENDING 행은 어떻게 할까요?
+**Reply**: 1번으로 진행해 주세요.\n\n추가로 기존 PENDING 예약이 U6 미결제 만료 배치에서 어떻게 처리되는지 확인해 주세요. 재결제 차단으로 인해 예약 및 재고가 영구적으로 점유되거나, 만료 처리로 인해 결제 정합성이 훼손되지 않아야 합니다.\n\n기존 명세와 충돌하지 않는다면 추가 정책 변경 없이 진행해 주세요.
+**Options**: ["PENDING은 연결 유지·결제 차단 (Recommended)","PENDING도 FAILED처럼 해제"]
+**Recommended**: ["PENDING은 연결 유지·결제 차단"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-11-28T21:06:14Z
+**Event**: QUESTION_ANSWERED
+**Stage**: functional-design
+**Details**: Q1 A(조건부: FAILED만 연결 해제·재결제 허용, PENDING은 연결 유지·결제 409, 원래 ID·예약 연결·이력 보존, 전후 대조·재결제 멱등 시험), Q2 A
+**Unit**: u5-payment-integrity
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:07:32Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/entities.md
+**Context**: construction > u5-payment-integrity > functional-design > entities.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:08:28Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+**Context**: construction > u5-payment-integrity > functional-design > rules.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:08:59Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md
+**Context**: construction > u5-payment-integrity > functional-design > functional-spec.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:11Z
+**Event**: SENSOR_FIRED
+**Fire id**: e8bcc4a5
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-28T21:09:11Z
+**Event**: SENSOR_FAILED
+**Fire id**: e8bcc4a5
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/functional-design/traceability-e8bcc4a5.md
+**Findings count**: 1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:11Z
+**Event**: SENSOR_FIRED
+**Fire id**: 802c6065
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 802c6065
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/entities.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 56dacf2a
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 56dacf2a
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/entities.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: e56cd842
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: e56cd842
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1ba9831a
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1ba9831a
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9b7077a2
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9b7077a2
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7515d5be
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7515d5be
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:26Z
+**Event**: SENSOR_FIRED
+**Fire id**: 945d0301
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: 945d0301
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+**Duration ms**: 84
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T21:09:28Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:522d94e16141d20fd0c08fec759ef5e364679d6fd7d4b334eb8a203c620149c7
+**Request Id**: review:e9db1d19b368e04abd44ee65d733e48f
+**Review File**: .aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.e9db1d19b368e04abd44ee65d733e48f.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T21:09:49Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:10:01Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ad232268ec5bfbe28
+**Message**: 계속 진행해 줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:10:23Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: . (unit u5-payment-integrity)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:12:04Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.e9db1d19b368e04abd44ee65d733e48f.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u5-payment-integrity > 1de8f7fd3c65264b > 1.e9db1d19b368e04abd44ee65d733e48f.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T21:12:15Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:12:15Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a06570abd81219ffd
+**Review File Digest**: .aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.e9db1d19b368e04abd44ee65d733e48f.review.md=3d327ebb2f7bbc1760bf67b2e84c552cbb5ff90fb36b74b8db9140e099638730
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T21:12:56Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:522d94e16141d20fd0c08fec759ef5e364679d6fd7d4b334eb8a203c620149c7
+**Artifact Fingerprint**: sha256:522d94e16141d20fd0c08fec759ef5e364679d6fd7d4b334eb8a203c620149c7
+**Request Id**: review:e9db1d19b368e04abd44ee65d733e48f
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:12:57Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9fdd9be0
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:12:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9fdd9be0
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+**Duration ms**: 84
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:13:05Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T21:13:08Z
+**Event**: UNIT_STARTED
+**Stage**: functional-design
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_STARTED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T21:13:08Z
+**Event**: UNIT_COMPLETED
+**Stage**: functional-design
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_STARTED:2026-11-28T07:06:36Z#2
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: bc217c6b
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: bc217c6b
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/traceability.json
+**Duration ms**: 84
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 141541c0
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 141541c0
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/performance-requirements.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 41ce45e1
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 41ce45e1
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/performance-requirements.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5919a0a8
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5919a0a8
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/security-requirements.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7c9ac678
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7c9ac678
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/security-requirements.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: fdb22e61
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: fdb22e61
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/scalability-requirements.md
+**Duration ms**: 80
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1a63f098
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1a63f098
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/scalability-requirements.md
+**Duration ms**: 77
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 2e84660c
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 2e84660c
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/reliability-requirements.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: d70702bf
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: d70702bf
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/reliability-requirements.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:26Z
+**Event**: SENSOR_FIRED
+**Fire id**: cf2a2fd9
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: cf2a2fd9
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/observability-requirements.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:26Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5977a7d9
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5977a7d9
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/observability-requirements.md
+**Duration ms**: 77
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T21:14:28Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:4270ba03b87e309aacf03cb08f0ba640b335fbae6c2024deceac3a2bf9430c9d
+**Request Id**: review:33fc48da5edfc40396055b807335255a
+**Review File**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/1.33fc48da5edfc40396055b807335255a.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T21:14:39Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:14:47Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/ (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:14:48Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/ (unit u5-payment-integrity)
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:14:51Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a556bd16be01641aa
+**Message**: 계속 진행해 줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:15:13Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:15:15Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:15:53Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u5-payment-integrity)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:16:26Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/1.33fc48da5edfc40396055b807335255a.review.md
+**Context**: .aidlc-engine > reviews > nfr-requirements > units > u5-payment-integrity > 1de8f7fd3c65264b > 1.33fc48da5edfc40396055b807335255a.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T21:16:37Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:16:37Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: adc75137cfb664e01
+**Review File Digest**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/1.33fc48da5edfc40396055b807335255a.review.md=65320043e49e292daf5b7d63386ecd95da6fb932c32c3c90571e225cb6f8c9bb
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T21:17:11Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Verdict**: NOT-READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:4270ba03b87e309aacf03cb08f0ba640b335fbae6c2024deceac3a2bf9430c9d
+**Artifact Fingerprint**: sha256:4270ba03b87e309aacf03cb08f0ba640b335fbae6c2024deceac3a2bf9430c9d
+**Request Id**: review:33fc48da5edfc40396055b807335255a
+**Review Record**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:0fcb56b8b6e0cc66f8753d115e90e04bb29a16b10481b98178fee258224a6038
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:17:11Z
+**Event**: SENSOR_FIRED
+**Fire id**: f158a926
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:17:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: f158a926
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/traceability.json
+**Duration ms**: 81
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T21:17:20Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 2
+**Artifact Fingerprint**: sha256:da288e3267cf73e6a9f1265e2141ec588737e75405423bbbdad35bf5499af2b9
+**Request Id**: review:777a1c2a615eed4e42142ef2635ca105
+**Review File**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/2.777a1c2a615eed4e42142ef2635ca105.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T21:17:32Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:17:45Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a58f7d30167da9aaf
+**Message**: 계속 진행해줘
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:17:52Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/2.777a1c2a615eed4e42142ef2635ca105.review.md
+**Context**: .aidlc-engine > reviews > nfr-requirements > units > u5-payment-integrity > 1de8f7fd3c65264b > 2.777a1c2a615eed4e42142ef2635ca105.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T21:17:58Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:17:58Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: aa3087d6fdb95e9f6
+**Review File Digest**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/2.777a1c2a615eed4e42142ef2635ca105.review.md=eaa0f7e8bee1414ac007d5bcdc3dbe76f9d67eab7cc31d5ec381e9b4295ae946
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T21:18:05Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 2
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:da288e3267cf73e6a9f1265e2141ec588737e75405423bbbdad35bf5499af2b9
+**Artifact Fingerprint**: sha256:da288e3267cf73e6a9f1265e2141ec588737e75405423bbbdad35bf5499af2b9
+**Request Id**: review:777a1c2a615eed4e42142ef2635ca105
+**Review Record**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/2.json
+**Review Record Digest**: sha256:76673b60c929a0081fbf9bfa617a39df2e6ed59be172012d23c69b06c5eeda1b
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T21:18:07Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-requirements
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T21:18:07Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-requirements
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:20Z
+**Event**: SENSOR_FIRED
+**Fire id**: acb1407c
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/traceability.json
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-28T21:19:20Z
+**Event**: SENSOR_FAILED
+**Fire id**: acb1407c
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/traceability.json
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/nfr-design/traceability-acb1407c.md
+**Findings count**: 5
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:20Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0b97d49b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:20Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0b97d49b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/performance-design.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:20Z
+**Event**: SENSOR_FIRED
+**Fire id**: d57d776b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:20Z
+**Event**: SENSOR_PASSED
+**Fire id**: d57d776b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/performance-design.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:20Z
+**Event**: SENSOR_FIRED
+**Fire id**: ca7b0073
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/security-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:20Z
+**Event**: SENSOR_PASSED
+**Fire id**: ca7b0073
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/security-design.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_FIRED
+**Fire id**: 2a8d32bd
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/security-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_PASSED
+**Fire id**: 2a8d32bd
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/security-design.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_FIRED
+**Fire id**: f1647df7
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/scalability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_PASSED
+**Fire id**: f1647df7
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/scalability-design.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_FIRED
+**Fire id**: ca15ff36
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/scalability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_PASSED
+**Fire id**: ca15ff36
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/scalability-design.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_FIRED
+**Fire id**: 78331a27
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/reliability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_PASSED
+**Fire id**: 78331a27
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/reliability-design.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_FIRED
+**Fire id**: 530544b4
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/reliability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_PASSED
+**Fire id**: 530544b4
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/reliability-design.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:21Z
+**Event**: SENSOR_FIRED
+**Fire id**: 729a1353
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/observability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:22Z
+**Event**: SENSOR_PASSED
+**Fire id**: 729a1353
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/observability-design.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:22Z
+**Event**: SENSOR_FIRED
+**Fire id**: aef1c53a
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/observability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:22Z
+**Event**: SENSOR_PASSED
+**Fire id**: aef1c53a
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/observability-design.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:19:36Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3a44b9b4
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:19:36Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3a44b9b4
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/traceability.json
+**Duration ms**: 106
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T21:19:38Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:f526a76eb7d73cc9df6df5711e354a405c72f4ffad229a358c9c8490208c9211
+**Request Id**: review:9ea4ea62885ec3c1c9cd4c861cdb4c1c
+**Review File**: .aidlc-engine/reviews/nfr-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.9ea4ea62885ec3c1c9cd4c861cdb4c1c.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T21:19:50Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:19:57Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:20:01Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u5-payment-integrity)
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:20:02Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: aae7345567d3d9a07
+**Message**: 계속 진행해 줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:20:13Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:20:22Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:20:35Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:20:40Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:20:48Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:20:55Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:21:27Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u5-payment-integrity)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:22:28Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.9ea4ea62885ec3c1c9cd4c861cdb4c1c.review.md
+**Context**: .aidlc-engine > reviews > nfr-design > units > u5-payment-integrity > 1de8f7fd3c65264b > 1.9ea4ea62885ec3c1c9cd4c861cdb4c1c.review.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T21:22:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.9ea4ea62885ec3c1c9cd4c861cdb4c1c.review.md
+**Context**: .aidlc-engine > reviews > nfr-design > units > u5-payment-integrity > 1de8f7fd3c65264b > 1.9ea4ea62885ec3c1c9cd4c861cdb4c1c.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T21:22:47Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:22:47Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a2ddb23ce57a4742a
+**Review File Digest**: .aidlc-engine/reviews/nfr-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.9ea4ea62885ec3c1c9cd4c861cdb4c1c.review.md=32b6f5b5ecbbac4d952498c82a72a5fa0b2b53ff5d3aaab122ca39c3c6ca2746
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T21:23:41Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Verdict**: NOT-READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:f526a76eb7d73cc9df6df5711e354a405c72f4ffad229a358c9c8490208c9211
+**Artifact Fingerprint**: sha256:f526a76eb7d73cc9df6df5711e354a405c72f4ffad229a358c9c8490208c9211
+**Request Id**: review:9ea4ea62885ec3c1c9cd4c861cdb4c1c
+**Review Record**: .aidlc-engine/reviews/nfr-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:160204f2b1c8df7b4f18926ce4ad9fcb1a19eed458e7e29fbab963c43b642ca1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:23:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4c14299f
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:23:42Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4c14299f
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-design/traceability.json
+**Duration ms**: 83
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T21:23:43Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 2
+**Artifact Fingerprint**: sha256:27472052c94f3b9a15bc6ccecddcbe50c17eec0917135819568dc05e4a9b708b
+**Request Id**: review:be4ad670bf69acf82eb91a793fae1a3a
+**Review File**: .aidlc-engine/reviews/nfr-design/units/u5-payment-integrity/1de8f7fd3c65264b/2.be4ad670bf69acf82eb91a793fae1a3a.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T21:23:59Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:24:11Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a9a1aacb75a0b37fb
+**Message**: U5 NFR 설계 1차 리뷰는 NOT-READY(Major 3건, Minor 4건)였습니다. 지적 사항을 문서에 반영했고, 2차 리뷰가 지금 백그라운드에서 진행 중입니다.\n\n반영한 내용은 다음과 같습니다.\n- **커밋 시점 충돌**: 결제·취소·금액 불일치 경로 모두 서비스의 `try` 안에서 명시적으로 `flush()`합니다. 그래서 모든 쓰기가 잠금 대
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:24:27Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-design/units/u5-payment-integrity/1de8f7fd3c65264b/2.be4ad670bf69acf82eb91a793fae1a3a.review.md
+**Context**: .aidlc-engine > reviews > nfr-design > units > u5-payment-integrity > 1de8f7fd3c65264b > 2.be4ad670bf69acf82eb91a793fae1a3a.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T21:24:35Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:24:35Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a6b3a6a34205948eb
+**Review File Digest**: .aidlc-engine/reviews/nfr-design/units/u5-payment-integrity/1de8f7fd3c65264b/2.be4ad670bf69acf82eb91a793fae1a3a.review.md=66379e4961aa4c0309e69a67a6469e46c4cb01b9bb89ed585f27293c4903c4b4
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T21:24:42Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 2
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:27472052c94f3b9a15bc6ccecddcbe50c17eec0917135819568dc05e4a9b708b
+**Artifact Fingerprint**: sha256:27472052c94f3b9a15bc6ccecddcbe50c17eec0917135819568dc05e4a9b708b
+**Request Id**: review:be4ad670bf69acf82eb91a793fae1a3a
+**Review Record**: .aidlc-engine/reviews/nfr-design/units/u5-payment-integrity/1de8f7fd3c65264b/2.json
+**Review Record Digest**: sha256:d65b87ef11713f7b5ae0a60c05361c45cdfc6fecfa678e72759443e9ae94bd33
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T21:24:44Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-design
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T21:24:44Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-design
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:25:34Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0dc5af38
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:25:34Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0dc5af38
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/traceability.json
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:25:34Z
+**Event**: SENSOR_FIRED
+**Fire id**: 376c40b0
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:25:34Z
+**Event**: SENSOR_PASSED
+**Fire id**: 376c40b0
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:25:34Z
+**Event**: SENSOR_FIRED
+**Fire id**: 30dab6c8
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:25:34Z
+**Event**: SENSOR_PASSED
+**Fire id**: 30dab6c8
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:25:35Z
+**Event**: SENSOR_FIRED
+**Fire id**: bd70b1dc
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:25:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: bd70b1dc
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/monitoring-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:25:35Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5875619e
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:25:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5875619e
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/monitoring-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:25:35Z
+**Event**: SENSOR_FIRED
+**Fire id**: ceaa9ebf
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:25:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: ceaa9ebf
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:25:35Z
+**Event**: SENSOR_FIRED
+**Fire id**: a772b0e9
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:25:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: a772b0e9
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 74
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T21:25:42Z
+**Event**: REVIEW_REQUESTED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:5d9a6c01248c37bbe0c89153ad17cbb185571c9fd439c3d1cb388021d5a6dd3a
+**Request Id**: review:fc95eac07a97fe33fa738c9122005d3c
+**Review File**: .aidlc-engine/reviews/infrastructure-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.fc95eac07a97fe33fa738c9122005d3c.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T21:25:53Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:26:01Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: infrastructure-design
+**Tool**: Bash
+**Details**: . (unit u5-payment-integrity)
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:26:05Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ab2dd7f3af295681b
+**Message**: 계속 진행해 줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:26:16Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: infrastructure-design
+**Tool**: Bash
+**Details**: . (unit u5-payment-integrity)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:27:16Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/infrastructure-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.fc95eac07a97fe33fa738c9122005d3c.review.md
+**Context**: .aidlc-engine > reviews > infrastructure-design > units > u5-payment-integrity > 1de8f7fd3c65264b > 1.fc95eac07a97fe33fa738c9122005d3c.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T21:27:29Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:27:29Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: af411eb504abfedbe
+**Review File Digest**: .aidlc-engine/reviews/infrastructure-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.fc95eac07a97fe33fa738c9122005d3c.review.md=5a5b54c9a1730436a9b29f97431f75418c8cf0b203d866ea8a069d33674e62b8
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T21:28:25Z
+**Event**: REVIEW_COMPLETED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Verdict**: NOT-READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:5d9a6c01248c37bbe0c89153ad17cbb185571c9fd439c3d1cb388021d5a6dd3a
+**Artifact Fingerprint**: sha256:5d9a6c01248c37bbe0c89153ad17cbb185571c9fd439c3d1cb388021d5a6dd3a
+**Request Id**: review:fc95eac07a97fe33fa738c9122005d3c
+**Review Record**: .aidlc-engine/reviews/infrastructure-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:fd6c23cf6534a7e68ab6245d49bfe916653b44cd49fd74fb40ab33e80eb910ea
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:28:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 90a5af59
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:28:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 90a5af59
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/traceability.json
+**Duration ms**: 81
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T21:28:27Z
+**Event**: REVIEW_REQUESTED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 2
+**Artifact Fingerprint**: sha256:a511552f76c927456d394bf21a05df7bf36bd9e6c510257adcc2fb316ce78358
+**Request Id**: review:40a95cac840794c80bff9443f09edcc1
+**Review File**: .aidlc-engine/reviews/infrastructure-design/units/u5-payment-integrity/1de8f7fd3c65264b/2.40a95cac840794c80bff9443f09edcc1.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T21:28:37Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:28:49Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: adf334a2f596a2847
+**Message**: 계속 진행해 줘
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:29:17Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/infrastructure-design/units/u5-payment-integrity/1de8f7fd3c65264b/2.40a95cac840794c80bff9443f09edcc1.review.md
+**Context**: .aidlc-engine > reviews > infrastructure-design > units > u5-payment-integrity > 1de8f7fd3c65264b > 2.40a95cac840794c80bff9443f09edcc1.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T21:29:23Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:29:23Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a4b37163161272d0e
+**Review File Digest**: .aidlc-engine/reviews/infrastructure-design/units/u5-payment-integrity/1de8f7fd3c65264b/2.40a95cac840794c80bff9443f09edcc1.review.md=06fb9bb232cdd3d4cbd6cd9ba5fb7a5609eee29fbba9a876f10eca8d4960b757
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T21:29:31Z
+**Event**: REVIEW_COMPLETED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 2
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:a511552f76c927456d394bf21a05df7bf36bd9e6c510257adcc2fb316ce78358
+**Artifact Fingerprint**: sha256:a511552f76c927456d394bf21a05df7bf36bd9e6c510257adcc2fb316ce78358
+**Request Id**: review:40a95cac840794c80bff9443f09edcc1
+**Review Record**: .aidlc-engine/reviews/infrastructure-design/units/u5-payment-integrity/1de8f7fd3c65264b/2.json
+**Review Record Digest**: sha256:72b8b2731ae45fd6968a7dc9f9b5dcbf0542401e79f3a76fc5017582d2ba854d
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T21:29:34Z
+**Event**: UNIT_STARTED
+**Stage**: infrastructure-design
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T21:29:34Z
+**Event**: UNIT_COMPLETED
+**Stage**: infrastructure-design
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-28T21:29:51Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: /private/tmp/claude-501/-Users-joo-Documents-GitHub-room-reservation-fork-build-worktrees-feature/bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a/scratchpad/u5-contract.md
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: u5-payment-integrity
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:30:48Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md
+**Context**: construction > u5-payment-integrity > code-generation > code-generation-plan.md
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-28T21:30:51Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: R=aidlc/spaces/default/intents/261127-host-settlement-spec/construction; python3 -I - "$R" <<'EOF'\nimport sys\nfrom pathlib import Path\nR=Path(sys.argv[1])\nsrc=(
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: u5-payment-integrity
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T21:31:08Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md
+**Context**: construction > u5-payment-integrity > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:31:23Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/unit-test-instructions.md
+**Context**: construction > u5-payment-integrity > code-generation > unit-test-instructions.md
+
+---
+
+## Question Asked
+**Timestamp**: 2026-11-28T21:31:30Z
+**Event**: QUESTION_ASKED
+**Question Id**: b60df32b
+**Question Type**: plan-approval
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:d95d208ba711ead565e7f8a6ca80346d154d0578cbb278b090ce5ba81dac153e
+**Stage**: code-generation
+**Unit**: u5-payment-integrity
+**Ask Id**: a3a2ffd748611f2e01b4f46be1b46e2c
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: 252ca0e4cdbacb9f2ef6ec846c975044f8137afa6dec2e9e15d9190959e72372
+**Questions File**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-questions.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:31:45Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ad7f73a43ae4a5a27
+**Message**: 1
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T21:58:29Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 0f2051c2
+**Open Questions**: afb42fc9, 2e48b65b, b60df32b
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-questions.md","entries":{"Plan Approval":"13b16fe6ce419f0c"}}
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-11-28T21:58:48Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: Approve Plan
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u5-payment-integrity
+**Intent**: 01a21caf-6457-72ea-bf7c-73990ad4e95c
+**Directive Epoch**: sha256:ddf5743b7dd61c0f4ec70ceda303cd1328596a1b4ecfe67755b5bedc708b01ff
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+**Approval Fingerprint**: sha256:v3:2f2003b6b0bd69c53b13506748c6507c98e2acfe2578107440dcbc42bbf6757e
+**Questions File**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-questions.md
+**Questions SHA-256**: 4930144333cdfe55c8df69a8477f1f7a661879a5a00d109868e16f61d431b1ed
+**Prompt SHA-256**: b0d0a6d21e2699c6612417120096b7dff5816e00016017e11a90b0ca27f69a2e
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Asked By**: engine
+**Person Reply**: 1
+**Message Id**: 0f2051c2
+**Unit**: u5-payment-integrity
+**Git Name**: hceel
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-11-28T21:59:25Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: functional-design
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:00:41Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: af2c421e9c3e0e642
+**Message**: <analysis>\nThe session continued from earlier compaction. I am Feature Worker. I finished U9 (PR #76, merged), U10 (PR #79, merged 8a79dde), and am now on U5. U5 design stages are done and reviewed RE
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:22:40Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a9d6c1fee115f982c
+**Message**: 계속 진행해 줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:22:57Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ac0a6c8cf660f92b4
+**Message**: 진행 상황 알려줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:23:12Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ac72377b0cd93b961
+**Message**: 지금 어디까지 진행됐어?
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:23:17Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:23:18Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:23:39Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a522cf9a6e8cdaaf3
+**Message**: 계속 진행해 줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:23:51Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a1c6f5b3a23b67660
+**Message**: 계속 진행해줘
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T22:24:50Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+**Context**: construction > u5-payment-integrity > code-generation > code-summary.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:24:56Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a0bdc62da7705ed6f
+**Message**: 진행 상황 한국말로 알려줘
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T22:25:09Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+**Context**: construction > u5-payment-integrity > code-generation > code-summary.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:25:14Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a7286d267a2341387
+**Message**: 계속 진행해 줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:25:25Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a668a13c8ee114682
+**Message**: 계속 진행해 줘
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:27:56Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:28:01Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:29:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6433116a
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:29:48Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6433116a
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:29:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: 52c5b8b2
+**Sensor ID**: upstream-coverage
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-28T22:29:48Z
+**Event**: SENSOR_FAILED
+**Fire id**: 52c5b8b2
+**Sensor ID**: upstream-coverage
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/code-generation/upstream-coverage-52c5b8b2.md
+**Findings count**: 1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:29:53Z
+**Event**: SENSOR_FIRED
+**Fire id**: ef50187b
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/traceability.json
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-28T22:29:53Z
+**Event**: SENSOR_FAILED
+**Fire id**: ef50187b
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/traceability.json
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/code-generation/traceability-ef50187b.md
+**Findings count**: 53
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:30:18Z
+**Event**: SENSOR_FIRED
+**Fire id**: 23b5ec25
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:30:18Z
+**Event**: SENSOR_PASSED
+**Fire id**: 23b5ec25
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/traceability.json
+**Duration ms**: 83
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:30:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7cb92e8e
+**Sensor ID**: upstream-coverage
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:30:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7cb92e8e
+**Sensor ID**: upstream-coverage
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+**Duration ms**: 76
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T22:30:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u10-settlement-statement
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:77e3a648998c7d4c6529617769cf5decd8f652d7834d7d601711e0d9bbea32a9
+**Current**: sha256:692aeb6db4f6d86fa2a24a70844b36ef45e68bc3074324dcedacd049a7d7df7e
+**Details**: The settlement statement Unit's Code Generation documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T22:30:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u9-source-ingestion
+**Checkpoint**: review-receipt
+**Changed**: scripts/e2e/run-e2e.sh, scripts/verify.sh, settlement-service/README.md, settlement-service/migrations/env.py, settlement-service/pyproject.toml, settlement-service/src/settlement/source_ingestion/api.py, settlement-service/src/settlement/source_ingestion/ingest.py, settlement-service/src/settlement/source_ingestion/source.py, settlement-service/src/settlement/startup.py, settlement-service/tests/db/conftest.py (and 6 more)
+**Recorded**: sha256:65a6819471f92a1b69662db2735ff7247d8e6ddd00d9b209f8c941c522bcbc65
+**Current**: sha256:19bb633c9460da32b4e9169a1673d312cee8dd2d462afc79f78e9c82f9d7010e
+**Details**: The source ingestion Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T22:30:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u4-reservation-integrity
+**Checkpoint**: review-receipt
+**Changed**: scripts/migration/README.md, scripts/migration/post-baseline-entity-revert.sql, yeogi-common/build.gradle, yeogi-common/src/main/java/com/onerty/yeogi/common/exception/ErrorType.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/reservation/ReservationService.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCharacterizationTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLockTimeoutTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationTestFixture.java (and 1 more)
+**Recorded**: sha256:2b3a4de2ce14ec3c335de69d14bde95a2333e4263758d8f9da6bc4ce0c4cda32
+**Current**: sha256:79adf581ae588b7de6da7c5c0ce8f19947e2cfa92660c4722e3b562252d9a07c
+**Details**: scripts/migration/README.md, scripts/migration/post-baseline-entity-revert.sql, yeogi-common/build.gradle, yeogi-common/src/main/java/com/onerty/yeogi/common/exception/ErrorType.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/reservation/ReservationService.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCharacterizationTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLockTimeoutTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationTestFixture.java (and 1 more) changed after the reservation integrity Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T22:30:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u3-identity-access
+**Checkpoint**: review-receipt
+**Changed**: scripts/migration/post-baseline-entity-tables.txt, scripts/verify-settlement.sh, yeogi-customer/src/main/java/com/onerty/yeogi/customer/auth/AuthService.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/JwtAuthenticationFilter.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/auth/CustomerTokenFlowTest.java
+**Recorded**: sha256:91c7ee69abee2ea6af00bdf75bf98b87907fb16c359938420e801dc067bfc9a1
+**Current**: sha256:a8b1970d0e0f74178eb01c3e316b439fe96fc5a1f6382a13d9b1df72e2683a0b
+**Details**: scripts/migration/post-baseline-entity-tables.txt, scripts/verify-settlement.sh, yeogi-customer/src/main/java/com/onerty/yeogi/customer/auth/AuthService.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/JwtAuthenticationFilter.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/auth/CustomerTokenFlowTest.java changed after the identity access Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T22:30:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u8-commission-policy
+**Checkpoint**: review-receipt
+**Changed**: scripts/verify-settlement.sh, scripts/verify.sh, settlement-service/.gitignore, settlement-service/.python-version, settlement-service/README.md, settlement-service/alembic.ini, settlement-service/migrations/env.py, settlement-service/pyproject.toml, settlement-service/src/settlement/auth.py, settlement-service/src/settlement/startup.py (and 3 more)
+**Recorded**: sha256:90dbce56b563acff1c96198ba66373103899edeec6e56463a6499a655cb6a3f8
+**Current**: sha256:1ddbd81ad1e8ed7f063fdfdbb8c6710b70fc64b92ed5bde1f4b0a8188cd59442
+**Details**: The commission policy Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Error Logged
+**Timestamp**: 2026-11-28T22:30:39Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-log
+**Command**: aidlc-log engine log review --stage code-generation --reviewer aidlc-architecture-reviewer-agent --unit u5-payment-integrity --iteration 1 --project-dir <project-dir>
+**Error**: Cannot record REVIEW_REQUESTED for "code-generation": unit "u5-payment-integrity" has no valid source manifest at aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/source-manifest.json (cannot read source-manifest.json (ENOENT: no such file or directory, open '<project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/source-manifest.json')). Write the manifest listing every application-source path the reviewer will inspect, then dispatch the review.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T22:30:48Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:cb09c8da5c1919194c94027e5e5eb749f80851cccdc8006a9d62dbbd1861793e
+**Request Id**: review:a950cd02a037afeb68200baaa0799a38
+**Source Fingerprint**: 327c91629c9d5d4960fb741f29578e19af834e30ddb117028738c72f8597b2c0
+**Unit Source Fingerprint**: sha256:31b0221f97e93e6d5b42f6e5b9758a5647cb9161fa0d775efcd31b3a96959649
+**Review File**: .aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.a950cd02a037afeb68200baaa0799a38.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T22:31:21Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:31:40Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a04feebfbb2b4e058
+**Message**: 계속 진행해 주세요
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T22:32:52Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.a950cd02a037afeb68200baaa0799a38.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u5-payment-integrity > 1de8f7fd3c65264b > 1.a950cd02a037afeb68200baaa0799a38.review.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T22:32:56Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.a950cd02a037afeb68200baaa0799a38.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u5-payment-integrity > 1de8f7fd3c65264b > 1.a950cd02a037afeb68200baaa0799a38.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:33:08Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:33:08Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a8e166bd2f5d82ef3
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.a950cd02a037afeb68200baaa0799a38.review.md=94655f2d60cbf5710615478559cb2ecbf2e5f5a679c6d1cc7e64d38e80ac941c
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T22:33:16Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:cb09c8da5c1919194c94027e5e5eb749f80851cccdc8006a9d62dbbd1861793e
+**Artifact Fingerprint**: sha256:cb09c8da5c1919194c94027e5e5eb749f80851cccdc8006a9d62dbbd1861793e
+**Request Id**: review:a950cd02a037afeb68200baaa0799a38
+**Request Source Fingerprint**: 327c91629c9d5d4960fb741f29578e19af834e30ddb117028738c72f8597b2c0
+**Source Fingerprint**: 327c91629c9d5d4960fb741f29578e19af834e30ddb117028738c72f8597b2c0
+**Source Listing**: sha256:d2e18f937ed1bd2b589dbf66c4f97c3c6203e7b6292a27855f480b70e3252ea9
+**Unit Source Fingerprint**: sha256:31b0221f97e93e6d5b42f6e5b9758a5647cb9161fa0d775efcd31b3a96959649
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:f977611a9eaf287bd5f2e50f9e986ab7bed872e97969512897317bba3778201d
+**Testing Contract**: sha256:66787a58114c62b511e9c2dbcb406550f7e2b1015922959e7cc7e93e3abdde1e
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:34:26Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a128e21eec838b986
+**Message**: 계속 진행해 줘
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:35:41Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:35:46Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Error Logged
+**Timestamp**: 2026-11-28T22:36:04Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-state
+**Command**: aidlc-state engine state unit complete --stage code-generation --unit u5-payment-integrity
+**Error**: Refusing to complete unit "u5-payment-integrity" for "code-generation": it is not the active unit (no unit is active; start it first with `aidlc engine state unit start --stage code-generation --unit u5-payment-integrity`).
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T22:36:11Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T22:36:12Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T22:36:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u9-source-ingestion
+**Checkpoint**: review-receipt
+**Changed**: scripts/e2e/run-e2e.sh, scripts/verify.sh, settlement-service/README.md, settlement-service/migrations/env.py, settlement-service/pyproject.toml, settlement-service/src/settlement/source_ingestion/api.py, settlement-service/src/settlement/source_ingestion/ingest.py, settlement-service/src/settlement/source_ingestion/source.py, settlement-service/src/settlement/startup.py, settlement-service/tests/db/conftest.py (and 7 more)
+**Recorded**: sha256:65a6819471f92a1b69662db2735ff7247d8e6ddd00d9b209f8c941c522bcbc65
+**Current**: sha256:f655805e60d370f26fee1d9eb8ecfb81d7a8d15fd87a21ebefcc1b5dcc7b3cce
+**Details**: The source ingestion Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T22:36:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: functional-design
+**Unit**: u5-payment-integrity
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:522d94e16141d20fd0c08fec759ef5e364679d6fd7d4b334eb8a203c620149c7
+**Current**: sha256:c228ccb3264df7e45434f5c8f61fa75e2df3045174b44fb838359fe744a17646
+**Details**: The payment integrity Unit's Functional Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T22:36:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: infrastructure-design
+**Unit**: u5-payment-integrity
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:a511552f76c927456d394bf21a05df7bf36bd9e6c510257adcc2fb316ce78358
+**Current**: sha256:5b5a1ff80d23543dae8a90f357019f9eaaed022a110417203624246f25d9d39c
+**Details**: The payment integrity Unit's Infrastructure Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T22:36:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u5-payment-integrity
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:cb09c8da5c1919194c94027e5e5eb749f80851cccdc8006a9d62dbbd1861793e
+**Current**: sha256:9c6c47d0f57019299cd7faa06ccc6d0b1dfde2a73b0e70f341452179a2da0d9d
+**Details**: The payment integrity Unit's Code Generation documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T22:36:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u5-payment-integrity
+**Checkpoint**: review-receipt
+**Changed**: settlement-service/tests/db/source_ingestion/test_reconciliation.py, yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentLockTimeoutTest.java
+**Recorded**: sha256:31b0221f97e93e6d5b42f6e5b9758a5647cb9161fa0d775efcd31b3a96959649
+**Current**: sha256:29f33008d194cb168b7e381b35ceeb7298b7ae070293877421337fa11883158c
+**Details**: The payment integrity Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:36:47Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: acdff6fd55a11250d
+**Message**: 계속 진행해 줘
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-11-28T22:40:45Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u5-payment-integrity
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Verification Id**: c17c51e7-c85a-4b8f-92b2-0a14f23bd70f
+**Fingerprint**: sha256:917788450654056e3b0a6bc90b4f6283bed29655a95a2def048c3d8ad759dfd3
+**Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:40:46Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:40:50Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-11-28T22:40:56Z
+**Event**: GATE_APPROVED
+**Unit**: u5-payment-integrity
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:917788450654056e3b0a6bc90b4f6283bed29655a95a2def048c3d8ad759dfd3
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+**Run floors**: {"functional-design":"STAGE_STARTED:2026-11-28T07:06:36Z#2","nfr-requirements":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","nfr-design":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","infrastructure-design":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","code-generation":"STAGE_JUMPED:2026-11-28T07:06:36Z#2"}
+**Verification Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Verification Id**: c17c51e7-c85a-4b8f-92b2-0a14f23bd70f
+**Approved Evidence**: {"functional-design":["sha256:522d94e16141d20fd0c08fec759ef5e364679d6fd7d4b334eb8a203c620149c7",null],"nfr-requirements":["sha256:da288e3267cf73e6a9f1265e2141ec588737e75405423bbbdad35bf5499af2b9",null],"nfr-design":["sha256:27472052c94f3b9a15bc6ccecddcbe50c17eec0917135819568dc05e4a9b708b",null],"infrastructure-design":["sha256:a511552f76c927456d394bf21a05df7bf36bd9e6c510257adcc2fb316ce78358",null],"code-generation":["sha256:cb09c8da5c1919194c94027e5e5eb749f80851cccdc8006a9d62dbbd1861793e","sha256:31b0221f97e93e6d5b42f6e5b9758a5647cb9161fa0d775efcd31b3a96959649"]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:aee0c039c0d83a899d9b12142f5c3abaf2b81a5edec28cbccc34906bb15015a9","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:f977611a9eaf287bd5f2e50f9e986ab7bed872e97969512897317bba3778201d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:7f0736248befaf0e10dad74af9f4b7f76c9dbf499871713d00a6ec2e28b6824d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:f977611a9eaf287bd5f2e50f9e986ab7bed872e97969512897317bba3778201d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:7d12135a5a65b3c05706746626b6426dc41d04a96be546707c463b1b632de352","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:f977611a9eaf287bd5f2e50f9e986ab7bed872e97969512897317bba3778201d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:03321f1cb987221b61222c19193d8583154c099f6c2464adfb5eb777d866d7b5","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:f977611a9eaf287bd5f2e50f9e986ab7bed872e97969512897317bba3778201d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:0051c88229b3931e29969a8b3bde1d000c5be015273ecc9c4df3300c55d3f44a","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:22f19c15e0da7324abfdd07f9f829dc8b5c1f8f071e4091d0993d28ed10fe43e","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:2e6a5b037d82a906a22f001fd2c01b1ad97d4ab5f55a368c54687936b42093d7","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:5bd759faf430cded3b7def688cb3dd54fcd6d6ff17cd90a57dcef5139733b789","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:11c3917ef4d22d3cc3a45d6085b1c92562639008f3454c324839c09bf36bd8e3","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-06","fingerprint":"sha256:08474cc2d353c5bdbd092e6bf2d4eea2f8f50995db3857209ed0b187f4a56466","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-07","fingerprint":"sha256:08dd4fd97f35702803189409fc3d5cce740ff22358f5de94b740e9fc0af771ad","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-08","fingerprint":"sha256:3f5ed23430808f360afb430cf1ae7488efd2d451302ca31fee73e6102cda1f3c","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-09","fingerprint":"sha256:88b6be6c56e692c1e37265f8285d0d8daeb0a2f1869e5afcdc96b63aeb27940e","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/cicd-pipeline.md","id":"R-07","fingerprint":"sha256:e608714d336b6fb7cb62e47c27ece1897a82989ce5706f62f4e1d42fa9ac9c5f","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u5-payment-integrity/1de8f7fd3c65264b/2.json","digest":"sha256:72b8b2731ae45fd6968a7dc9f9b5dcbf0542401e79f3a76fc5017582d2ba854d"}}]}
+
+---

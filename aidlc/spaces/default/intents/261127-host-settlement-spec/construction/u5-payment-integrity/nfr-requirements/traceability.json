@@ -1,0 +1,14 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u5-payment-integrity",
+  "upstream_ids": [
+    "NFR8"
+  ],
+  "coverage": [
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR8.12, NFR8.13, NFR8.14, NFR8.15, NFR8.16"
+    }
+  ]
+}

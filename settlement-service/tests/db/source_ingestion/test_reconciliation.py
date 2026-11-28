@@ -179,6 +179,19 @@ def test_backfill_and_review_categories(
         "INSERT INTO {s}.`payment` (id, amount, paid_at, status, reservation_id) "
         "VALUES (801, 1, '2026-10-01 00:00:00', 'COMPLETED', 301)",
     )
+    # U5: 실패·대기 결제는 확정 결제가 아니므로 초기 반영 대상 수에 들어가지 않습니다(결제 상태 조건).
+    source_rows(
+        source_writer,
+        source_schema,
+        "INSERT INTO {s}.`reservation` (id, check_out, status) VALUES "
+        "(302, '2026-12-10', 'PENDING'), (303, '2026-12-10', 'PENDING')",
+    )
+    source_rows(
+        source_writer,
+        source_schema,
+        "INSERT INTO {s}.`payment` (id, amount, paid_at, status, reservation_id) VALUES "
+        "(802, 1, '2026-10-01 00:00:00', 'FAILED', 302), (803, 1, '2026-10-01 00:00:00', 'PENDING', 303)",
+    )
     run()
     with session_factory() as session:
         result = reconcile(session, replace(settings, operation_started_at=AT_MIDNIGHT))

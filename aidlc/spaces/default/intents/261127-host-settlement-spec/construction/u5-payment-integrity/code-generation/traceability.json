@@ -1,0 +1,356 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-payment-integrity",
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR2.1",
+    "FR2.2",
+    "FR3.1",
+    "FR4.1",
+    "FR4.2",
+    "FR6.1",
+    "FR6.2",
+    "FR7.1",
+    "NFR8.12",
+    "NFR8.3",
+    "NFR8.13",
+    "NFR8.4",
+    "NFR7.46",
+    "NFR7.47",
+    "NFR7.48",
+    "NFR7.49",
+    "NFR7.50",
+    "NFR5.5",
+    "NFR3.14",
+    "NFR3.15",
+    "NFR3.16",
+    "NFR7.11",
+    "NFR3.17",
+    "NFR7.17",
+    "NFR3.18",
+    "NFR8.8",
+    "NFR7.51",
+    "NFR7.52",
+    "NFR7.53",
+    "NFR7.54",
+    "NFR7.55",
+    "NFR7.56",
+    "NFR8.14",
+    "NFR8.15",
+    "NFR8.16",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR5.1",
+    "BR5.2",
+    "BR6.1"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "FR1.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "FR2.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "FR2.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "FR4.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "FR6.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "FR6.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentAuthorizationTest.java"
+    },
+    {
+      "id": "NFR8.12",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "N/A",
+      "target": "U4 요구사항. U5 문서에 참조로만 있어 추적 센서가 목록에 넣음(U5가 만족할 항목 아님)"
+    },
+    {
+      "id": "NFR8.13",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentLockTimeoutTest.java"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "N/A",
+      "target": "U4 요구사항. U5 문서에 참조로만 있어 추적 센서가 목록에 넣음(U5가 만족할 항목 아님)"
+    },
+    {
+      "id": "NFR7.46",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentAuthorizationTest.java"
+    },
+    {
+      "id": "NFR7.47",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentAuthorizationTest.java"
+    },
+    {
+      "id": "NFR7.48",
+      "status": "OK",
+      "target": "yeogi-common/src/main/java/com/onerty/yeogi/common/room/PaymentAttempt.java"
+    },
+    {
+      "id": "NFR7.49",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/payment/PaymentEventPayloadTest.java"
+    },
+    {
+      "id": "NFR7.50",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "scripts/migration/check-destructive.sh"
+    },
+    {
+      "id": "NFR3.14",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentConcurrencyTest.java"
+    },
+    {
+      "id": "NFR3.15",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentConcurrencyTest.java"
+    },
+    {
+      "id": "NFR3.16",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentConcurrencyTest.java"
+    },
+    {
+      "id": "NFR7.11",
+      "status": "N/A",
+      "target": "U4 요구사항. U5 문서에 참조로만 있어 추적 센서가 목록에 넣음(U5가 만족할 항목 아님)"
+    },
+    {
+      "id": "NFR3.17",
+      "status": "OK",
+      "target": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/payment/PaymentService.java"
+    },
+    {
+      "id": "NFR7.17",
+      "status": "N/A",
+      "target": "U4 요구사항. U5 문서에 참조로만 있어 추적 센서가 목록에 넣음(U5가 만족할 항목 아님)"
+    },
+    {
+      "id": "NFR3.18",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentLockTimeoutTest.java"
+    },
+    {
+      "id": "NFR8.8",
+      "status": "N/A",
+      "target": "U4 요구사항. U5 문서에 참조로만 있어 추적 센서가 목록에 넣음(U5가 만족할 항목 아님)"
+    },
+    {
+      "id": "NFR7.51",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFailureInjectionTest.java"
+    },
+    {
+      "id": "NFR7.52",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFailureInjectionTest.java"
+    },
+    {
+      "id": "NFR7.53",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "NFR7.54",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "NFR7.55",
+      "status": "OK",
+      "target": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    },
+    {
+      "id": "NFR7.56",
+      "status": "OK",
+      "target": "settlement-service/tests/e2e/test_skeleton.py"
+    },
+    {
+      "id": "NFR8.14",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentCharacterizationTest.java"
+    },
+    {
+      "id": "NFR8.15",
+      "status": "OK",
+      "target": "scripts/baseline/run-scenarios.sh"
+    },
+    {
+      "id": "NFR8.16",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentCharacterizationTest.java"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentAuthorizationTest.java"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentConcurrencyTest.java"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFailureInjectionTest.java"
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentConcurrencyTest.java"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFailureInjectionTest.java"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/payment/PaymentEventPayloadTest.java"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/payment/PaymentEventPayloadTest.java"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentLockTimeoutTest.java"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "settlement-service/tests/e2e/test_skeleton.py"
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentCharacterizationTest.java"
+    }
+  ]
+}
