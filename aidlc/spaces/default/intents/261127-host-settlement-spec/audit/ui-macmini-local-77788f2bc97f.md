@@ -17933,3 +17933,94 @@
 **Error**: Refusing REVIEW_COMPLETED for "code-generation": the findings report could not be read: the findings report could not be read: New findings row 1 has 5 cells for 4 columns; escape | inside a cell as \| (also inside a code span). Write the whole review again with the required Prior findings and New findings tables. Write the whole review again with the required Prior findings and New findings tables. Rerun this review request with --retry-pending and dispatch the reviewer once more.
 
 ---
+
+## Error Logged
+**Timestamp**: 2026-11-28T23:43:39Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-log
+**Command**: aidlc-log engine log review --stage code-generation --reviewer aidlc-architecture-reviewer-agent --unit u6-reservation-expiry --iteration 1 --retry-pending --project-dir <project-dir>
+**Error**: Refusing review retry for "code-generation": declared artifacts no longer match the bytes from REVIEW_REQUESTED iteration 1. A retry re-dispatches that exact request and cannot rebaseline changed content. Restore the requested artifact bytes before retrying. It never got a verdict, so request it again instead: `aidlc engine log review --stage code-generation --reviewer aidlc-architecture-reviewer-agent --unit u6-reservation-expiry --iteration 1 --project-dir /Users/joo/Documents/GitHub/room-reservation-fork/build/worktrees/feature`.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T23:43:47Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u6-reservation-expiry
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:13264f2599512b09b188c87a10a5ce7f36f87d3e37cd38947e81ee009e544a3d
+**Request Id**: review:e45e405cb9c355902426473412b8e509
+**Replaces Request Id**: review:2b9c0f01d570c63e476108ba1c692a38
+**Source Fingerprint**: e7ea683c5e9e575f6fd8e5c81b50cb5ea3b5b495e60bde2de4067763980e0ca2
+**Unit Source Fingerprint**: sha256:4839bdf95acb5e8c8e36ece238162921295f2801775b2daf2f3b48baf7aa5ce5
+**Review File**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.e45e405cb9c355902426473412b8e509.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T23:44:00Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T23:44:12Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a2a5615a62e8b304c
+**Message**: 계속 진행해 주세요
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T23:45:04Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.e45e405cb9c355902426473412b8e509.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u6-reservation-expiry > 1de8f7fd3c65264b > 1.e45e405cb9c355902426473412b8e509.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T23:45:12Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T23:45:12Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a49a1b0a793e6236c
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.2b9c0f01d570c63e476108ba1c692a38.review.md=8265cec20df8ac643c7678dd78a0a8ee89043ab9a4face3cdf4a4f5154a3de33; .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.e45e405cb9c355902426473412b8e509.review.md=24d7acb3f15766fdff8ad38fb64a1e19a095b3cada638c6a9299790efdef5dde
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T23:45:30Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u6-reservation-expiry
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:13264f2599512b09b188c87a10a5ce7f36f87d3e37cd38947e81ee009e544a3d
+**Artifact Fingerprint**: sha256:13264f2599512b09b188c87a10a5ce7f36f87d3e37cd38947e81ee009e544a3d
+**Request Id**: review:e45e405cb9c355902426473412b8e509
+**Request Source Fingerprint**: e7ea683c5e9e575f6fd8e5c81b50cb5ea3b5b495e60bde2de4067763980e0ca2
+**Source Fingerprint**: e7ea683c5e9e575f6fd8e5c81b50cb5ea3b5b495e60bde2de4067763980e0ca2
+**Source Listing**: sha256:391030274f59e86f3c40069b0e12843cc51004989f957a9237cfa8afc74d8cea
+**Unit Source Fingerprint**: sha256:4839bdf95acb5e8c8e36ece238162921295f2801775b2daf2f3b48baf7aa5ce5
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:e95c5678f30a6822bcfad36c85e461cede738907192cccdda9d556f6c4189eac
+**Testing Contract**: sha256:66787a58114c62b511e9c2dbcb406550f7e2b1015922959e7cc7e93e3abdde1e
+
+---

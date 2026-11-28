@@ -42,6 +42,11 @@ class ReservationExpireCharacterizationTest {
         fx = ExpiryFixture.create(jdbc);
     }
 
+    @org.junit.jupiter.api.AfterEach
+    void tearDown() {
+        fx.closeLeftovers();
+    }
+
     private BatchStatus runJob() throws Exception {
         return jobLauncher.run(reservationExpireJob, new JobParametersBuilder()
                 .addLong("time", System.currentTimeMillis() + RUN.incrementAndGet()).toJobParameters()).getStatus();
