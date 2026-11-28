@@ -19,6 +19,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     static final String ME_PATH = "/api/users/v1/auth/me";
+    static final String RESERVATION_PATH = "/api/reservation";
 
     private final JwtTokenProvider jwtTokenProvider;
     private final CustomerUserDetailsService customerUserDetailsService;
@@ -32,8 +33,9 @@ public class SecurityConfig {
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         // 현재 인증 주체를 읽는 경로만 인증을 요구합니다(#19). 그 밖의 공개 흐름은 그대로 둡니다.
-                        // 결제·취소의 본인 확인은 U5, 예약 귀속은 U4 범위입니다.
+                        // 결제·취소의 본인 확인은 U5 범위입니다.
                         .requestMatchers(HttpMethod.GET, ME_PATH).authenticated()
+                        .requestMatchers(HttpMethod.POST, RESERVATION_PATH).authenticated() // 예약자 = 인증 주체(#63)
                         .requestMatchers("/api/**").permitAll()
                         .anyRequest().authenticated()
                 )

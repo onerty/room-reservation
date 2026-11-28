@@ -1,10 +1,18 @@
 package com.onerty.yeogi.customer.reservation;
 
+import com.onerty.yeogi.common.identity.token.TokenIssuer;
+import com.onerty.yeogi.common.identity.token.TokenType;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import java.time.LocalDate;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 /**
  * 예약 테스트용 데이터(U4). 테스트마다 고유한 호스트·숙소·객실 유형과 서로 다른 숙박 날짜를 만들어 재고 행이 겹치지 않게 합니다.
@@ -103,5 +111,20 @@ final class ReservationTestFixture {
     int reservationsWithoutRoom(LocalDate checkIn) {
         return jdbc.queryForObject("SELECT COUNT(*) FROM reservation r WHERE r.room_type_id = ? AND r.check_in = ? "
                 + "AND NOT EXISTS (SELECT 1 FROM room m WHERE m.reservation_id = r.id)", Integer.class, roomTypeId, checkIn);
+    }
+
+    private static final Pattern BODY_USER = Pattern.compile("\"userId\":(\\d+)");
+
+    /**
+     * 예약 생성 요청(#63). 예약은 인증이 필요하므로, 본문의 userId 회원으로 발급한 고객 접근 토큰을 붙입니다.
+     * 본문에 userId가 없으면 토큰 없이 보냅니다.
+     */
+    static MockHttpServletRequestBuilder reservation(TokenIssuer issuer, String body) {
+        MockHttpServletRequestBuilder request = post("/api/reservation").contentType(MediaType.APPLICATION_JSON).content(body);
+        Matcher user = BODY_USER.matcher(body);
+        if (user.find()) {
+            request.header("Authorization", "Bearer " + issuer.issueAccess(TokenType.CUSTOMER, Long.parseLong(user.group(1)), null));
+        }
+        return request;
     }
 }

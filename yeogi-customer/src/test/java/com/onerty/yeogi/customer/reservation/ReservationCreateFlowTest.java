@@ -10,6 +10,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
+import com.onerty.yeogi.common.identity.token.TokenIssuer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -39,6 +40,8 @@ class ReservationCreateFlowTest {
     @Autowired
     private MockMvc mvc;
     @Autowired
+    private TokenIssuer issuer;
+    @Autowired
     private JdbcTemplate jdbc;
     @Autowired
     private ObjectMapper objectMapper;
@@ -64,8 +67,7 @@ class ReservationCreateFlowTest {
     }
 
     private MvcResult reserve(ReservationTestFixture fixture, LocalDate in, int nights) throws Exception {
-        return mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON)
-                .content(fixture.body(fixture.userId, in, in.plusDays(nights)))).andReturn();
+        return mvc.perform(ReservationTestFixture.reservation(issuer, fixture.body(fixture.userId, in, in.plusDays(nights)))).andReturn();
     }
 
     private long id(MvcResult result) throws Exception {
@@ -157,17 +159,16 @@ class ReservationCreateFlowTest {
     }
 
     @Test
-    void unknownUserIs404WithoutChanges() throws Exception {
+    void unknownUserTokenIs401WithoutChanges() throws Exception {
+        // #63: 예약자는 토큰의 회원입니다. 없는 회원의 토큰은 인증되지 않아 401이고, 서비스까지 가지 않습니다.
         LocalDate in = fx.baseDate;
         fx.open(in, 1, 1);
 
-        MvcResult result = mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON)
-                .content(fx.body(Long.MAX_VALUE, in, in.plusDays(1)))).andReturn();
+        MvcResult result = mvc.perform(ReservationTestFixture.reservation(issuer, fx.body(Long.MAX_VALUE, in, in.plusDays(1)))).andReturn();
 
-        assertThat(result.getResponse().getStatus()).isEqualTo(404);
+        assertThat(result.getResponse().getStatus()).isEqualTo(401);
         assertThat(objectMapper.readTree(result.getResponse().getContentAsString()).get("meta").get("code").asText())
-                .isEqualTo("b0001");
+                .isEqualTo("b0003");
         assertThat(fx.stock(in)).isEqualTo(1);
-        assertThat(fx.linkedRooms(in)).isZero();
     }
 }
