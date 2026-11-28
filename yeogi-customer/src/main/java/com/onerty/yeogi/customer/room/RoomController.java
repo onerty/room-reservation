@@ -24,6 +24,7 @@ public class RoomController {
     public Page<SearchAccommodationResponse> searchPage(
             SearchAccommodationRequest req, Pageable pageable
     ) {
+        req.check();
         return roomService.searchAccommodationsPage(req, pageable);
     }
 
@@ -33,6 +34,7 @@ public class RoomController {
             @RequestParam(required = false) Long lastId,
             @RequestParam(defaultValue = "10") int size
     ) {
+        req.check();
         return roomService.searchAccommodationsCursor(req, lastId, size);
     }
 
