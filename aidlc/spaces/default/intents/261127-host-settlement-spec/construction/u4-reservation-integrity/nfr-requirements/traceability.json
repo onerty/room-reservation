@@ -1,0 +1,8 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u4-reservation-integrity",
+  "upstream_ids": ["NFR8"],
+  "coverage": [
+    { "id": "NFR8", "status": "OK", "target": "NFR8.3, NFR8.4, NFR8.5, NFR8.6, NFR8.7, NFR8.8" }
+  ]
+}
