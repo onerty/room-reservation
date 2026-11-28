@@ -17694,3 +17694,83 @@
 **Source**: template
 
 ---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T23:32:40Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a9c2d6d04deddd6a1
+**Message**: 검증 끝나면 계속 진행해 주세요
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T23:37:06Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T23:37:11Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T23:39:26Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-summary.md
+**Context**: construction > u6-reservation-expiry > code-generation > code-summary.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T23:39:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: 23511d95
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T23:39:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: 23511d95
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-summary.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T23:39:42Z
+**Event**: SENSOR_FIRED
+**Fire id**: a7d71c06
+**Sensor ID**: upstream-coverage
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T23:39:42Z
+**Event**: SENSOR_PASSED
+**Fire id**: a7d71c06
+**Sensor ID**: upstream-coverage
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-summary.md
+**Duration ms**: 73
+
+---
