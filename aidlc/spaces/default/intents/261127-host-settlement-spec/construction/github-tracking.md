@@ -14,7 +14,7 @@
 
 | 순서 | 단위 | Bolt | 선행 단위 | 이슈 | 브랜치 | PR | 상태 |
 |---|---|---|---|---|---|---|---|
-| 1 | U1 u1-schema-migration | B1 | - (선행: #23) | [#1](https://github.com/onerty/room-reservation/issues/1) | `feature-1/u1-schema-migration-pr` | - | 구현 중 |
+| 1 | U1 u1-schema-migration | B1 | - (선행: #23) | [#1](https://github.com/onerty/room-reservation/issues/1) | `feature-1/u1-schema-migration-pr` | [#26](https://github.com/onerty/room-reservation/pull/26) | PR 열림 |
 | 2 | U8 u8-commission-policy | B2 | - | [#2](https://github.com/onerty/room-reservation/issues/2) | - | - | 이슈 생성 |
 | 3 | U2 u2-settlement-outbox | B1 | U1 (#1) | [#3](https://github.com/onerty/room-reservation/issues/3) | - | - | 이슈 생성 |
 | 4 | U3 u3-identity-access | B3 | U1 (#1) | [#4](https://github.com/onerty/room-reservation/issues/4) | - | - | 이슈 생성 |
@@ -110,3 +110,4 @@ bolt-plan이 Bolt에만 배정하고 단위를 정하지 않았던 5건(U9 끝�
 - 2026-11-28: U1 단위 확인 승인(메시지 9b4506f0, `verify.sh` 종료 코드 0). PR용 브랜치 `feature-1/u1-schema-migration-pr`은 Codex 연동 커밋(`f0868c1`)을 뺀 것이고, 나머지 내용은 `feature-1/u1-schema-migration`과 같음. PR은 아직 열지 않음.
 - 2026-11-28: 승인 뒤 기준선을 다시 실행했을 때 21 PASS·13 FAIL이 나왔고, BA1(만료 배치)이 STARTED로 남음. 원인은 검증 키트의 경쟁 조건임. batch 앱은 기동할 때 두 Job을 실행하는데 순서가 실행마다 바뀜(격리 스키마에서 5회 실행: `RoomGenerationJob2`가 먼저 3회, `ReservationExpireJob`이 먼저 2회. 두 runner에 `@Order`가 없음). 그런데 `run-batch.sh`는 `RoomGenerationJob2 completed`를 보면 1초 안에 앱을 종료함. 그래서 Room이 먼저 끝나면 실행 중인 만료 Job이 끊길 수 있음. U1은 runner, Spring Boot 버전(3.4.3), `run-batch.sh`를 바꾸지 않았으므로 U1의 회귀가 아님. 19:03 재실행은 22 PASS·12 FAIL로 이전과 같음(회귀 0건). 키트 수정은 U1 범위 밖이라 별도 bugfix 이슈 [#25](https://github.com/onerty/room-reservation/issues/25)로 등록함(사람 결정 A, 메시지 ea0fe71c).
 - 2026-11-28: 사람이 HEAD(`7aaea85`)에서 `./scripts/verify.sh`를 실행함(MySQL 8.4.13, 격리 스키마). 스키마 비교 2건 통과, Gradle 테스트 27건(실패 0건), 변경 Java 라인 커버리지 81.8%(9/11, 기준 80%). PR 생성 승인(메시지 ea0fe71c).
+- 2026-11-28: U1 PR [#26](https://github.com/onerty/room-reservation/pull/26) 열림(`feature-1/u1-schema-migration-pr` → `feature-try-ai-dlc`). 사람이 머지한 뒤 다음 단위 U8(#2)을 시작함.
