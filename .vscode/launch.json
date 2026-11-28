@@ -1,0 +1,62 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "common",
+      "request": "launch",
+      "mainClass": "com.onerty.yeogi.common.YeogiCommonApplication",
+      "projectName": "yeogi-common",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "admin",
+      "request": "launch",
+      "mainClass": "com.onerty.yeogi.admin.YeogiAdminApplication",
+      "projectName": "yeogi-admin",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "customer",
+      "request": "launch",
+      "mainClass": "com.onerty.yeogi.customer.YeogiCustomerApplication",
+      "projectName": "yeogi-customer",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "host",
+      "request": "launch",
+      "mainClass": "com.onerty.yeogi.host.YeogiHostApplication",
+      "projectName": "yeogi-host",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "batch",
+      "request": "launch",
+      "mainClass": "com.onerty.yeogi.batch.YeogiBatchApplication",
+      "projectName": "yeogi-batch",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "all",
+      "configurations": ["admin", "customer", "host"],
+      "stopAll": true
+    }
+  ]
+}
