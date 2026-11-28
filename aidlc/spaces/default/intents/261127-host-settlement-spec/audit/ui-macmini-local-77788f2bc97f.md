@@ -16385,3 +16385,304 @@
 **Duration ms**: 83
 
 ---
+
+## Unit Started
+**Timestamp**: 2026-11-28T22:56:01Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-requirements
+**Unit**: u6-reservation-expiry
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T22:56:01Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-requirements
+**Unit**: u6-reservation-expiry
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:56:02Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:53Z
+**Event**: SENSOR_FIRED
+**Fire id**: 28bb3031
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:53Z
+**Event**: SENSOR_PASSED
+**Fire id**: 28bb3031
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/traceability.json
+**Duration ms**: 79
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:53Z
+**Event**: SENSOR_FIRED
+**Fire id**: d73bca43
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/logical-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:53Z
+**Event**: SENSOR_PASSED
+**Fire id**: d73bca43
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/logical-components.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_FIRED
+**Fire id**: 221faf86
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/logical-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_PASSED
+**Fire id**: 221faf86
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/logical-components.md
+**Duration ms**: 77
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7141c377
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/observability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7141c377
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/observability-design.md
+**Duration ms**: 77
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5fe50dfa
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/observability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5fe50dfa
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/observability-design.md
+**Duration ms**: 77
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4e540d0e
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4e540d0e
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/performance-design.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7335a308
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7335a308
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/performance-design.md
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:54Z
+**Event**: SENSOR_FIRED
+**Fire id**: e9d855ce
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/reliability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_PASSED
+**Fire id**: e9d855ce
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/reliability-design.md
+**Duration ms**: 77
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_FIRED
+**Fire id**: 22ac0b43
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/reliability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_PASSED
+**Fire id**: 22ac0b43
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/reliability-design.md
+**Duration ms**: 77
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_FIRED
+**Fire id**: db57d37b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/scalability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_PASSED
+**Fire id**: db57d37b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/scalability-design.md
+**Duration ms**: 77
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7addf999
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/scalability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7addf999
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/scalability-design.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4cb64bc7
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/security-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4cb64bc7
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/security-design.md
+**Duration ms**: 77
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_FIRED
+**Fire id**: e53b2fdb
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/security-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:57:55Z
+**Event**: SENSOR_PASSED
+**Fire id**: e53b2fdb
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/nfr-design/security-design.md
+**Duration ms**: 78
+
+---
