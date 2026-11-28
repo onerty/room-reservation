@@ -55,7 +55,7 @@ public class RoomGenerationJobConfig {
                 }
 
                 if (!buffer.isEmpty()) {
-                    return buffer.removeFirst();
+                    return buffer.remove(0);
                 }
 
                 return readNext();
@@ -110,7 +110,7 @@ public class RoomGenerationJobConfig {
                     }
                 }
 
-                return buffer.isEmpty() ? null : buffer.removeFirst();
+                return buffer.isEmpty() ? null : buffer.remove(0);
             }
         };
     }
@@ -159,7 +159,7 @@ public class RoomGenerationJobConfig {
                     initialized = true;
                 }
 
-                return stocks.isEmpty() ? null : stocks.removeFirst();
+                return stocks.isEmpty() ? null : stocks.remove(0);
             }
         };
     }
