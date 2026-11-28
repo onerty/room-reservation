@@ -6,6 +6,12 @@
 set +e
 RES="$OUT/results.tsv"
 AD1_FAIL=""
+# 이전 결과는 results.prev.tsv로 남깁니다(compare.sh 기본 비교 대상).
+[ -s "$RES" ] && mv "$RES" "$OUT/results.prev.tsv"
+# 실행마다 다른 테스트 전화번호(0109 + 7자리)와 이메일 접두사. Redis DB 0을 함께 쓰는 다른 실행과 키가 겹치지 않게 합니다.
+RUN_NO=$(printf '%07d' $(( (RANDOM * 32768 + RANDOM + $$) % 10000000 )))
+RUN_TAG="bl${RUN_NO}"
+echo "$RUN_TAG" >"$OUT/run-tag"
 printf 'id\tmodule\tfeature\tendpoint\tverdict\texpected\tactual\n' >"$RES"
 
 d() { if date -v+1d +%F >/dev/null 2>&1; then date -v+"$1"d +%F; else date -d "+$1 day" +%F; fi; }
@@ -54,7 +60,7 @@ cnt=$(j '.data.nicknames | length'); [ -z "$cnt" ] || [ "$cnt" = null ] && cnt=$
 NICK=$(j '.data.nicknames[0] // .data[0]')
 rec CU2 customer "닉네임 추천" "GET /api/users/v1/nicknames-recommendation" "$(v '[ "$HTTP" = 200 ] && [ "$cnt" = 8 ]')" "200, 사전 조합 8개(2×2×2)" "HTTP $HTTP, ${cnt}개 (예: $NICK)"
 
-PHONE=01099990001; track_key "$PHONE"
+PHONE=0109${RUN_NO}; track_key "$PHONE"
 call GET "$CUSTOMER/api/users/v1/phone/certification?phoneNumber=$PHONE"
 code=$(redis GET "$PHONE"); ttl=$(redis TTL "$PHONE")
 leak=$(printf '%s' "$RESP" | grep -c "$code")
@@ -66,7 +72,7 @@ call POST "$CUSTOMER/api/users/v1/phone/certification" "{\"phoneNumber\":\"$PHON
 left=$(redis EXISTS "$PHONE")
 rec CU4 customer "휴대폰 인증번호 확인" "POST /api/users/v1/phone/certification" "$(v '[ "${wrong:0:1}" = 4 ] && [ "$HTTP" = 200 ] && [ "$left" = 0 ]')" "틀린 코드 4xx, 맞는 코드 200, Redis 키 삭제" "틀린 코드 HTTP $wrong, 맞는 코드 HTTP $HTTP, 키 남음=$left"
 
-EMAIL=baseline1@baseline.test; PW='Passw0rd!'
+EMAIL=${RUN_TAG}-1@baseline.test; PW='Passw0rd!'
 SIGNUP="{\"signupType\":0,\"nick\":\"$NICK\",\"phoneNumber\":\"$PHONE\",\"gender\":\"M\",\"birth\":\"19900101\",\"uid\":\"$EMAIL\",\"upw\":\"$PW\",\"agreements\":[{\"termId\":${TOS:-0},\"isAgreed\":true},{\"termId\":${PRI:-0},\"isAgreed\":true},{\"termId\":${MKT:-0},\"isAgreed\":false}]}"
 call POST "$CUSTOMER/api/users/signup" "$SIGNUP"
 UID_=$(sql "SELECT user_id FROM users WHERE user_identifier='$EMAIL'")
@@ -76,8 +82,8 @@ pw=$(sql "SELECT user_password FROM users WHERE user_identifier='$EMAIL'")
 rec CU5b customer "비밀번호를 평문으로 저장하지 않음" "POST /api/users/signup" "$(v '[ -n "$pw" ] && [ "$pw" != "$PW" ]')" "저장값이 입력 비밀번호와 다름(해시)" "평문 저장=$( [ "$pw" = "$PW" ] && echo 예 || echo 아니오)"
 call POST "$CUSTOMER/api/users/signup" "$SIGNUP"
 rec CU6 customer "중복 가입 거부" "POST /api/users/signup" "$(v '[ "${HTTP:0:1}" = 4 ]')" "4xx" "HTTP $HTTP $(j .message)"
-call POST "$CUSTOMER/api/users/signup" "${SIGNUP//baseline1@/baseline2@}"
-bad=$(printf '%s' "${SIGNUP//baseline1@/baseline3@}" | sed "s/\"termId\":${PRI:-0},\"isAgreed\":true/\"termId\":${PRI:-0},\"isAgreed\":false/; s/\"nick\":\"[^\"]*\"/\"nick\":\"no-privacy\"/")
+call POST "$CUSTOMER/api/users/signup" "${SIGNUP//${RUN_TAG}-1@/${RUN_TAG}-2@}"
+bad=$(printf '%s' "${SIGNUP//${RUN_TAG}-1@/${RUN_TAG}-3@}" | sed "s/\"termId\":${PRI:-0},\"isAgreed\":true/\"termId\":${PRI:-0},\"isAgreed\":false/; s/\"nick\":\"[^\"]*\"/\"nick\":\"no-privacy\"/")
 call POST "$CUSTOMER/api/users/signup" "$bad"
 rec CU7 customer "필수 약관 미동의 가입 거부" "POST /api/users/signup" "$(v '[ "${HTTP:0:1}" = 4 ]')" "4xx" "HTTP $HTTP $(j .message)"
 
