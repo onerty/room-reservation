@@ -14,6 +14,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -162,5 +163,25 @@ class TermServiceTest {
         } finally {
             executorService.shutdownNow();
         }
+    }
+
+    @Test
+    void updateTermContent_UniqueViolationBecomesTermConflict() {
+        when(termRepository.findTopByTitleOrderByVersionDesc(updateTermRequest.title())).thenReturn(Optional.of(savedTerm));
+        when(termRepository.save(any(Term.class)))
+                .thenThrow(new DataIntegrityViolationException("Duplicate entry for key 'terms.uk_terms_title_version'"));
+
+        YeogiException conflict = assertThrows(YeogiException.class, () -> termService.updateTermContent(updateTermRequest));
+        assertEquals(ErrorType.TERM_CONFLICT, conflict.getErrorType());
+    }
+
+    @Test
+    void registerTerm_UniqueViolationBecomesAlreadyExists() {
+        when(termRepository.existsByTitle(registerTermRequest.title())).thenReturn(false);
+        when(termRepository.save(any(Term.class)))
+                .thenThrow(new DataIntegrityViolationException("Duplicate entry for key 'terms.uk_terms_title_version'"));
+
+        YeogiException exists = assertThrows(YeogiException.class, () -> termService.registerTerm(registerTermRequest));
+        assertEquals(ErrorType.ALREADY_EXIST_TERM, exists.getErrorType());
     }
 }
