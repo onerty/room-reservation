@@ -751,3 +751,387 @@
 **Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
 
 ---
+
+## Unit Started
+**Timestamp**: 2026-11-28T11:58:44Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-design
+**Unit**: u8-commission-policy
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T11:59:48Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/security-design.md
+**Context**: construction > u8-commission-policy > nfr-design > security-design.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:00:04Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/scalability-design.md
+**Context**: construction > u8-commission-policy > nfr-design > scalability-design.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:00:27Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/reliability-design.md
+**Context**: construction > u8-commission-policy > nfr-design > reliability-design.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:00:36Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/performance-design.md
+**Context**: construction > u8-commission-policy > nfr-design > performance-design.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:00:46Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/observability-design.md
+**Context**: construction > u8-commission-policy > nfr-design > observability-design.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:01:04Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/logical-components.md
+**Context**: construction > u8-commission-policy > nfr-design > logical-components.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:01:09Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/logical-components.md
+**Context**: construction > u8-commission-policy > nfr-design > logical-components.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:01:26Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/traceability.json
+**Context**: construction > u8-commission-policy > nfr-design > traceability.json
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:01:34Z
+**Event**: SENSOR_FIRED
+**Fire id**: 79a220a6
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:01:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: 79a220a6
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/performance-design.md
+**Duration ms**: 316
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:01:35Z
+**Event**: SENSOR_FIRED
+**Fire id**: b94d1cd6
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/security-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:01:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: b94d1cd6
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/security-design.md
+**Duration ms**: 354
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:01:36Z
+**Event**: SENSOR_FIRED
+**Fire id**: f6ee6399
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/scalability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:01:36Z
+**Event**: SENSOR_PASSED
+**Fire id**: f6ee6399
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/scalability-design.md
+**Duration ms**: 400
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:01:36Z
+**Event**: SENSOR_FIRED
+**Fire id**: 327140b1
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/reliability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:01:37Z
+**Event**: SENSOR_PASSED
+**Fire id**: 327140b1
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/reliability-design.md
+**Duration ms**: 485
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:01:37Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6f58c262
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/observability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:01:38Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6f58c262
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/observability-design.md
+**Duration ms**: 301
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:01:38Z
+**Event**: SENSOR_FIRED
+**Fire id**: 37d6d70b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/logical-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:01:38Z
+**Event**: SENSOR_PASSED
+**Fire id**: 37d6d70b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/logical-components.md
+**Duration ms**: 360
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:01:39Z
+**Event**: SENSOR_FIRED
+**Fire id**: 02f626fd
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:01:39Z
+**Event**: SENSOR_PASSED
+**Fire id**: 02f626fd
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/traceability.json
+**Duration ms**: 371
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:01:39Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8121164a
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:01:40Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8121164a
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/performance-design.md
+**Duration ms**: 313
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:01:40Z
+**Event**: SENSOR_FIRED
+**Fire id**: f153c724
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:01:40Z
+**Event**: SENSOR_PASSED
+**Fire id**: f153c724
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/nfr-design/traceability.json
+**Duration ms**: 351
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T12:01:41Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: nfr-design
+**Unit**: u1-schema-migration
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:8e820e2424dbb81b54c8a5608fbcd7a64eb8666fa44f8fe39f0424dfdb598a7f
+**Current**: (review text not on this machine)
+**Details**: The written review for NFR Design (unit u1-schema-migration) is not on this machine; using its recorded verdict.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T12:01:41Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u8-commission-policy
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:09d92584d357ce83ce18d0dcb688eb420992223fb31d1481a0e3dd4a6b878547
+**Request Id**: review:5cf7f88fe5a28bd5be75c51eeafd83c9
+**Review File**: .aidlc-engine/reviews/nfr-design/units/u8-commission-policy/83f988de6f2d3d8c/1.5cf7f88fe5a28bd5be75c51eeafd83c9.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:01:49Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T12:01:59Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:02:41Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-design/units/u8-commission-policy/83f988de6f2d3d8c/1.5cf7f88fe5a28bd5be75c51eeafd83c9.review.md
+**Context**: .aidlc-engine > reviews > nfr-design > units > u8-commission-policy > 83f988de6f2d3d8c > 1.5cf7f88fe5a28bd5be75c51eeafd83c9.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T12:02:49Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: aa14e7662f7e54f48
+**Review File Digest**: .aidlc-engine/reviews/nfr-design/units/u8-commission-policy/83f988de6f2d3d8c/1.5cf7f88fe5a28bd5be75c51eeafd83c9.review.md=2b4068fe5ec4ba51bd7b03cdfc8171b88c00e88805062492697f44e3098f9709
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T12:02:51Z
+**Event**: HOST_TURN
+**Session**: 175b0005-f8a1-4e88-9643-e5949d6b2bec
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T12:02:57Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u8-commission-policy
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:09d92584d357ce83ce18d0dcb688eb420992223fb31d1481a0e3dd4a6b878547
+**Artifact Fingerprint**: sha256:09d92584d357ce83ce18d0dcb688eb420992223fb31d1481a0e3dd4a6b878547
+**Request Id**: review:5cf7f88fe5a28bd5be75c51eeafd83c9
+**Review Record**: .aidlc-engine/reviews/nfr-design/units/u8-commission-policy/83f988de6f2d3d8c/1.json
+**Review Record Digest**: sha256:f26f29e9e4f9676a1e8d6f18a3e8e420e336cc9154e3fbe6b48b2b0714e7aa28
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T12:03:01Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-design
+**Unit**: u8-commission-policy
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
