@@ -8,7 +8,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any
 
-from sqlalchemy import String, and_, cast, func, select
+from sqlalchemy import String, and_, cast, func, select, text
 from sqlalchemy.orm import Session
 
 from settlement.source_ingestion.models import SourceRefund
@@ -104,6 +104,36 @@ def recompute_confirmed(session: Session, ids: Sequence[int] | None = None) -> l
     return problems
 
 
+# 거래별 불변식: 항목 지급액 + 그 거래의 환불·늦은 거래 조정 합(이월 대기 포함)
+#   = payout(결제, 초기 반영 합산 + 반영 기록된 원천 환불) (FR18.3, FR18.4, 코드 리뷰 1차)
+TRANSACTION_PAYOUT_MISMATCH = """
+SELECT COUNT(*) FROM (
+  SELECT t.id,
+         t.amount - r.refunded - FLOOR((t.amount - r.refunded) * t.commission_rate_basis_points / 10000) AS expected,
+         COALESCE(l.payout_amount, 0) + COALESCE(a.total, 0) + COALESCE(c.total, 0) AS actual,
+         l.id AS line_id, a.total AS adjusted, c.total AS carried
+  FROM source_transaction t
+  JOIN (
+    SELECT st.id AS tx_id, st.backfilled_refund_amount + COALESCE(SUM(sr.refund_amount), 0) AS refunded
+    FROM source_transaction st
+    LEFT JOIN refund_reflection rr ON rr.source_transaction_id = st.id
+    LEFT JOIN source_refund sr ON sr.id = rr.source_refund_id
+    GROUP BY st.id, st.backfilled_refund_amount
+  ) r ON r.tx_id = t.id
+  LEFT JOIN settlement_line_item l ON l.source_transaction_id = t.id
+  LEFT JOIN (
+    SELECT source_transaction_id, SUM(amount) AS total FROM settlement_adjustment
+    WHERE source_type IN ('REFUND', 'TRANSACTION') GROUP BY source_transaction_id
+  ) a ON a.source_transaction_id = t.id
+  LEFT JOIN (
+    SELECT source_transaction_id, SUM(amount) AS total FROM carryover_adjustment
+    WHERE status = 'PENDING' GROUP BY source_transaction_id
+  ) c ON c.source_transaction_id = t.id
+) checked
+WHERE (line_id IS NOT NULL OR adjusted IS NOT NULL OR carried IS NOT NULL) AND expected <> actual
+"""
+
+
 def integrity_violations(session: Session) -> list[dict[str, Any]]:
     """점검 6: 표 사이 중복(DB 제약으로 막을 수 없는 것). [{check, count}]."""
     results: list[dict[str, Any]] = []
@@ -153,7 +183,9 @@ def integrity_violations(session: Session) -> list[dict[str, Any]]:
         )
         .where(CarryoverAdjustment.source_type == "TRANSACTION")
     )
+    transaction_mismatch = session.scalar(text(TRANSACTION_PAYOUT_MISMATCH))
     for check, count in (
+        ("transaction_payout_mismatch", transaction_mismatch),
         ("pending_carryover_with_adjustment", pending_with_adjustment),
         ("applied_carryover_mismatch", applied_mismatch),
         (

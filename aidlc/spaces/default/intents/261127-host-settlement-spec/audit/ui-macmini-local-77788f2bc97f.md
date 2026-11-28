@@ -12276,3 +12276,236 @@
 **Duration ms**: 80
 
 ---
+
+## Error Logged
+**Timestamp**: 2026-11-28T20:45:41Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-state
+**Command**: aidlc-state engine state unit complete --stage code-generation --unit u10-settlement-statement
+**Error**: Refusing to complete unit "u10-settlement-statement" for "code-generation": it is not the active unit (no unit is active; start it first with `aidlc engine state unit start --stage code-generation --unit u10-settlement-statement`).
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T20:45:43Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u9-source-ingestion
+**Checkpoint**: review-receipt
+**Changed**: scripts/verify.sh, settlement-service/README.md, settlement-service/migrations/env.py, settlement-service/pyproject.toml, settlement-service/src/settlement/source_ingestion/api.py, settlement-service/src/settlement/source_ingestion/ingest.py, settlement-service/src/settlement/startup.py, settlement-service/tests/db/conftest.py, settlement-service/tests/db/source_ingestion/test_admin_api.py, settlement-service/tests/db/test_schema.py (and 2 more)
+**Recorded**: sha256:65a6819471f92a1b69662db2735ff7247d8e6ddd00d9b209f8c941c522bcbc65
+**Current**: sha256:4825ea41ee5d94a6878f575537efad61b69785e22bc5f80e74725ea930942b79
+**Details**: The source ingestion Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T20:45:43Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u4-reservation-integrity
+**Checkpoint**: review-receipt
+**Changed**: scripts/migration/README.md, scripts/migration/post-baseline-entity-revert.sql, yeogi-common/build.gradle, yeogi-common/src/main/java/com/onerty/yeogi/common/exception/ErrorType.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/reservation/ReservationService.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCharacterizationTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLockTimeoutTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationTestFixture.java (and 1 more)
+**Recorded**: sha256:2b3a4de2ce14ec3c335de69d14bde95a2333e4263758d8f9da6bc4ce0c4cda32
+**Current**: sha256:90c037a03a2bb6409d44e884cef7d10f76b30d589dc14f37fcb2adf4b3f6cc70
+**Details**: scripts/migration/README.md, scripts/migration/post-baseline-entity-revert.sql, yeogi-common/build.gradle, yeogi-common/src/main/java/com/onerty/yeogi/common/exception/ErrorType.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/reservation/ReservationService.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCharacterizationTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLockTimeoutTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationTestFixture.java (and 1 more) changed after the reservation integrity Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T20:45:43Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u3-identity-access
+**Checkpoint**: review-receipt
+**Changed**: scripts/verify-settlement.sh, yeogi-customer/src/main/java/com/onerty/yeogi/customer/auth/AuthService.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/JwtAuthenticationFilter.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/auth/CustomerTokenFlowTest.java
+**Recorded**: sha256:91c7ee69abee2ea6af00bdf75bf98b87907fb16c359938420e801dc067bfc9a1
+**Current**: sha256:ed621a5dd4f151648640d7ca7fb0c062d54b2eecd627579417db32b40381bfeb
+**Details**: scripts/verify-settlement.sh, yeogi-customer/src/main/java/com/onerty/yeogi/customer/auth/AuthService.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/JwtAuthenticationFilter.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/auth/CustomerTokenFlowTest.java changed after the identity access Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T20:45:43Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u8-commission-policy
+**Checkpoint**: review-receipt
+**Changed**: scripts/verify-settlement.sh, scripts/verify.sh, settlement-service/.gitignore, settlement-service/.python-version, settlement-service/README.md, settlement-service/alembic.ini, settlement-service/migrations/env.py, settlement-service/pyproject.toml, settlement-service/src/settlement/auth.py, settlement-service/src/settlement/startup.py (and 3 more)
+**Recorded**: sha256:90dbce56b563acff1c96198ba66373103899edeec6e56463a6499a655cb6a3f8
+**Current**: sha256:a90ad6f7749b25e061a7f46632c3b9187f9e1992551a78cc3b58c6d2414d30b7
+**Details**: The commission policy Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T20:45:43Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u10-settlement-statement
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:77e3a648998c7d4c6529617769cf5decd8f652d7834d7d601711e0d9bbea32a9
+**Request Id**: review:d085ea044ca91205e447fbe98223f6e3
+**Source Fingerprint**: 16acf096d6004a37bf99a2b2cf4429be558d75b39e0ee37e34a5d450388f6182
+**Unit Source Fingerprint**: sha256:af3505527380858ff4289d6fefe534e78491d4d67c01441686c73de7f2dcb046
+**Review File**: .aidlc-engine/reviews/code-generation/units/u10-settlement-statement/1de8f7fd3c65264b/1.d085ea044ca91205e447fbe98223f6e3.review.md
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T20:45:52Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u10-settlement-statement
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Error Logged
+**Timestamp**: 2026-11-28T20:45:53Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-state
+**Command**: aidlc-state engine state unit complete --stage code-generation --unit u10-settlement-statement
+**Error**: Refusing to complete unit "u10-settlement-statement" for "code-generation": its review (iteration 1) is still waiting for a verdict. Record it with `aidlc engine log review --stage code-generation --reviewer aidlc-architecture-reviewer-agent --unit u10-settlement-statement --iteration 1 --verdict <READY|NOT-READY>`; if the reviewer gave none, rerun that command with `--retry-pending` instead and dispatch the reviewer again. If their message 4c325180 (sent 2026-11-28T20:14:06Z) or d24d385a (sent 2026-11-28T20:13:45Z) or a8c31a9a (sent 2026-11-28T19:52:23Z) or ec4b1de3 (sent 2026-11-28T19:47:12Z) or 0cefb09e (sent 2026-11-28T19:42:48Z) or 52a831fc (sent 2026-11-28T19:40:46Z) or 3fae9f07 (sent 2026-11-28T19:11:33Z) or 7020e8ae (sent 2026-11-28T18:58:35Z) or f3815ecb (sent 2026-11-28T18:41:12Z) or 179f1a85 (sent 2026-11-28T18:34:43Z) or 01cf21e5 (sent 2026-11-28T18:24:06Z) or e95413b8 (sent 2026-11-28T17:54:36Z) or 017c943e (sent 2026-11-28T17:54:00Z) or 7b032e02 (sent 2026-11-28T17:33:18Z) or c1f9bf03 (sent 2026-11-28T17:22:34Z) or bb2f91d4 (sent 2026-11-28T16:54:21Z) or 2b06f80c (sent 2026-11-28T16:26:26Z) or 2e570336 (sent 2026-11-28T16:18:13Z) or 89e13f94 (sent 2026-11-28T16:10:22Z) asked for it, run the same command with --message <id>. Otherwise: If the person says to go on without this review, run this completion again with --message <id>, the message they said it in. Their approval (the Unit checkpoint's `verify --over-unfinished-review`, or the stage gate) goes over the review.
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T20:46:14Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:46:27Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a54b98f3149ee03de
+**Message**: 계속 진행해줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:46:38Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a00b32c1f1661dcb5
+**Message**: 계속 진행해줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:46:44Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: af7b99317e8e144de
+**Message**: 계속 진행해줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:46:56Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a48654acb911c9f2b
+**Message**: 계속 진행해줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:47:15Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: abdbfd757a45a2f76
+**Message**: 계속 진행해줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:47:21Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ab02059810077a39f
+**Message**: 계속 진행해줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:47:27Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a20a9c9c2f1499cc0
+**Message**: 계속 진행해줘
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:47:58Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a0b43a5303fe66456
+**Message**: 리뷰 끝나면 PR 열고 보고해줘
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T20:50:12Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/code-generation/units/u10-settlement-statement/1de8f7fd3c65264b/1.d085ea044ca91205e447fbe98223f6e3.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u10-settlement-statement > 1de8f7fd3c65264b > 1.d085ea044ca91205e447fbe98223f6e3.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T20:50:15Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:50:21Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: aac72e89dd74885e1
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u10-settlement-statement/1de8f7fd3c65264b/1.d085ea044ca91205e447fbe98223f6e3.review.md=bd964bfb06b3bf8ddbe98fcee88452fb7cc4fff4e98300386d51585eb03e8438
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T20:50:28Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u10-settlement-statement
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:77e3a648998c7d4c6529617769cf5decd8f652d7834d7d601711e0d9bbea32a9
+**Artifact Fingerprint**: sha256:77e3a648998c7d4c6529617769cf5decd8f652d7834d7d601711e0d9bbea32a9
+**Request Id**: review:d085ea044ca91205e447fbe98223f6e3
+**Request Source Fingerprint**: 16acf096d6004a37bf99a2b2cf4429be558d75b39e0ee37e34a5d450388f6182
+**Source Fingerprint**: 16acf096d6004a37bf99a2b2cf4429be558d75b39e0ee37e34a5d450388f6182
+**Source Listing**: sha256:994dbf37edcda2f73ba397842cb12c231279b8ed2f6648ea64a82e673f7dc5e1
+**Unit Source Fingerprint**: sha256:af3505527380858ff4289d6fefe534e78491d4d67c01441686c73de7f2dcb046
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u10-settlement-statement/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:4648c6f6c6f4cecc3e43980f29af5558fd8cd76b74fad1f7a634af05927a7810
+**Testing Contract**: sha256:66787a58114c62b511e9c2dbcb406550f7e2b1015922959e7cc7e93e3abdde1e
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T20:50:29Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---

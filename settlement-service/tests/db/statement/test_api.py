@@ -288,3 +288,29 @@ def test_generate_while_jobs_locked_is_409(client, admin, db_engine) -> None:
         )
     assert response.status_code == 409
     assert response.json()["code"] == "STATEMENT_JOBS_BUSY"
+
+
+def test_host_adjustments_hide_admin_identity(
+    client, admin, host, tx, refund, generate, statement, confirm, reflect
+) -> None:
+    t = tx()
+    generate()
+    stmt = confirm(statement())
+    refund(t, 10000)
+    reflect()
+    host_adjustment = client.get(f"/api/v1/host/statements/{stmt.id}", headers=host()).json()[
+        "adjustments"
+    ][0]
+    assert "createdBy" not in host_adjustment
+    assert set(host_adjustment) >= {
+        "adjustmentType",
+        "sourceType",
+        "sourceId",
+        "amount",
+        "reason",
+        "sourceTransactionId",
+    }
+    admin_adjustment = client.get(f"/api/v1/admin/statements/{stmt.id}", headers=admin).json()[
+        "adjustments"
+    ][0]
+    assert admin_adjustment["createdBy"] == "system"

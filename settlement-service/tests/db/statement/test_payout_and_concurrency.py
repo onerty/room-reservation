@@ -277,7 +277,8 @@ def test_consistency_checks_catch_tampering(
         )
         session.commit()
         violations = consistency.integrity_violations(session)
-    assert violations == [{"check": "late_transaction_with_line_item", "count": 1}]
+    checks = {item["check"] for item in violations}
+    assert checks == {"transaction_payout_mismatch", "late_transaction_with_line_item"}
 
 
 def test_reflection_failure_is_isolated(

@@ -21,7 +21,7 @@ from settlement.errors import ApiError, error_body
 from settlement.source_ingestion.settings import IngestionSettings
 from settlement.statement import months, service, views, warnings
 from settlement.statement.aggregate import Actor
-from settlement.statement.generation import generate_month
+from settlement.statement.generation import InvalidTargetMonth, check_target_month, generate_month
 from settlement.statement.jobs_lock import JobsBusy, LockLost, statement_job_lock
 from settlement.statement.models import DRAFT, SettlementStatement
 from settlement.statement.settings import StatementSettings
@@ -161,13 +161,11 @@ def generate_drafts(
         raise ApiError(400, "VALIDATION_ERROR", "대상 월은 YYYY-MM 형식이어야 합니다") from None
     with factory() as session:
         now = db_utc_now(session)
-    started = months.operation_start_month(_statement_settings(request).operation_started_at)
-    if not months.is_completed(target_month, now) or (
-        started is not None and target_month < started
-    ):
-        raise ApiError(
-            400, "VALIDATION_ERROR", "끝난 달이면서 운영 시작 월 이후인 달만 생성할 수 있습니다"
-        )
+    try:
+        check_target_month(target_month, now, _statement_settings(request))
+    except InvalidTargetMonth as error:
+        raise ApiError(400, "VALIDATION_ERROR", str(error)) from None
+
     try:
         with statement_job_lock(request.app.state.engine) as lock:
             result = generate_month(factory, lock, target_month, _actor(principal))

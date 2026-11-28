@@ -177,3 +177,9 @@ Step 0에서 최신 `origin/feature-try-ai-dlc`를 병합했습니다. #51(PR #7
   - 오류 코드 `STATEMENT_STALE`, `RECONCILIATION_WARNING`, `RECONCILIATION_UNAVAILABLE`, `STATEMENT_JOBS_BUSY`, `STATEMENT_JOBS_UNAVAILABLE`
 - 대사 경고는 격리 사건의 본문(accommodationId·hostId)이나 예약 ID로 숙소를 판단합니다. 판단할 수 없으면 전역 경고라 확정을 막지 않습니다(사람 결정 Q1).
 - MySQL 8.0.41 컨테이너가 없어 8.4에서만 실행했습니다.
+- 코드 리뷰 1차는 READY였고, Minor 4건이 나왔습니다(`reviews/` 기록).
+  - 고친 것(3건)
+    - 명령줄 `generate --month`도 API와 같은 대상 월 검사(끝난 달, 운영 시작 월 이후)를 씁니다. 공용 함수는 `generation.check_target_month`이고, 위반하면 종료 코드 2입니다.
+    - 호스트 상세의 조정 항목에서 `createdBy`(관리자 식별자)를 뺐습니다. 관리자 응답은 그대로입니다.
+    - 정합성 점검에 거래별 불변식을 추가했습니다. "항목 지급액 + 환불·늦은 거래 조정 합(이월 대기 포함) = payout(결제, 반영된 누적 환불)"이고, 점검 이름은 `transaction_payout_mismatch`입니다. 모든 DB 시험 끝의 자동 점검과 반영 작업 끝에서 실행됩니다.
+  - 남긴 것(1건): 확정과 관리자 상세 조회가 열린 격리 사건을 모두 읽고, 숙소 정보가 없는 사건은 사건마다 원천 거래를 조회합니다(N+1). 지금 규모에서는 측정상 문제가 없습니다. 열린 사건이 많아지면 예약 ID를 한 번에 조회하도록 바꿉니다.

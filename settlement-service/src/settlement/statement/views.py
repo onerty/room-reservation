@@ -98,8 +98,8 @@ def _line_items(session: Session, statement_id: int) -> list[dict[str, Any]]:
     ]
 
 
-def _adjustments(session: Session, statement_id: int) -> list[dict[str, Any]]:
-    return [
+def _adjustments(session: Session, statement_id: int, *, admin: bool) -> list[dict[str, Any]]:
+    rows = [
         {
             "id": adjustment.id,
             "adjustmentType": adjustment.adjustment_type,
@@ -120,6 +120,10 @@ def _adjustments(session: Session, statement_id: int) -> list[dict[str, Any]]:
             .order_by(SettlementAdjustment.id)
         )
     ]
+    if not admin:  # 호스트에게는 작성자(관리자 식별자)를 보이지 않습니다(BR7.3, 코드 리뷰 1차).
+        for row in rows:
+            row.pop("createdBy")
+    return rows
 
 
 def detail(
@@ -133,7 +137,7 @@ def detail(
 ) -> dict[str, Any]:
     body = summary(statement, now, admin=admin)
     body["lineItems"] = _line_items(session, statement.id)
-    body["adjustments"] = _adjustments(session, statement.id)
+    body["adjustments"] = _adjustments(session, statement.id, admin=admin)
     if admin:
         body["confirmedAt"] = iso(statement.confirmed_at)
         body["confirmedBy"] = statement.confirmed_by

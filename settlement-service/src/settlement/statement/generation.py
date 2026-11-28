@@ -56,6 +56,19 @@ def lower_bound_month(session: Session, settings: StatementSettings) -> date | N
     return months.month_start(earliest) if earliest is not None else None
 
 
+class InvalidTargetMonth(ValueError):
+    """끝나지 않은 달이나 운영 시작 전 달입니다(BR3.1)."""
+
+
+def check_target_month(target_month: date, now: datetime, settings: StatementSettings) -> date:
+    """끝난 달이면서 운영 시작 월 이후인 달만 받습니다. API와 명령줄이 같이 씁니다."""
+    first = months.month_start(target_month)
+    started = months.operation_start_month(settings.operation_started_at)
+    if not months.is_completed(first, now) or (started is not None and first < started):
+        raise InvalidTargetMonth("끝난 달이면서 운영 시작 월 이후인 달만 생성할 수 있습니다")
+    return first
+
+
 def run_completed(session: Session, target_month: date) -> bool:
     run = session.get(StatementGenerationRun, months.month_start(target_month))
     return run is not None and run.status == "COMPLETED"

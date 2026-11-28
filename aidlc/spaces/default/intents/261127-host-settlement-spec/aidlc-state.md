@@ -169,6 +169,12 @@
 
 
 
+- **Active Unit**: u10-settlement-statement
+
+- **Unit Stage**: code-generation
+
+- **Unit State**: in-progress
+
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
 
@@ -229,7 +235,7 @@
 - **Current Stage**: functional-design
 - **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-11-28T20:11:09Z
+- **Last Updated**: 2026-11-28T20:45:52Z
 
 - **Construction Autonomy Mode**: autonomous
 

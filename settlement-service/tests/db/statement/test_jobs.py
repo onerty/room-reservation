@@ -107,6 +107,7 @@ def test_command_line_generate_and_reflect(
     assert "created=1" in capsys.readouterr().out
     assert main(["reflect"]) == 0
     assert main(["generate", "--month", "2025-13"]) == 2
+    assert main(["generate", "--month", "2099-01"]) == 2  # 끝나지 않은 달(API와 같은 검사)
     with statement_job_lock_for_cli(factory):
         assert main(["reflect"]) == 3
 
