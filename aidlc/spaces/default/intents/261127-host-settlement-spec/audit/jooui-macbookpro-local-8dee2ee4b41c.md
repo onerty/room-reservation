@@ -1549,3 +1549,324 @@
 **Git Name**: onerty
 
 ---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T12:17:36Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T12:17:38Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u8-commission-policy
+**Checkpoint**: plan-approval
+**Changed**: scripts/baseline/README.md, scripts/baseline/compare.sh, scripts/baseline/env.sh, scripts/baseline/reset.sh, scripts/baseline/run-batch.sh, scripts/baseline/run-scenarios.sh, scripts/baseline/start-apps.sh
+**Recorded**: 6192394351661cbe75f624d34971887a2ef8cb862a8d7a5f338ca2abcbe55fb7
+**Current**: eb1b4cedb741a96642d5c1bf69accedc5e6907ecf9e6d91354c85f7aece0f879
+**Details**: 7 files changed since this plan was approved: scripts/baseline/README.md, scripts/baseline/compare.sh, scripts/baseline/env.sh, scripts/baseline/reset.sh, scripts/baseline/run-batch.sh, scripts/baseline/run-scenarios.sh, scripts/baseline/start-apps.sh. Building u8-commission-policy now.
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T12:18:21Z
+**Event**: HUMAN_TURN
+**Session**: 175b0005-f8a1-4e88-9643-e5949d6b2bec
+**Origin**: person
+**Source**: typed
+**Message Id**: 66ea5846
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-questions.md","entries":{"Plan Approval":"5036f91182c31a8c"}}
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:23:54Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:23:58Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:24:03Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:25:08Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:25:11Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:26:23Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:26:28Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:26:30Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:26:34Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:27:38Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:27:41Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:27:43Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:27:59Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:28:19Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:28:21Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:29:14Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:29:16Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:29:19Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:30:45Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:30:47Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:30:49Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:30:51Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:30:57Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T12:31:24Z
+**Event**: HUMAN_TURN
+**Session**: 175b0005-f8a1-4e88-9643-e5949d6b2bec
+**Origin**: person
+**Source**: typed
+**Message Id**: 83435787
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-questions.md","entries":{"Plan Approval":"5036f91182c31a8c"}}
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:33:52Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:33:53Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:33:55Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:33:57Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:33:59Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:34:00Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/code-generation/code-generation-plan.md
+**Context**: construction > u8-commission-policy > code-generation > code-generation-plan.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T12:35:23Z
+**Event**: HOST_TURN
+**Session**: 175b0005-f8a1-4e88-9643-e5949d6b2bec
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Session End
+**Timestamp**: 2026-11-28T14:37:03Z
+**Event**: SESSION_ENDED
+**Reason**: prompt_input_exit
+**Session**: 175b0005-f8a1-4e88-9643-e5949d6b2bec
+
+---

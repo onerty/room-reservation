@@ -1,0 +1,52 @@
+[project]
+name = "settlement"
+version = "0.1.0"
+description = "Host settlement service (commission policy and shared settlement skeleton)"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "fastapi>=0.120,<1",
+    "pydantic>=2.12,<3",
+    "uvicorn>=0.38,<1",
+    "sqlalchemy>=2.0.44,<2.1",
+    "pymysql>=1.1.2,<2",
+    "cryptography>=46,<47",
+    "pyjwt>=2.10,<3",
+    "alembic>=1.17,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4,<10",
+    "pytest-cov>=7,<8",
+    "httpx>=0.28,<1",
+    "ruff>=0.14,<1",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/W/F: 기본 규칙, I: import 정렬, B: 흔한 버그, UP: 최신 문법, S: 보안 규칙(S608 문자열로 만든 SQL 포함)
+select = ["E", "W", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.pycodestyle]
+# 포매터는 100자로 맞추고, 포매터가 줄이지 못하는 한국어 설명 문장은 120자까지 허용합니다.
+max-line-length = 120
+
+[tool.ruff.lint.per-file-ignores]
+# 테스트는 assert를 쓰고, 시험용 고정 문자열과 무작위 값(성능 측정)을 씁니다.
+"tests/**" = ["S101", "S105", "S106", "S311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -ra"
+markers = [
+    "db: 실제 MySQL 정산 격리 스키마가 필요합니다 (SETTLEMENT_DB_URL 없으면 오류로 실패)",
+    "perf: 성능 측정 (db와 함께 붙음)",
+]

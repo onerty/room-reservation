@@ -21,56 +21,56 @@
 ## 단계
 
 ### Step 1: 프로젝트 구조와 설정 골격
-- [ ] `settlement-service/.python-version`(`3.14`), `pyproject.toml`(`requires-python = ">=3.14,<3.15"`, 의존성: fastapi, uvicorn, sqlalchemy 2.x, pymysql, cryptography, pyjwt, alembic / 개발 의존성: pytest, pytest-cov, httpx, ruff), Ruff 설정(`S608` 포함 보안 규칙 `S`, 기본 규칙), pytest 설정(마커 `db`, `perf`), `uv.lock` 생성(`uv lock`)
-- [ ] `settlement-service/.gitignore`(`.venv/`, `__pycache__/`, `.coverage`, `htmlcov/`, `local-keys/`)
-- [ ] 패키지 `settlement-service/src/settlement/`의 `config.py`: 환경 변수 `SETTLEMENT_DB_URL`, `SETTLEMENT_MIGRATION_DB_URL`(없으면 앱 URL), `SETTLEMENT_JWT_PUBLIC_KEYS_DIR` 읽기, 필수 값 누락 시 설정 오류, 비밀번호를 가린 URL 표시 함수 (NFR6.4, NFR3.5, TS-U8-11)
+- [x] `settlement-service/.python-version`(`3.14`), `pyproject.toml`(`requires-python = ">=3.14,<3.15"`, 의존성: fastapi, uvicorn, sqlalchemy 2.x, pymysql, cryptography, pyjwt, alembic / 개발 의존성: pytest, pytest-cov, httpx, ruff), Ruff 설정(`S608` 포함 보안 규칙 `S`, 기본 규칙), pytest 설정(마커 `db`, `perf`), `uv.lock` 생성(`uv lock`)
+- [x] `settlement-service/.gitignore`(`.venv/`, `__pycache__/`, `.coverage`, `htmlcov/`, `local-keys/`)
+- [x] 패키지 `settlement-service/src/settlement/`의 `config.py`: 환경 변수 `SETTLEMENT_DB_URL`, `SETTLEMENT_MIGRATION_DB_URL`(없으면 앱 URL), `SETTLEMENT_JWT_PUBLIC_KEYS_DIR` 읽기, 필수 값 누락 시 설정 오류, 비밀번호를 가린 URL 표시 함수 (NFR6.4, NFR3.5, TS-U8-11)
 - 추적: TS-U8-1~TS-U8-5, TS-U8-9, NFR6.4
 
 ### Step 2: 테스트 실행기 준비와 단위 범위 명령 기록
-- [ ] `settlement-service/tests/conftest.py`: DB 없는 공통 픽스처(시험용 RSA 키 쌍을 실행 중 생성해 임시 디렉터리에 `<kid>.pem`으로 저장, 토큰 발급 도우미). DB 픽스처는 `SETTLEMENT_DB_URL`이 없으면 건너뛰지 않고 오류를 냅니다
-- [ ] 빈 테스트 1개로 `uv run --directory settlement-service pytest -m "not db"`가 실행되는지 확인(`unit-test-instructions.md`의 명령)
+- [x] `settlement-service/tests/conftest.py`: DB 없는 공통 픽스처(시험용 RSA 키 쌍을 실행 중 생성해 임시 디렉터리에 `<kid>.pem`으로 저장, 토큰 발급 도우미). DB 픽스처는 `SETTLEMENT_DB_URL`이 없으면 건너뛰지 않고 오류를 냅니다
+- [x] 빈 테스트 1개로 `uv run --directory settlement-service pytest -m "not db"`가 실행되는지 확인(`unit-test-instructions.md`의 명령)
 - 추적: 구현 단계 Testing Standards
 
 ### Step 3: 데이터 모델과 마이그레이션 - 구현
-- [ ] `db.py`: 엔진(풀 5, 초과 5, pre-ping, 1시간 교체, 연결 대기 5초), 연결마다 `SET time_zone = '+00:00'`, 요청 단위 세션 의존성(정상 커밋, 예외 롤백), 시간대 있는 UTC만 받는 시각 타입(DB에는 시간대 없는 UTC 저장), DB 현재 UTC 시각 읽기(`UTC_TIMESTAMP(6)`), 이름 잠금 행 획득 함수 (reliability-design 1·2·5절, NFR3.3, NFR3.6)
-- [ ] `commission_policy/models.py`: 표 `commission_rate_version` — 컬럼 `id`(대리 키, 자동 증가), `rate_basis_points`(정수, NOT NULL, 검사 제약 0~9999), `effective_from`(초 단위 UTC 시각, NOT NULL, 유일 인덱스 `uq_commission_rate_version_effective_from`), `created_by`(문자열 64, NOT NULL), `created_at`(마이크로초 UTC 시각, NOT NULL) (entities.md CommissionRateVersion, BR1.2, BR2.4, BR2.7, NFR1.1)
-- [ ] `db.py`의 표 `settlement_lock` — 컬럼 `name`(문자열 64, 기본 키) (scalability-design 1절, BR2.5, NFR3.1)
-- [ ] Alembic 설정: `settlement-service/alembic.ini`, `migrations/env.py`(`SETTLEMENT_MIGRATION_DB_URL` 사용, 세션 시간대 UTC), `migrations/script.py.mako`, 첫 리비전 `migrations/versions/0001_commission_rate_version.py`: 위 두 표 생성, `settlement_lock`에 행 `commission_rate_registration` 추가. `upgrade`에 삭제 구문 없음 (TS-U8-6, NFR5.2)
+- [x] `db.py`: 엔진(풀 5, 초과 5, pre-ping, 1시간 교체, 연결 대기 5초), 연결마다 `SET time_zone = '+00:00'`, 요청 단위 세션 의존성(정상 커밋, 예외 롤백), 시간대 있는 UTC만 받는 시각 타입(DB에는 시간대 없는 UTC 저장), DB 현재 UTC 시각 읽기(`UTC_TIMESTAMP(6)`), 이름 잠금 행 획득 함수 (reliability-design 1·2·5절, NFR3.3, NFR3.6)
+- [x] `commission_policy/models.py`: 표 `commission_rate_version` — 컬럼 `id`(대리 키, 자동 증가), `rate_basis_points`(정수, NOT NULL, 검사 제약 0~9999), `effective_from`(초 단위 UTC 시각, NOT NULL, 유일 인덱스 `uq_commission_rate_version_effective_from`), `created_by`(문자열 64, NOT NULL), `created_at`(마이크로초 UTC 시각, NOT NULL) (entities.md CommissionRateVersion, BR1.2, BR2.4, BR2.7, NFR1.1)
+- [x] `db.py`의 표 `settlement_lock` — 컬럼 `name`(문자열 64, 기본 키) (scalability-design 1절, BR2.5, NFR3.1)
+- [x] Alembic 설정: `settlement-service/alembic.ini`, `migrations/env.py`(`SETTLEMENT_MIGRATION_DB_URL` 사용, 세션 시간대 UTC), `migrations/script.py.mako`, 첫 리비전 `migrations/versions/0001_commission_rate_version.py`: 위 두 표 생성, `settlement_lock`에 행 `commission_rate_registration` 추가. `upgrade`에 삭제 구문 없음 (TS-U8-6, NFR5.2)
 - 추적: entities.md, BR1.2, BR2.4, BR2.5, BR2.7, NFR3.1, NFR3.3, NFR3.6, NFR5.2
 
 ### Step 4: 데이터 모델과 마이그레이션 - 테스트 작성·실행
-- [ ] `tests/test_migrations.py`(DB 없음): 모든 리비전 파일의 `upgrade`에 `drop_table`, `drop_column`, `DELETE`, `TRUNCATE`가 없는지 검사 (NFR5.2)
-- [ ] `tests/db/test_schema.py`(`db`): 세션 시간대 `+00:00`, KST 오프셋 시각을 저장하면 UTC로 저장·조회됨, 시간대 없는 값 저장 시 오류, 검사 제약(10000 거부), 유일 제약, `settlement_lock` 행 존재 (NFR3.6, BR1.2, BR2.4)
-- [ ] 실행: DB 없는 테스트만 실행. `db` 테스트는 #13·#25 병합 후 실행
+- [x] `tests/test_migrations.py`(DB 없음): 모든 리비전 파일의 `upgrade`에 `drop_table`, `drop_column`, `DELETE`, `TRUNCATE`가 없는지 검사 (NFR5.2)
+- [x] `tests/db/test_schema.py`(`db`): 세션 시간대 `+00:00`, KST 오프셋 시각을 저장하면 UTC로 저장·조회됨, 시간대 없는 값 저장 시 오류, 검사 제약(10000 거부), 유일 제약, `settlement_lock` 행 존재 (NFR3.6, BR1.2, BR2.4)
+- [x] 실행: DB 없는 테스트만 실행. `db` 테스트는 #13·#25 병합 후 실행
 
 ### Step 5: 저장소 - 구현
-- [ ] `commission_policy/repository.py`: 추가(`add`), 전체 목록(적용 시작 시각 내림차순), 개수, 같은 시각 존재 여부, 시각 t 이하 중 가장 늦은 버전 1건 조회. 수정·삭제 함수 없음 (BR2.1, BR3.1, NFR5.1, NFR1.1)
+- [x] `commission_policy/repository.py`: 추가(`add`), 전체 목록(적용 시작 시각 내림차순), 개수, 같은 시각 존재 여부, 시각 t 이하 중 가장 늦은 버전 1건 조회. 수정·삭제 함수 없음 (BR2.1, BR3.1, NFR5.1, NFR1.1)
 - 추적: BR2.1, BR3.1, NFR1.1, NFR5.1
 
 ### Step 6: 저장소 - 테스트 작성·실행
-- [ ] `tests/db/test_repository.py`(`db`): 추가·목록 순서, 경계 포함 조회(t == effectiveFrom), 이른 시각 조회 없음, 질의 1개 확인(SQLAlchemy 실행 이벤트로 셈), 실행 계획에 유일 인덱스 사용 (BR3.1, NFR1.1)
-- [ ] 실행: #13·#25 병합 후
+- [x] `tests/db/test_repository.py`(`db`): 추가·목록 순서, 경계 포함 조회(t == effectiveFrom), 이른 시각 조회 없음, 질의 1개 확인(SQLAlchemy 실행 이벤트로 셈), 실행 계획에 유일 인덱스 사용 (BR3.1, NFR1.1)
+- [x] 실행: #13·#25 병합 후
 
 ### Step 7: 업무 로직 - 구현
-- [ ] `commission_policy/rate.py`: `CommissionRate` 값 객체(문자열 패턴 `^\d{1,2}(\.\d{1,2})?$` 검증, 정수부·소수부 문자열 분해로 basis points 변환, 앞자리 0 표기("05", "00.5")는 패턴대로 허용하고 같은 값으로 변환, 출력은 항상 소수 둘째 자리) (BR1.1~BR1.3, NFR2.1)
-- [ ] `commission_policy/effective_from.py`: ISO 8601 문자열 해석, 시간대 필수, 소수 초 거부, 연도 2000~2099, UTC 정규화 (BR2.6, security-design 3절)
-- [ ] `commission_policy/service.py`: 등록 — 트랜잭션 첫 질의로 잠금 행 `SELECT ... FOR UPDATE` → DB 현재 시각 → 기존 개수 → 시각 검사(BR2.2, 첫 버전 예외 BR2.3) → 같은 시각 검사(BR2.4) → 저장, 유일 제약 위반을 중복 409로 변환. 목록. `effective_rate_at(session, at) -> RateVersion`(시간대 없는 at은 즉시 오류, 없으면 `NoEffectiveRate`, DB 오류는 그대로 전파). 오류 타입 `RegistrationConflict(code)`, `NoEffectiveRate` (BR2.1~BR2.5, BR2.7, BR3.1, BR3.2, NFR3.1, NFR3.4)
+- [x] `commission_policy/rate.py`: `CommissionRate` 값 객체(문자열 패턴 `^\d{1,2}(\.\d{1,2})?$` 검증, 정수부·소수부 문자열 분해로 basis points 변환, 앞자리 0 표기("05", "00.5")는 패턴대로 허용하고 같은 값으로 변환, 출력은 항상 소수 둘째 자리) (BR1.1~BR1.3, NFR2.1)
+- [x] `commission_policy/effective_from.py`: ISO 8601 문자열 해석, 시간대 필수, 소수 초 거부, 연도 2000~2099, UTC 정규화 (BR2.6, security-design 3절)
+- [x] `commission_policy/service.py`: 등록 — 트랜잭션 첫 질의로 잠금 행 `SELECT ... FOR UPDATE` → DB 현재 시각 → 기존 개수 → 시각 검사(BR2.2, 첫 버전 예외 BR2.3) → 같은 시각 검사(BR2.4) → 저장, 유일 제약 위반을 중복 409로 변환. 목록. `effective_rate_at(session, at) -> RateVersion`(시간대 없는 at은 즉시 오류, 없으면 `NoEffectiveRate`, DB 오류는 그대로 전파). 오류 타입 `RegistrationConflict(code)`, `NoEffectiveRate` (BR2.1~BR2.5, BR2.7, BR3.1, BR3.2, NFR3.1, NFR3.4)
 - 추적: FR12.1, FR12.2, FR12.3, BR1.1~BR3.2, NFR2.1, NFR3.1, NFR3.4
 
 ### Step 8: 업무 로직 - 테스트 작성·실행
-- [ ] `tests/test_rate.py`(DB 없음): "0"→0, "0.01"→1, "10.5"→1050, "99.99"→9999, "05"→500, 출력 "10.50"·"0.00", 거부: "100", "100.00", "-1", "10.555", "", " 10", 숫자 타입 (BR1.1~BR1.3, NFR2.1)
-- [ ] `tests/test_effective_from.py`(DB 없음): `Z`·`+09:00` 허용과 UTC 변환, 시간대 없음·소수 초·1999년·2100년 거부 (BR2.6)
-- [ ] `tests/db/test_service.py`(`db`): FR12.2 예시(10/1 10%, 11/1 12%, 10/15 → 10%), 첫 버전 과거 시각 허용, 버전이 있을 때 과거·현재 시각 거부(`ALREADY_EFFECTIVE`), 같은 미래 시각 거부(`DUPLICATE`), 두 조건이 함께면 `ALREADY_EFFECTIVE`, 버전 없음·첫 버전보다 이른 시각 `NoEffectiveRate`, 시간대 없는 at 오류, 저장 직전 오류 주입 시 저장 없음, 닫힌 연결에서 DB 오류가 `NoEffectiveRate`와 구분됨 (FR12.1~FR12.3, BR2.2~BR3.2, NFR3.3, NFR3.4)
-- [ ] `tests/db/test_concurrency.py`(`db`): 버전 없음 상태에서 서로 다른 과거 시각 등록 2건 동시 → 201 1건·409 1건·저장 1건, 같은 미래 시각 2건 동시 → 1건만 저장 (NFR3.1)
-- [ ] 실행: DB 없는 테스트 실행. `db` 테스트는 #13·#25 병합 후
+- [x] `tests/test_rate.py`(DB 없음): "0"→0, "0.01"→1, "10.5"→1050, "99.99"→9999, "05"→500, 출력 "10.50"·"0.00", 거부: "100", "100.00", "-1", "10.555", "", " 10", 숫자 타입 (BR1.1~BR1.3, NFR2.1)
+- [x] `tests/test_effective_from.py`(DB 없음): `Z`·`+09:00` 허용과 UTC 변환, 시간대 없음·소수 초·1999년·2100년 거부 (BR2.6)
+- [x] `tests/db/test_service.py`(`db`): FR12.2 예시(10/1 10%, 11/1 12%, 10/15 → 10%), 첫 버전 과거 시각 허용, 버전이 있을 때 과거·현재 시각 거부(`ALREADY_EFFECTIVE`), 같은 미래 시각 거부(`DUPLICATE`), 두 조건이 함께면 `ALREADY_EFFECTIVE`, 버전 없음·첫 버전보다 이른 시각 `NoEffectiveRate`, 시간대 없는 at 오류, 저장 직전 오류 주입 시 저장 없음, 닫힌 연결에서 DB 오류가 `NoEffectiveRate`와 구분됨 (FR12.1~FR12.3, BR2.2~BR3.2, NFR3.3, NFR3.4)
+- [x] `tests/db/test_concurrency.py`(`db`): 버전 없음 상태에서 서로 다른 과거 시각 등록 2건 동시 → 201 1건·409 1건·저장 1건, 같은 미래 시각 2건 동시 → 1건만 저장 (NFR3.1)
+- [x] 실행: DB 없는 테스트 실행. `db` 테스트는 #13·#25 병합 후
 
 ### Step 9: API·공통 골격 - 구현
-- [ ] `auth.py`: 시작 시 공개 키 적재(`*.pem`, 파일 이름=kid, kid 형식 `^[A-Za-z0-9_.-]{1,64}$`, RSA 2048비트 이상, 0개·형식 오류 시 시작 실패), 토큰 검증(헤더 alg RS256·kid 확인 → 메모리 키 표 조회 → RS256 고정 검증, iss `yeogi-identity`, exp 여유 0초, iat는 시계 차이를 감안해 30초 여유, 필수 클레임 sub(1~64자)·typ·iat·exp·jti, typ 목록, HOST의 hostId 양의 정수), 요청자 값, 관리자 확인 의존성 (security-design 1·2절, BR4.1, BR4.2, NFR6.1~NFR6.3)
-- [ ] `errors.py`: 오류 코드표(400 `VALIDATION_ERROR`, 401 `UNAUTHORIZED`, 403 `FORBIDDEN`, 404 `NOT_FOUND`, 405 `METHOD_NOT_ALLOWED`, 409 규칙별, 500 `INTERNAL_ERROR`), 프레임워크 검증 오류 422를 400으로 변환, 500 응답에 내부 정보 없음 (BR4.3, NFR6.7)
-- [ ] `request_context.py`: 요청마다 서비스가 요청 ID 생성(들어온 헤더 무시), 응답 헤더 `X-Request-ID`, 로그 필터, 로그 형식, 로그 값의 줄바꿈 제거 (observability-design 1절, NFR3.7)
-- [ ] `commission_policy/api.py`: `POST /api/v1/admin/commission-rates`(엄격 요청 모델, 모르는 필드 금지, 201 응답), `GET /api/v1/admin/commission-rates`, 등록 성공·거부 로그(`commission_rate.registered`, `commission_rate.rejected`), 인증 거부 로그(`auth.rejected` reason) (C7, WF1, WF2, NFR5.3, NFR6.6, NFR6.8)
-- [ ] `health.py`: `GET /health`(DB `SELECT 1`, 200/503, 인증 없음) (NFR3.8)
-- [ ] `startup.py`와 `main.py`: 앱 생성 함수, 시작 시 확인(설정 → 키 → DB 연결 → Alembic 리비전이 head와 같음), 실패 시 원인 출력 후 종료 (reliability-design 4절, NFR3.5)
+- [x] `auth.py`: 시작 시 공개 키 적재(`*.pem`, 파일 이름=kid, kid 형식 `^[A-Za-z0-9_.-]{1,64}$`, RSA 2048비트 이상, 0개·형식 오류 시 시작 실패), 토큰 검증(헤더 alg RS256·kid 확인 → 메모리 키 표 조회 → RS256 고정 검증, iss `yeogi-identity`, exp 여유 0초, iat는 시계 차이를 감안해 30초 여유, 필수 클레임 sub(1~64자)·typ·iat·exp·jti, typ 목록, HOST의 hostId 양의 정수), 요청자 값, 관리자 확인 의존성 (security-design 1·2절, BR4.1, BR4.2, NFR6.1~NFR6.3)
+- [x] `errors.py`: 오류 코드표(400 `VALIDATION_ERROR`, 401 `UNAUTHORIZED`, 403 `FORBIDDEN`, 404 `NOT_FOUND`, 405 `METHOD_NOT_ALLOWED`, 409 규칙별, 500 `INTERNAL_ERROR`), 프레임워크 검증 오류 422를 400으로 변환, 500 응답에 내부 정보 없음 (BR4.3, NFR6.7)
+- [x] `request_context.py`: 요청마다 서비스가 요청 ID 생성(들어온 헤더 무시), 응답 헤더 `X-Request-ID`, 로그 필터, 로그 형식, 로그 값의 줄바꿈 제거 (observability-design 1절, NFR3.7)
+- [x] `commission_policy/api.py`: `POST /api/v1/admin/commission-rates`(엄격 요청 모델, 모르는 필드 금지, 201 응답), `GET /api/v1/admin/commission-rates`, 등록 성공·거부 로그(`commission_rate.registered`, `commission_rate.rejected`), 인증 거부 로그(`auth.rejected` reason) (C7, WF1, WF2, NFR5.3, NFR6.6, NFR6.8)
+- [x] `health.py`: `GET /health`(DB `SELECT 1`, 200/503, 인증 없음) (NFR3.8)
+- [x] `startup.py`와 `main.py`: 앱 생성 함수, 시작 시 확인(설정 → 키 → DB 연결 → Alembic 리비전이 head와 같음), 실패 시 원인 출력 후 종료 (reliability-design 4절, NFR3.5)
 - 추적: FR11.2, FR12.1, BR4.1~BR4.3, NFR3.5, NFR3.7, NFR3.8, NFR5.3, NFR6.1~NFR6.8
 
 ### Step 10: API·공통 골격 - 테스트 작성·실행
