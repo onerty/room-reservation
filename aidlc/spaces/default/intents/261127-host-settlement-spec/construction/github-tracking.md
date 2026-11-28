@@ -26,6 +26,45 @@
 | 10 | U11 u11-settlement-dispute | B8 | U10 (#7) | [#10](https://github.com/onerty/room-reservation/issues/10) | - | - | 이슈 생성 |
 | 11 | U7 u7-settlement-backfill | B7 | U2, U4, U5 (#3, #5, #8) | [#11](https://github.com/onerty/room-reservation/issues/11) | - | - | 이슈 생성 |
 
+## 구현 단계 실행 기준 (2026-11-28 사람 승인, 메시지 6424fb27)
+
+세션이나 컨텍스트를 초기화한 뒤에도 이 절과 `aidlc-state.md`로 같은 방식을 유지합니다. 승인된 명세(Inception 산출물)와 이슈는 바꾸지 않았습니다.
+
+### 진행 설정 (`aidlc-state.md`에 저장됨)
+
+| 설정 | 값 | 근거 |
+|---|---|---|
+| Scope | `feature` | bolt-plan "구현 단계로 넘길 설정" |
+| Stages to Skip | 운영 국면 7단계(4.1~4.7) | bolt-plan 범위 밖. 이번 실행에서 제외 |
+| 지난 Ideation·Inception 7단계 | 실행하지 않음 | 기존 생략 승인 유지. 도구가 지난 단계는 바꾸지 않고 다시 돌아가지도 않아 상태 파일에는 `EXECUTE`·미완료로 표시됨(진행률 계산에서는 빠짐) |
+| Construction Iteration | `unit-major` (serial) | bolt-plan, project.md |
+| Construction Checkpoints | `enabled` | bolt-plan 대안 A1 |
+| Construction Autonomy Mode | `gated` (Review each checkpoint) | bolt-plan 대안 A1, 사람 확인 |
+| Skeleton Stance | `off` | project.md `## Walking Skeleton` |
+| Learnings / Summary Confirmation | `off` (사람이 설정) | 기존 설정 유지 |
+
+### 단위별 실행 단계와 설계 결정 배정
+
+단위 종류에 따라 도구가 만드는 산출물이 다릅니다. `packaging`은 Functional Design 산출물이 없어서 도구가 자동으로 건너뜁니다(U1). 건너뛸 수 있는 조건부 단계라도 아래에서 결정을 배정한 단계는 해당 단위에서 건너뛰지 않습니다.
+
+| 단위 | 종류 | Functional Design | NFR Requirements | NFR Design | Infrastructure Design | 배정한 결정 (단계) |
+|---|---|---|---|---|---|---|
+| U1 | packaging | 해당 없음(도구 자동 생략) | 보안, 기술 스택 | 보안 | 인프라, 모니터링, CI/CD | 마이그레이션을 실행할 앱, 세션 UTC 설정(ADR-015), 기준선 방식과 MySQL 8.4·8.0 동작 확인 (NFR Requirements, 원래 Functional Design 배정에서 이관). `scripts/verify.sh` 생성(단계 1), CI 테스트 단계를 `verify.sh`로 변경 (Code Generation) |
+| U8 | service | 실행 | 전체 | 전체 | 전체 | U8 엔티티 스키마 (FD). Python 버전·의존성 도구 고정, 정산 서비스 디렉터리 이름 (NFR Requirements). CI Python 설치 (Code Generation) |
+| U2 | library | 실행 | 보안, 기술 스택 | 보안, 논리 구성 | CI/CD | 아웃박스 테이블 타입·제약·인덱스 (FD) |
+| U3 | service | 실행 | 전체 | 전체 | 전체 | 계정 컬럼 스키마 (FD). 시드 계정은 결정됨 |
+| U4 | service | 실행 | 전체 | 전체 | 전체 | 예약 컬럼 스키마, 동시 예약 잠금 (FD) |
+| U9 | service | 실행 | 전체 | 전체 | 전체 | 격리·보류·충돌·빈틈 저장 구조와 재처리(C2), U9 엔티티, 끝단 간 테스트용 스키마와 정리 방법 (FD). 빈틈 대기 10분·수집 주기 1분 (구현 중 검증). 얇은 경로 먼저, U9 확인 때 스켈레톤 승인 |
+| U10 | service | 실행 | 전체 | 전체 | 전체 | 대사 경고 시 확정 차단 여부(C7), 늦게 발견된 거래(OQ7), 확정 기한 초과(OQ7), 초기 반영 합산 환불 표시(C2), 정산서 엔티티 (FD) |
+| U5 | service | 실행 | 전체 | 전체 | 전체 | 결제 시도·확정 결제·환불 기록 스키마 (FD) |
+| U6 | service | 실행 | 전체 | 전체 | 전체 | 만료 대상 조회 조건, 결제 경합 잠금 (FD) |
+| U11 | service | 실행 | 전체 | 전체 | 전체 | 이의 기록 스키마 (FD) |
+| U7 | service | 실행 | 전체 | 전체 | 전체 | 대상 조회 조건, 실행 단위 (FD). 운영 시작 월은 B7 실행 직전 사람이 결정 |
+
+모든 단위는 Code Generation을 거칩니다. Build and Test와 CI Pipeline은 도구가 전체 단위가 끝난 뒤 한 번 실행합니다. 그래서 단위별 검증(`./scripts/verify.sh`, 기준선 키트)은 project.md 규칙에 따라 각 단위의 Code Generation 뒤, PR을 열기 전에 합니다. 구현 단계 검증 명령을 물으면 `./scripts/verify.sh`로 답합니다.
+
+- 2026-11-28: U1 브랜치 `feature-1/u1-schema-migration`을 `origin/feature-try-ai-dlc`(`0321fdd`) 기준으로 다시 만듦. U1과 무관한 기록 커밋 `ba58eb4`(이 파일의 ADR-015 이슈 반영 기록 한 줄)는 로컬 `feature-try-ai-dlc`에만 두고 분리함.
+
 ## 기록
 
 - 2026-11-28: 협업 계획 승인. 프로젝트 규칙 기록. 이슈 생성은 fork의 Issues 활성화 후 진행.
