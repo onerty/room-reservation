@@ -277,4 +277,22 @@ class PaymentFlowTest {
         assertThat(t.state(id)).isEqualTo("PENDING|-|rooms=2|cancel=0");
         assertThat(t.events(id)).isEqualTo(1);
     }
+
+    @Test
+    void uncontendedPaymentAndCancelRespondWithinTarget() throws Exception {
+        // NFR8.12: 경합 없는 결제·취소(2박)는 각각 목표 1초, 실패 조건 10초. 측정값을 출력합니다.
+        long id = t.reservation();
+        t.pay(t.reservation(), 100_000); // 첫 호출의 클래스 로딩·연결 준비를 측정에서 뺍니다.
+
+        long started = System.nanoTime();
+        assertThat(t.pay(id, 100_000).getResponse().getStatus()).isEqualTo(200);
+        long payMillis = (System.nanoTime() - started) / 1_000_000;
+        started = System.nanoTime();
+        assertThat(t.cancel(id).getResponse().getStatus()).isEqualTo(200);
+        long cancelMillis = (System.nanoTime() - started) / 1_000_000;
+
+        System.out.println("[payment] uncontended pay=" + payMillis + "ms cancel=" + cancelMillis + "ms (target 1000ms)");
+        assertThat(payMillis).isLessThan(10_000L);
+        assertThat(cancelMillis).isLessThan(10_000L);
+    }
 }

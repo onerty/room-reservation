@@ -156,11 +156,11 @@ class ReservationOwnerTest {
     }
 
     @Test
-    void paymentPathAuthenticationIsUnchanged() throws Exception {
-        // 결제·취소의 본인 확인은 U5 범위입니다. 토큰 없이도 401이 아니라 기존 도메인 오류입니다.
+    void paymentPathNowRequiresToken() throws Exception {
+        // #63 당시에는 결제가 인증 없이 열려 있었습니다. U5부터 결제·취소도 토큰이 필요합니다(C6, 본인 확인은 PaymentAuthorizationTest).
         int status = mvc.perform(post("/api/payment").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"reservationId\":" + Long.MAX_VALUE + ",\"amount\":1}")).andReturn().getResponse().getStatus();
-        assertThat(status).isNotEqualTo(401).isBetween(400, 499);
+        assertThat(status).isEqualTo(401);
     }
 
     @Test
