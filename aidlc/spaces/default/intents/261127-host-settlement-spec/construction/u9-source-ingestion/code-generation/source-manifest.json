@@ -94,6 +94,9 @@
       "path": "settlement-service/tests/e2e/__init__.py"
     },
     {
+      "path": "settlement-service/tests/e2e/conftest.py"
+    },
+    {
       "path": "settlement-service/tests/e2e/test_skeleton.py"
     },
     {
