@@ -4,7 +4,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 if [[ -f .env ]]; then
   supplied=()
-  for name in DB_URL DB_USERNAME DB_PASSWORD DB_NAME MIGRATION_DB_USERNAME MIGRATION_DB_PASSWORD MYSQL_CONTAINER VERIFY_DB_NAME COVERAGE_BASE; do
+  for name in DB_URL DB_USERNAME DB_PASSWORD DB_NAME MIGRATION_DB_USERNAME MIGRATION_DB_PASSWORD MYSQL_CONTAINER VERIFY_DB_NAME COVERAGE_BASE \
+              VERIFY_REDIS_DB SPRING_DATA_REDIS_DATABASE; do
     if [[ ${!name+x} ]]; then
       supplied+=("$name=${!name}")
     fi
@@ -16,6 +17,24 @@ if [[ -f .env ]]; then
     export "${supplied[@]}"
   fi
 fi
+# #51: 검증이 쓰는 Redis DB 번호(1~15). Gradle 테스트, 기준 스키마용 customer 앱, 끝단 간 단계가 모두
+# SPRING_DATA_REDIS_DATABASE로 받습니다. 개발용 DB 0은 쓰지 않습니다. 정하는 순서:
+#   VERIFY_REDIS_DB → (없으면) 이미 주어진 SPRING_DATA_REDIS_DATABASE → (둘 다 없으면) 기준선 키트와 같은 규칙으로
+#   격리 스키마 이름에서 정한 1~15(cksum % 15 + 1). 둘 다 주어졌는데 다르면 멈춥니다. 검증은 Redis 키를 지우지 않습니다.
+verify_redis_db=${VERIFY_REDIS_DB:-${SPRING_DATA_REDIS_DATABASE:-}}
+if [[ -n ${VERIFY_REDIS_DB:-} && -n ${SPRING_DATA_REDIS_DATABASE:-} && $VERIFY_REDIS_DB != "$SPRING_DATA_REDIS_DATABASE" ]]; then
+  echo "VERIFY_REDIS_DB and SPRING_DATA_REDIS_DATABASE differ; set only one" >&2
+  exit 2
+fi
+if [[ -z $verify_redis_db ]]; then
+  verify_redis_db=$(( $(printf '%s' "${VERIFY_DB_NAME:-yeogi_verify}" | cksum | cut -d' ' -f1) % 15 + 1 ))
+fi
+if [[ ! $verify_redis_db =~ ^([1-9]|1[0-5])$ ]]; then
+  echo "VERIFY_REDIS_DB must be 1-15 (DB 0 is the development database)" >&2
+  exit 2
+fi
+export SPRING_DATA_REDIS_DATABASE=$verify_redis_db
+echo "Redis DB for verification: $SPRING_DATA_REDIS_DATABASE"
 # U3: 사람이 .env에 둔 시드 계정 변수는 검증용 격리 스키마(없는 Host)에 적용되지 않게 지웁니다.
 unset IDENTITY_SEED_HOST_ID IDENTITY_SEED_HOST_LOGIN_ID IDENTITY_SEED_HOST_PASSWORD IDENTITY_SEED_ADMIN_LOGIN_ID IDENTITY_SEED_ADMIN_PASSWORD
 
