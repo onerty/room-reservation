@@ -1,0 +1,134 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-identity-access",
+  "upstream_ids": [
+    "NFR6.9",
+    "NFR6.10",
+    "NFR8.2",
+    "NFR6.1",
+    "NFR6.8",
+    "NFR6.18",
+    "NFR6.19",
+    "NFR8.1",
+    "NFR6.5",
+    "NFR6.2",
+    "NFR6.6",
+    "NFR6.4",
+    "NFR6.7",
+    "NFR6.3",
+    "NFR6.14",
+    "NFR6.11",
+    "NFR6.12",
+    "NFR6.13",
+    "NFR6.15",
+    "NFR6.16",
+    "NFR6.17"
+  ],
+  "coverage": [
+    {
+      "id": "NFR6.9",
+      "status": "OK",
+      "target": "monitoring-design.md: login latency measured in API test"
+    },
+    {
+      "id": "NFR6.10",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md 3: cross-service contract test with U8 TokenVerifier"
+    },
+    {
+      "id": "NFR6.8",
+      "status": "OK",
+      "target": "cicd-pipeline.md 1: V4 utf8mb4_bin and unique indexes checked by MigrationTest"
+    },
+    {
+      "id": "NFR6.18",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR6.19",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md 4: baseline kit regression 0 with generated keys"
+    },
+    {
+      "id": "NFR6.5",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "infrastructure-specification.md key files under build/, cicd-pipeline.md 4 IdentitySecretScanTest"
+    },
+    {
+      "id": "NFR6.6",
+      "status": "OK",
+      "target": "infrastructure-specification.md: one shared key pair, public keys directory for all three apps"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR6.7",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "infrastructure-specification.md seed variables from .env only; cicd-pipeline.md 1 unset in verify and baseline"
+    },
+    {
+      "id": "NFR6.14",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR6.11",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR6.12",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR6.13",
+      "status": "OK",
+      "target": "cicd-pipeline.md 1: keys generated before every app start in verify.sh, baseline, and Gradle tests"
+    },
+    {
+      "id": "NFR6.15",
+      "status": "N/A",
+      "target": "application code only, no infrastructure needed"
+    },
+    {
+      "id": "NFR6.16",
+      "status": "OK",
+      "target": "monitoring-design.md: login log lines as signal"
+    },
+    {
+      "id": "NFR6.17",
+      "status": "OK",
+      "target": "monitoring-design.md: key load failure signal"
+    }
+  ]
+}

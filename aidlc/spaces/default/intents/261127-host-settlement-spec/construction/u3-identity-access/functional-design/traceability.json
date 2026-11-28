@@ -1,0 +1,26 @@
+{
+  "stage": "functional-design",
+  "unit": "u3-identity-access",
+  "upstream_ids": [
+    "FR7.1",
+    "FR11.1",
+    "FR11.2"
+  ],
+  "coverage": [
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "BR2.2, BR2.3, BR2.4"
+    },
+    {
+      "id": "FR11.1",
+      "status": "OK",
+      "target": "BR1.1, BR1.3, BR1.4, BR2.1, BR3.1, BR3.2, BR3.3, BR4.1, BR4.2, BR4.3, BR5.1, BR5.2"
+    },
+    {
+      "id": "FR11.2",
+      "status": "OK",
+      "target": "BR1.2, BR1.3, BR2.1, BR4.1, BR4.2, BR5.1, BR5.2"
+    }
+  ]
+}

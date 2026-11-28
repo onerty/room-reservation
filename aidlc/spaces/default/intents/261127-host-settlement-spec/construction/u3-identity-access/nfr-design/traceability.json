@@ -1,0 +1,134 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-identity-access",
+  "upstream_ids": [
+    "NFR6.9",
+    "NFR6.10",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR6.4",
+    "NFR8.1",
+    "NFR6.5",
+    "NFR6.6",
+    "NFR6.7",
+    "NFR6.8",
+    "NFR8.2",
+    "NFR6.18",
+    "NFR6.19",
+    "NFR6.12",
+    "NFR6.11",
+    "NFR6.13",
+    "NFR6.14",
+    "NFR6.15",
+    "NFR6.16",
+    "NFR6.17"
+  ],
+  "coverage": [
+    {
+      "id": "NFR6.9",
+      "status": "OK",
+      "target": "performance-design.md: one lookup, one BCrypt compare, measured in API test"
+    },
+    {
+      "id": "NFR6.10",
+      "status": "OK",
+      "target": "performance-design.md and logical-components.md: keys loaded once"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "security-design.md 1: RS256 issuer with C4 claims"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "security-design.md 3: key file injection, no PEM in repo, value-free errors"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "security-design.md 6: seed passwords from env only, BCrypt hash stored"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "security-design.md 4: single 401 and dummy hash compare"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "security-design.md 5: customer flows keep paths and DTOs"
+    },
+    {
+      "id": "NFR6.5",
+      "status": "OK",
+      "target": "security-design.md 2 and 5: typ-checked verification for filter and refresh"
+    },
+    {
+      "id": "NFR6.6",
+      "status": "OK",
+      "target": "security-design.md 3 and logical-components.md 2: key-pair match checked in all three issuing apps"
+    },
+    {
+      "id": "NFR6.7",
+      "status": "OK",
+      "target": "security-design.md 4 and observability-design.md: no secrets in logs"
+    },
+    {
+      "id": "NFR6.8",
+      "status": "OK",
+      "target": "security-design.md 4: shared PasswordEncoder; utf8mb4_bin from entities.md"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "security-design.md 5: sub read as user_id in filter, refresh, logout"
+    },
+    {
+      "id": "NFR6.18",
+      "status": "OK",
+      "target": "security-design.md 2: exp leeway 0, iat 30s, same as U8"
+    },
+    {
+      "id": "NFR6.19",
+      "status": "OK",
+      "target": "security-design.md 2 and 7: previous kid accepted while present, rotation order"
+    },
+    {
+      "id": "NFR6.12",
+      "status": "OK",
+      "target": "security-design.md 6 and scalability-design.md: separate transaction, only DuplicateKeyException re-checked"
+    },
+    {
+      "id": "NFR6.11",
+      "status": "OK",
+      "target": "scalability-design.md: stateless issue and verify"
+    },
+    {
+      "id": "NFR6.13",
+      "status": "OK",
+      "target": "logical-components.md 2: one property-gated configuration, IdentityKeyException with FailureAnalyzer"
+    },
+    {
+      "id": "NFR6.14",
+      "status": "OK",
+      "target": "reliability-design.md and security-design.md 6: read check plus REQUIRES_NEW save, startup stops on failure"
+    },
+    {
+      "id": "NFR6.15",
+      "status": "OK",
+      "target": "reliability-design.md: DB errors become 500"
+    },
+    {
+      "id": "NFR6.16",
+      "status": "OK",
+      "target": "observability-design.md: login log line, single INFO (no WARN stack from handler)"
+    },
+    {
+      "id": "NFR6.17",
+      "status": "OK",
+      "target": "observability-design.md: key load and seed log lines"
+    }
+  ]
+}
