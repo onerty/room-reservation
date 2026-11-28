@@ -28,6 +28,10 @@ from settlement.config import ConfigError, load_settings, mask_url
 from settlement.db import create_db_engine, create_session_factory
 from settlement.errors import install_error_handlers
 from settlement.request_context import RequestContextMiddleware, clean, configure_logging
+from settlement.source_ingestion import api as source_ingestion_api
+from settlement.source_ingestion.scheduler import IngestionScheduler
+from settlement.source_ingestion.settings import IngestionSettings, load_ingestion_settings
+from settlement.source_ingestion.source import install_source_guard
 
 logger = logging.getLogger("settlement.startup")
 
@@ -47,6 +51,7 @@ class StartupError(Exception):
 class StartupResult:
     engine: Engine
     token_verifier: TokenVerifier
+    ingestion_settings: IngestionSettings | None = None
 
 
 def head_revision() -> str | None:
@@ -68,6 +73,7 @@ def _db_cause(error: SQLAlchemyError) -> str:
 def run_startup_checks(environ: Mapping[str, str] | None = None) -> StartupResult:
     try:
         settings = load_settings(environ)
+        ingestion = load_ingestion_settings(environ)  # U9: 수집 설정(없으면 수집·대사 기능 꺼짐)
     except ConfigError as error:
         raise StartupError("config", str(error)) from error
     try:
@@ -96,21 +102,39 @@ def run_startup_checks(environ: Mapping[str, str] | None = None) -> StartupResul
     except StartupError:
         engine.dispose()
         raise
-    return StartupResult(engine=engine, token_verifier=verifier)
+    return StartupResult(engine=engine, token_verifier=verifier, ingestion_settings=ingestion)
 
 
-def build_app(*, engine: Engine, token_verifier: TokenVerifier) -> FastAPI:
+def build_app(
+    *,
+    engine: Engine,
+    token_verifier: TokenVerifier,
+    ingestion_settings: IngestionSettings | None = None,
+) -> FastAPI:
     """확인을 마친 엔진과 검증기로 앱을 만듭니다. 테스트도 이 함수를 씁니다."""
     app = FastAPI(title="Settlement API", version="1.0.0")
-    install_state(app, engine=engine, token_verifier=token_verifier)
+    install_state(
+        app, engine=engine, token_verifier=token_verifier, ingestion_settings=ingestion_settings
+    )
     _configure(app)
     return app
 
 
-def install_state(app: FastAPI, *, engine: Engine, token_verifier: TokenVerifier) -> None:
+def install_state(
+    app: FastAPI,
+    *,
+    engine: Engine,
+    token_verifier: TokenVerifier,
+    ingestion_settings: IngestionSettings | None = None,
+) -> None:
     app.state.engine = engine
     app.state.session_factory = create_session_factory(engine)
     app.state.token_verifier = token_verifier
+    app.state.ingestion_settings = ingestion_settings
+    if ingestion_settings is not None:
+        install_source_guard(
+            engine, ingestion_settings.source_schema
+        )  # NFR6.22: 기존 스키마에는 SELECT만
 
 
 def _configure(app: FastAPI) -> None:
@@ -118,6 +142,7 @@ def _configure(app: FastAPI) -> None:
     app.add_middleware(RequestContextMiddleware)
     app.include_router(health.router)
     app.include_router(commission_rates_api.router)
+    app.include_router(source_ingestion_api.router)
 
 
 def create_app(environ: Mapping[str, str] | None = None) -> FastAPI:
@@ -131,11 +156,25 @@ def create_app(environ: Mapping[str, str] | None = None) -> FastAPI:
         except StartupError as error:
             logger.error("startup.failed step=%s cause=%s", error.step, clean(error.cause))
             raise
-        install_state(app, engine=result.engine, token_verifier=result.token_verifier)
+        install_state(
+            app,
+            engine=result.engine,
+            token_verifier=result.token_verifier,
+            ingestion_settings=result.ingestion_settings,
+        )
         logger.info("startup.ready keys=%s", ",".join(sorted(result.token_verifier.key_ids)))
+        scheduler = None
+        if result.ingestion_settings is not None and result.ingestion_settings.enabled:
+            scheduler = IngestionScheduler(app.state.session_factory, result.ingestion_settings)
+            scheduler.start()
+            logger.info(
+                "source_ingestion.started interval=%s", result.ingestion_settings.interval_seconds
+            )
         try:
             yield
         finally:
+            if scheduler is not None:
+                await scheduler.stop()
             result.engine.dispose()
 
     app = FastAPI(title="Settlement API", version="1.0.0", lifespan=lifespan)

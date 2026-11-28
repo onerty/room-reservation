@@ -36,7 +36,10 @@ def revision_files() -> list[Path]:
 
 
 def test_revision_files_exist() -> None:
-    assert [path.name for path in revision_files()] == ["0001_commission_rate_version.py"]
+    assert [path.name for path in revision_files()] == [
+        "0001_commission_rate_version.py",
+        "0002_source_ingestion.py",
+    ]
 
 
 @pytest.mark.parametrize("path", revision_files(), ids=lambda path: path.name)

@@ -1,0 +1,128 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u9-source-ingestion",
+  "upstream_ids": [
+    "NFR7.25",
+    "NFR7.28",
+    "NFR7.30",
+    "NFR7.27",
+    "NFR7.26",
+    "NFR6.20",
+    "NFR6.25",
+    "NFR6.21",
+    "NFR6.22",
+    "NFR6.23",
+    "NFR6.24",
+    "NFR7.29",
+    "NFR7.31",
+    "NFR7.35",
+    "NFR3.9",
+    "NFR2.1",
+    "NFR5.1",
+    "NFR8.9",
+    "NFR7.32",
+    "NFR7.33"
+  ],
+  "coverage": [
+    {
+      "id": "NFR7.25",
+      "status": "OK",
+      "target": "monitoring-design.md Metrics: run log, 500/10s asserted in test"
+    },
+    {
+      "id": "NFR7.28",
+      "status": "OK",
+      "target": "monitoring-design.md SLIs: reconciliation 5s"
+    },
+    {
+      "id": "NFR7.30",
+      "status": "OK",
+      "target": "infrastructure-specification.md env: SETTLEMENT_INGESTION_BATCH_SIZE"
+    },
+    {
+      "id": "NFR7.27",
+      "status": "OK",
+      "target": "cicd-pipeline.md 2 step 5.8: measured in e2e, infrastructure-specification env SETTLEMENT_GAP_WAIT_SECONDS"
+    },
+    {
+      "id": "NFR7.26",
+      "status": "OK",
+      "target": "infrastructure-specification.md env: interval and gap wait settings"
+    },
+    {
+      "id": "NFR6.20",
+      "status": "OK",
+      "target": "infrastructure-specification.md Deployment Networking: /api/v1/admin under U8 auth"
+    },
+    {
+      "id": "NFR6.25",
+      "status": "N/A",
+      "target": "value validation is application code; no infrastructure change"
+    },
+    {
+      "id": "NFR6.21",
+      "status": "N/A",
+      "target": "actor and reason records are application code"
+    },
+    {
+      "id": "NFR6.22",
+      "status": "OK",
+      "target": "infrastructure-specification.md Infrastructure Services: lock-free SELECT on source schema, grants by human (ADR-002)"
+    },
+    {
+      "id": "NFR6.23",
+      "status": "OK",
+      "target": "infrastructure-specification.md env: SETTLEMENT_SOURCE_SCHEMA identifier validation"
+    },
+    {
+      "id": "NFR6.24",
+      "status": "OK",
+      "target": "monitoring-design.md Logs: no payload values or reason text"
+    },
+    {
+      "id": "NFR7.29",
+      "status": "OK",
+      "target": "infrastructure-specification.md Shared Infrastructure: settlement_lock row source_ingestion"
+    },
+    {
+      "id": "NFR7.31",
+      "status": "OK",
+      "target": "cicd-pipeline.md 2: late-commit and rollback sequence verified on real MySQL"
+    },
+    {
+      "id": "NFR7.35",
+      "status": "OK",
+      "target": "cicd-pipeline.md 2: stage_e2e procedure, cleanup trap, guards, timeouts"
+    },
+    {
+      "id": "NFR3.9",
+      "status": "OK",
+      "target": "cicd-pipeline.md 2 step 5.7: rerun unchanged"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "N/A",
+      "target": "integer arithmetic is application code"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md 4: tables never dropped on rollback"
+    },
+    {
+      "id": "NFR8.9",
+      "status": "OK",
+      "target": "cicd-pipeline.md 1: no change to existing service code; baseline kit compare"
+    },
+    {
+      "id": "NFR7.32",
+      "status": "N/A",
+      "target": "per-event isolation is application code"
+    },
+    {
+      "id": "NFR7.33",
+      "status": "OK",
+      "target": "cicd-pipeline.md 4: disable ingestion by setting; resumes from committed position"
+    }
+  ]
+}

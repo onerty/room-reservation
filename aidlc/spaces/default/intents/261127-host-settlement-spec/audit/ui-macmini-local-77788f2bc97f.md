@@ -8520,3 +8520,2068 @@
 **Message Id**: e95413b8
 
 ---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:23:10Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a2ec453956c4e386e
+**Message**: Main이 머지하면 다음 단위 배정 기다려줘
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T18:24:06Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 01cf21e5
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-questions.md","entries":{"Plan Approval":"8425b72461d6e495"}}
+
+---
+
+## Workflow Unparked
+**Timestamp**: 2026-11-28T18:24:13Z
+**Event**: WORKFLOW_UNPARKED
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:27:33Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/entities.md
+**Context**: construction > u9-source-ingestion > functional-design > entities.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:28:56Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/rules.md
+**Context**: construction > u9-source-ingestion > functional-design > rules.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:29:45Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/functional-spec.md
+**Context**: construction > u9-source-ingestion > functional-design > functional-spec.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:30:01Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/traceability.json
+**Context**: construction > u9-source-ingestion > functional-design > traceability.json
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:30:04Z
+**Event**: SENSOR_FIRED
+**Fire id**: e81a894e
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:30:04Z
+**Event**: SENSOR_PASSED
+**Fire id**: e81a894e
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/entities.md
+**Duration ms**: 86
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:30:04Z
+**Event**: SENSOR_FIRED
+**Fire id**: ca6acd15
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:30:04Z
+**Event**: SENSOR_PASSED
+**Fire id**: ca6acd15
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/rules.md
+**Duration ms**: 81
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:30:05Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8c689dd6
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:30:05Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8c689dd6
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/functional-spec.md
+**Duration ms**: 82
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:30:05Z
+**Event**: SENSOR_FIRED
+**Fire id**: 47a8eed2
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:30:05Z
+**Event**: SENSOR_PASSED
+**Fire id**: 47a8eed2
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/traceability.json
+**Duration ms**: 85
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:30:05Z
+**Event**: SENSOR_FIRED
+**Fire id**: a131b594
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:30:05Z
+**Event**: SENSOR_PASSED
+**Fire id**: a131b594
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/entities.md
+**Duration ms**: 84
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:30:05Z
+**Event**: SENSOR_FIRED
+**Fire id**: 04f52661
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:30:05Z
+**Event**: SENSOR_PASSED
+**Fire id**: 04f52661
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/traceability.json
+**Duration ms**: 90
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T18:30:05Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:43c673b1634b2d231809a2d4a7895dd153edaf978f5890bb94e29de6290a602c
+**Request Id**: review:e28f986c398fcb0f329188ba687b191a
+**Review File**: .aidlc-engine/reviews/functional-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.e28f986c398fcb0f329188ba687b191a.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:30:13Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T18:30:25Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:30:39Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a6a890ec575de557b
+**Message**: 계속 진행해 줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:31:10Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/github-tracking.md (unit u9-source-ingestion)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:31:56Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: . (unit u9-source-ingestion)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:32:33Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/functional-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.e28f986c398fcb0f329188ba687b191a.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u9-source-ingestion > 1de8f7fd3c65264b > 1.e28f986c398fcb0f329188ba687b191a.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T18:32:45Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:32:45Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a859d514cbfaf5be1
+**Review File Digest**: .aidlc-engine/reviews/functional-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.e28f986c398fcb0f329188ba687b191a.review.md=c9ce20db7f8b6e7af52c36f4e04056e89d860a63dcc76351caec4b89cb18a445
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T18:33:11Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 1
+**Verdict**: NOT-READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:43c673b1634b2d231809a2d4a7895dd153edaf978f5890bb94e29de6290a602c
+**Artifact Fingerprint**: sha256:43c673b1634b2d231809a2d4a7895dd153edaf978f5890bb94e29de6290a602c
+**Request Id**: review:e28f986c398fcb0f329188ba687b191a
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:ae4da805235e1979224ec888d7c769b80eb02ca740161dbcdb0393fb7e131719
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T18:34:43Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: picker
+**Picked**: ["관리자가 버전 지정 (Recommended)"]
+**Message Id**: 179f1a85
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T18:34:43Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: U9 정책 확인입니다. 정산 서비스는 수수료율을 더해 쓰는 버전으로만 관리합니다. 첫 버전을 빼면 적용 시작 시각을 미래로만 등록할 수 있습니다(U8). 그래서 결제 시각이 등록된 첫 수수료율 버전보다 이르면, 그 결제에는 적용할 수수료율이 영원히 없습니다. 주로 운영 시작 전 결제를 초기 반영할 때 생길 수 있습니다. 이런 결제를 어떻게 처리할까요?
+**Reply**: 관리자가 버전 지정 (Recommended)
+**Options**: ["관리자가 버전 지정 (Recommended)","가장 이른 버전 자동 적용","격리 후 정산 제외만"]
+**Recommended**: ["관리자가 버전 지정"]
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T18:36:30Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 2
+**Artifact Fingerprint**: sha256:1f256d744a085d1112f5b13540804533e7e0f20a9d780c62158b3dcbc8a8c1f5
+**Request Id**: review:7240f9dfcae0edfb8056f04ddc824b61
+**Review File**: .aidlc-engine/reviews/functional-design/units/u9-source-ingestion/1de8f7fd3c65264b/2.7240f9dfcae0edfb8056f04ddc824b61.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:36:43Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T18:36:56Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:37:07Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a76c4d1e89d753555
+**Message**: 계속 진행해 줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:37:15Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u9-source-ingestion)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:37:17Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u9-source-ingestion)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:37:52Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/functional-design/units/u9-source-ingestion/1de8f7fd3c65264b/2.7240f9dfcae0edfb8056f04ddc824b61.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u9-source-ingestion > 1de8f7fd3c65264b > 2.7240f9dfcae0edfb8056f04ddc824b61.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T18:38:00Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:38:00Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: aadf0a1afded8047d
+**Review File Digest**: .aidlc-engine/reviews/functional-design/units/u9-source-ingestion/1de8f7fd3c65264b/2.7240f9dfcae0edfb8056f04ddc824b61.review.md=d1b7ea87875b52b48049ef0540672e6acee05e9633550cca034143573a2fe2ea
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T18:38:07Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 2
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:1f256d744a085d1112f5b13540804533e7e0f20a9d780c62158b3dcbc8a8c1f5
+**Artifact Fingerprint**: sha256:1f256d744a085d1112f5b13540804533e7e0f20a9d780c62158b3dcbc8a8c1f5
+**Request Id**: review:7240f9dfcae0edfb8056f04ddc824b61
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u9-source-ingestion/1de8f7fd3c65264b/2.json
+**Review Record Digest**: sha256:67e1bc06dd40d8b46ac50f876f34387b740ff6cb0d12dfa73e09dafd8eba1732
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T18:38:09Z
+**Event**: UNIT_STARTED
+**Stage**: functional-design
+**Unit**: u9-source-ingestion
+**Run floor**: STAGE_STARTED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T18:38:09Z
+**Event**: UNIT_COMPLETED
+**Stage**: functional-design
+**Unit**: u9-source-ingestion
+**Run floor**: STAGE_STARTED:2026-11-28T07:06:36Z#2
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:39:01Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/performance-requirements.md
+**Context**: construction > u9-source-ingestion > nfr-requirements > performance-requirements.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:39:12Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/security-requirements.md
+**Context**: construction > u9-source-ingestion > nfr-requirements > security-requirements.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:39:17Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/scalability-requirements.md
+**Context**: construction > u9-source-ingestion > nfr-requirements > scalability-requirements.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:39:32Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/reliability-requirements.md
+**Context**: construction > u9-source-ingestion > nfr-requirements > reliability-requirements.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:39:37Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/observability-requirements.md
+**Context**: construction > u9-source-ingestion > nfr-requirements > observability-requirements.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:39:53Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/tech-stack-decisions.md
+**Context**: construction > u9-source-ingestion > nfr-requirements > tech-stack-decisions.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:39:59Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/traceability.json
+**Context**: construction > u9-source-ingestion > nfr-requirements > traceability.json
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:40:03Z
+**Event**: SENSOR_FIRED
+**Fire id**: ac43b32c
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:40:03Z
+**Event**: SENSOR_PASSED
+**Fire id**: ac43b32c
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/performance-requirements.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:40:03Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0cd194d1
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:40:03Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0cd194d1
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/security-requirements.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:40:03Z
+**Event**: SENSOR_FIRED
+**Fire id**: 774f8990
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:40:03Z
+**Event**: SENSOR_PASSED
+**Fire id**: 774f8990
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/scalability-requirements.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_FIRED
+**Fire id**: 35a93d70
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_PASSED
+**Fire id**: 35a93d70
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/reliability-requirements.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5ac5c2ab
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5ac5c2ab
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/observability-requirements.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3f2bc9c5
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/tech-stack-decisions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3f2bc9c5
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/tech-stack-decisions.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_FIRED
+**Fire id**: af8cac8f
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_PASSED
+**Fire id**: af8cac8f
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/traceability.json
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_FIRED
+**Fire id**: 60e221ef
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_PASSED
+**Fire id**: 60e221ef
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/performance-requirements.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_FIRED
+**Fire id**: 36606d2c
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: SENSOR_PASSED
+**Fire id**: 36606d2c
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/traceability.json
+**Duration ms**: 86
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T18:40:04Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:6dcd9cac5611a753f3f1b786a9a6bbea04c4aabd38d7a1855ede16f56e0e522f
+**Request Id**: review:3134c6e27c3422e2e12603b435e143de
+**Review File**: .aidlc-engine/reviews/nfr-requirements/units/u9-source-ingestion/1de8f7fd3c65264b/1.3134c6e27c3422e2e12603b435e143de.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:40:11Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T18:40:20Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:40:28Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: <project-dir> (unit u9-source-ingestion)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:40:29Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec (unit u9-source-ingestion)
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:40:30Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a4f28faef42a50691
+**Message**: 한국어로 말해줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:40:40Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: <project-dir> (unit u9-source-ingestion)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:40:44Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: <project-dir> (unit u9-source-ingestion)
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T18:41:12Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: f3815ecb
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:41:26Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a9d97616776ffdeac
+**Message**: 계속 진행해줘
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:41:36Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-requirements/units/u9-source-ingestion/1de8f7fd3c65264b/1.3134c6e27c3422e2e12603b435e143de.review.md
+**Context**: .aidlc-engine > reviews > nfr-requirements > units > u9-source-ingestion > 1de8f7fd3c65264b > 1.3134c6e27c3422e2e12603b435e143de.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T18:41:46Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:41:47Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a227cd2322313f980
+**Review File Digest**: .aidlc-engine/reviews/nfr-requirements/units/u9-source-ingestion/1de8f7fd3c65264b/1.3134c6e27c3422e2e12603b435e143de.review.md=f6d4c869a6bc6ffb10bfb7b1fe8a03e8cfea4836b325c0071a0a5df37a3bba1f
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T18:41:53Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:6dcd9cac5611a753f3f1b786a9a6bbea04c4aabd38d7a1855ede16f56e0e522f
+**Artifact Fingerprint**: sha256:6dcd9cac5611a753f3f1b786a9a6bbea04c4aabd38d7a1855ede16f56e0e522f
+**Request Id**: review:3134c6e27c3422e2e12603b435e143de
+**Review Record**: .aidlc-engine/reviews/nfr-requirements/units/u9-source-ingestion/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:5519f85ff80cff824ecf3c37ff1d9a4c1ad0ee9369013ce2e839e336f417c529
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T18:42:29Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T18:42:29Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:43:00Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/logical-components.md
+**Context**: construction > u9-source-ingestion > nfr-design > logical-components.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:43:11Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/performance-design.md
+**Context**: construction > u9-source-ingestion > nfr-design > performance-design.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:43:25Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/security-design.md
+**Context**: construction > u9-source-ingestion > nfr-design > security-design.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:43:33Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/scalability-design.md
+**Context**: construction > u9-source-ingestion > nfr-design > scalability-design.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:43:48Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/reliability-design.md
+**Context**: construction > u9-source-ingestion > nfr-design > reliability-design.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:43:55Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/observability-design.md
+**Context**: construction > u9-source-ingestion > nfr-design > observability-design.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: c05abbff
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: c05abbff
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/performance-design.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8c340089
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/security-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8c340089
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/security-design.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 538455ea
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/scalability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 538455ea
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/scalability-design.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: af06f613
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/reliability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: af06f613
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/reliability-design.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: ba3b4c15
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/observability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: ba3b4c15
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/observability-design.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0dd13529
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/logical-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0dd13529
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/logical-components.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:44:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8c83fe0f
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:44:13Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8c83fe0f
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/traceability.json
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:44:13Z
+**Event**: SENSOR_FIRED
+**Fire id**: 42ca586b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:44:13Z
+**Event**: SENSOR_PASSED
+**Fire id**: 42ca586b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/performance-design.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:44:13Z
+**Event**: SENSOR_FIRED
+**Fire id**: c32af2e0
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:44:13Z
+**Event**: SENSOR_PASSED
+**Fire id**: c32af2e0
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/traceability.json
+**Duration ms**: 82
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T18:44:13Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:49d249fc48f78ec705f36a9d0d34f18651aab5fb8e15ac114b08f4496b84e474
+**Request Id**: review:a97c614620862746fcfaedafe6e83979
+**Review File**: .aidlc-engine/reviews/nfr-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.a97c614620862746fcfaedafe6e83979.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:44:18Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T18:44:28Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:44:42Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a01c3c7112baadde4
+**Message**: 계속 진행해줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:44:50Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: . (unit u9-source-ingestion)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:44:52Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: . (unit u9-source-ingestion)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:45:44Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: . (unit u9-source-ingestion)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:46:20Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.a97c614620862746fcfaedafe6e83979.review.md
+**Context**: .aidlc-engine > reviews > nfr-design > units > u9-source-ingestion > 1de8f7fd3c65264b > 1.a97c614620862746fcfaedafe6e83979.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T18:46:34Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:46:34Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a3c622144edc59b89
+**Review File Digest**: .aidlc-engine/reviews/nfr-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.a97c614620862746fcfaedafe6e83979.review.md=244786096e0d93704046dbde21171f03cffef41e2231ec878fba61a30f8e49a2
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T18:47:09Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:49d249fc48f78ec705f36a9d0d34f18651aab5fb8e15ac114b08f4496b84e474
+**Artifact Fingerprint**: sha256:49d249fc48f78ec705f36a9d0d34f18651aab5fb8e15ac114b08f4496b84e474
+**Request Id**: review:a97c614620862746fcfaedafe6e83979
+**Review Record**: .aidlc-engine/reviews/nfr-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:787a3ff03fcd045dbd43c6a9cf11b61434f8736ac3a43c164e360c72052e2b47
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T18:47:12Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-design
+**Unit**: u9-source-ingestion
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T18:47:12Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-design
+**Unit**: u9-source-ingestion
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:48:05Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md
+**Context**: construction > u9-source-ingestion > infrastructure-design > cicd-pipeline.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:48:19Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/infrastructure-specification.md
+**Context**: construction > u9-source-ingestion > infrastructure-design > infrastructure-specification.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:48:28Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/monitoring-design.md
+**Context**: construction > u9-source-ingestion > infrastructure-design > monitoring-design.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:48:44Z
+**Event**: SENSOR_FIRED
+**Fire id**: 880e0824
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:48:44Z
+**Event**: SENSOR_PASSED
+**Fire id**: 880e0824
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 126
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:48:44Z
+**Event**: SENSOR_FIRED
+**Fire id**: 781fd93b
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:48:44Z
+**Event**: SENSOR_PASSED
+**Fire id**: 781fd93b
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/monitoring-design.md
+**Duration ms**: 90
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:48:45Z
+**Event**: SENSOR_FIRED
+**Fire id**: 102306ef
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:48:45Z
+**Event**: SENSOR_PASSED
+**Fire id**: 102306ef
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 89
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:48:45Z
+**Event**: SENSOR_FIRED
+**Fire id**: d48e5c48
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:48:45Z
+**Event**: SENSOR_PASSED
+**Fire id**: d48e5c48
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/traceability.json
+**Duration ms**: 93
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:48:45Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5668e500
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:48:45Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5668e500
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 91
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:48:45Z
+**Event**: SENSOR_FIRED
+**Fire id**: 64796eef
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:48:45Z
+**Event**: SENSOR_PASSED
+**Fire id**: 64796eef
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/traceability.json
+**Duration ms**: 87
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T18:48:45Z
+**Event**: REVIEW_REQUESTED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:81dde9cdc6c5c9d6e65695f5c00b6a29fd8b42647385ea6927195448dc390e0c
+**Request Id**: review:753c2848fa5b2a424053c50f848a06a2
+**Review File**: .aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.753c2848fa5b2a424053c50f848a06a2.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:48:51Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T18:49:02Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:49:17Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a7fca193601ba969f
+**Message**: 계속 진행해줘
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:50:51Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.753c2848fa5b2a424053c50f848a06a2.review.md
+**Context**: .aidlc-engine > reviews > infrastructure-design > units > u9-source-ingestion > 1de8f7fd3c65264b > 1.753c2848fa5b2a424053c50f848a06a2.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T18:51:02Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:51:02Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: aeb0308190444a6d8
+**Review File Digest**: .aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.753c2848fa5b2a424053c50f848a06a2.review.md=5630cda6023f036821119a2d4989bb1e094766216d1496a535d320ee36e57e1c
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T18:51:31Z
+**Event**: REVIEW_COMPLETED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:81dde9cdc6c5c9d6e65695f5c00b6a29fd8b42647385ea6927195448dc390e0c
+**Artifact Fingerprint**: sha256:81dde9cdc6c5c9d6e65695f5c00b6a29fd8b42647385ea6927195448dc390e0c
+**Request Id**: review:753c2848fa5b2a424053c50f848a06a2
+**Review Record**: .aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:d18948bd7b0a4489b9271007d66a2b7f5ede0be84dd7a735526ee5edf3f7a364
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T18:51:33Z
+**Event**: UNIT_STARTED
+**Stage**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T18:51:33Z
+**Event**: UNIT_COMPLETED
+**Stage**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-28T18:51:49Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: git merge --no-edit origin/feature-try-ai-dlc 2>&1 | tail -3; git status --short | head -5; git log --oneline -1; grep -n "Principal\|userId\|@AuthenticationPri
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: u9-source-ingestion
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:53:19Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-plan.md
+**Context**: construction > u9-source-ingestion > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:53:35Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/unit-test-instructions.md
+**Context**: construction > u9-source-ingestion > code-generation > unit-test-instructions.md
+
+---
+
+## Question Asked
+**Timestamp**: 2026-11-28T18:53:39Z
+**Event**: QUESTION_ASKED
+**Question Id**: db015a52
+**Question Type**: plan-approval
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:40267f1df05cc00424b6a659bff432a4ecaa66f4952071ef216819e3b155e236
+**Stage**: code-generation
+**Unit**: u9-source-ingestion
+**Ask Id**: 788f0eca62427705906f5637b8355930
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: 923ff7aec89139f6953e519073c8b1920064e34243d205eb6e735372ab5e50af
+**Questions File**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-questions.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T18:58:35Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 7020e8ae
+**Open Questions**: db015a52
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-questions.md","entries":{"Plan Approval":"84fd072cdee53de4"}}
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-11-28T18:58:40Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: Approve Plan
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u9-source-ingestion
+**Intent**: 01a21caf-6457-72ea-bf7c-73990ad4e95c
+**Directive Epoch**: sha256:a2c58ac30744692b2490d0ba83cb85153d21cc408dc0bdb044a2660c832adc68
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+**Approval Fingerprint**: sha256:v3:2d6d89264feaccaf81d32ef910cb915545d83050b3a518793644c6b9e9986414
+**Questions File**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-questions.md
+**Questions SHA-256**: 21c721ac0ac66fbcbc1d31c7f9e77ef10f0dc4e146164d4080fb540ea7accc92
+**Prompt SHA-256**: 3b6a39d642ad2300e19eff733cda441c19ee2823889b38233ef8c39d0f0384be
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Asked By**: engine
+**Person Reply**: 1
+**Message Id**: 7020e8ae
+**Unit**: u9-source-ingestion
+**Git Name**: hceel
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T18:58:56Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u9-source-ingestion
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-11-28T19:10:08Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: functional-design
+**State Validity**: valid
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T19:11:33Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 3fae9f07
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-questions.md","entries":{"Plan Approval":"84fd072cdee53de4"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T19:11:49Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a5383b1355e21174f
+**Message**: <analysis>\nThe conversation covers the Feature Worker role in a multi-agent AI-DLC setup. Main session t15 assigns settlement Units. Since the last summary:\n\n**U3**\n- Finished: tests, scripts, reviews
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T19:27:43Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-summary.md
+**Context**: construction > u9-source-ingestion > code-generation > code-summary.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:28:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: ade78bcc
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:28:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: ade78bcc
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/traceability.json
+**Duration ms**: 78
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T19:28:53Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u9-source-ingestion
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T19:29:14Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u4-reservation-integrity
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-summary.md
+**Recorded**: sha256:b52b21e6d5d2db5bd0b08a8218a8fbd8c758de5fe8091e830da6e3af3d521dc0
+**Current**: sha256:9d8bfa16f5f9365ef5053bf335ad2ad69ac16d7e4180ca781a776fe2882b8712
+**Details**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-summary.md changed after the reservation integrity Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T19:29:14Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u4-reservation-integrity
+**Checkpoint**: review-receipt
+**Changed**: scripts/migration/README.md, scripts/migration/post-baseline-entity-revert.sql, scripts/verify.sh, yeogi-common/build.gradle, yeogi-common/src/main/java/com/onerty/yeogi/common/exception/ErrorType.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/reservation/ReservationService.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCharacterizationTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLockTimeoutTest.java (and 2 more)
+**Recorded**: sha256:2b3a4de2ce14ec3c335de69d14bde95a2333e4263758d8f9da6bc4ce0c4cda32
+**Current**: sha256:041b77b2ede2d9f56444f7afde49aaa2f32ac498b304faa5be3668a70520a3ef
+**Details**: scripts/migration/README.md, scripts/migration/post-baseline-entity-revert.sql, scripts/verify.sh, yeogi-common/build.gradle, yeogi-common/src/main/java/com/onerty/yeogi/common/exception/ErrorType.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/reservation/ReservationService.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCharacterizationTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLockTimeoutTest.java (and 2 more) changed after the reservation integrity Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T19:29:14Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u3-identity-access
+**Checkpoint**: review-receipt
+**Changed**: scripts/verify-settlement.sh, yeogi-customer/src/main/java/com/onerty/yeogi/customer/auth/AuthService.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/JwtAuthenticationFilter.java
+**Recorded**: sha256:91c7ee69abee2ea6af00bdf75bf98b87907fb16c359938420e801dc067bfc9a1
+**Current**: sha256:65a86216feb0249eb4f952b8db249a59791bf576c7a6ead6fd1008d7c250227c
+**Details**: scripts/verify-settlement.sh, yeogi-customer/src/main/java/com/onerty/yeogi/customer/auth/AuthService.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/JwtAuthenticationFilter.java changed after the identity access Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T19:29:14Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u8-commission-policy
+**Checkpoint**: review-receipt
+**Changed**: scripts/verify-settlement.sh, scripts/verify.sh, settlement-service/.gitignore, settlement-service/.python-version, settlement-service/README.md, settlement-service/alembic.ini, settlement-service/migrations/env.py, settlement-service/pyproject.toml, settlement-service/src/settlement/startup.py, settlement-service/tests/db/conftest.py (and 2 more)
+**Recorded**: sha256:90dbce56b563acff1c96198ba66373103899edeec6e56463a6499a655cb6a3f8
+**Current**: sha256:97c9ad538379048230faee33681b9721941d30d0c80cabf43202dbe7d097e06f
+**Details**: The commission policy Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T19:29:14Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:f127695c9891ac1e6a2f3e37d7c24e8174317af420f8ae80ea1187e3c0fd8618
+**Request Id**: review:b1f96c0c531a871f2ee454c83812e4a3
+**Source Fingerprint**: 985945ec793f2ad51e6ef1a7e7c32c6a9a97fd61a8335aeca4000a5a30637bd3
+**Unit Source Fingerprint**: sha256:65a6819471f92a1b69662db2735ff7247d8e6ddd00d9b209f8c941c522bcbc65
+**Review File**: .aidlc-engine/reviews/code-generation/units/u9-source-ingestion/1de8f7fd3c65264b/1.b1f96c0c531a871f2ee454c83812e4a3.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T19:29:58Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T19:30:14Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ad25e0a093bcfc38e
+**Message**: 계속 진행해줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T19:30:47Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: . (unit u9-source-ingestion)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T19:30:50Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: . (unit u9-source-ingestion)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T19:31:20Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: . (unit u9-source-ingestion)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T19:31:24Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: . (unit u9-source-ingestion)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T19:32:50Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/code-generation/units/u9-source-ingestion/1de8f7fd3c65264b/1.b1f96c0c531a871f2ee454c83812e4a3.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u9-source-ingestion > 1de8f7fd3c65264b > 1.b1f96c0c531a871f2ee454c83812e4a3.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T19:33:00Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T19:33:00Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a396dee3eee54d399
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u9-source-ingestion/1de8f7fd3c65264b/1.b1f96c0c531a871f2ee454c83812e4a3.review.md=09c3eb7a241ad95740d58694e4f5c97bb4d2f22872265d2723943c83f78d5d2e
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T19:33:07Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u9-source-ingestion
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:f127695c9891ac1e6a2f3e37d7c24e8174317af420f8ae80ea1187e3c0fd8618
+**Artifact Fingerprint**: sha256:f127695c9891ac1e6a2f3e37d7c24e8174317af420f8ae80ea1187e3c0fd8618
+**Request Id**: review:b1f96c0c531a871f2ee454c83812e4a3
+**Request Source Fingerprint**: 985945ec793f2ad51e6ef1a7e7c32c6a9a97fd61a8335aeca4000a5a30637bd3
+**Source Fingerprint**: 985945ec793f2ad51e6ef1a7e7c32c6a9a97fd61a8335aeca4000a5a30637bd3
+**Source Listing**: sha256:868252013931bd9f6c5bd032015585156a37631314da689ff5593ffbdb796130
+**Unit Source Fingerprint**: sha256:65a6819471f92a1b69662db2735ff7247d8e6ddd00d9b209f8c941c522bcbc65
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u9-source-ingestion/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:84001678046e3a9f0527a3d91e9c763f235e34a660380406ca6015152d95ceca
+**Testing Contract**: sha256:66787a58114c62b511e9c2dbcb406550f7e2b1015922959e7cc7e93e3abdde1e
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T19:37:38Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: functional-design
+**Unit**: u9-source-ingestion
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:1f256d744a085d1112f5b13540804533e7e0f20a9d780c62158b3dcbc8a8c1f5
+**Current**: sha256:2323f1149b70c0bf905240b70b7c30b5ee770ceca80b5be72dda32b56d12f4fd
+**Details**: The source ingestion Unit's Functional Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T19:37:38Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: nfr-requirements
+**Unit**: u9-source-ingestion
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:6dcd9cac5611a753f3f1b786a9a6bbea04c4aabd38d7a1855ede16f56e0e522f
+**Current**: sha256:c8130128ec53277055cd11d341cf9321ed29d9bef8e544a5adc6246235bf6d9c
+**Details**: The source ingestion Unit's NFR Requirements documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T19:37:38Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: nfr-design
+**Unit**: u9-source-ingestion
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:49d249fc48f78ec705f36a9d0d34f18651aab5fb8e15ac114b08f4496b84e474
+**Current**: sha256:7a47ff9385165701c3919e20fdf1d340a684662dac06a0b26d2f19480e240c24
+**Details**: The source ingestion Unit's NFR Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T19:37:38Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: infrastructure-design
+**Unit**: u9-source-ingestion
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:81dde9cdc6c5c9d6e65695f5c00b6a29fd8b42647385ea6927195448dc390e0c
+**Current**: sha256:d911dd5830e912753177ae561ae4d6856a166ac88c218914ac9fb571adaf34e7
+**Details**: The source ingestion Unit's Infrastructure Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T19:37:38Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u9-source-ingestion
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:f127695c9891ac1e6a2f3e37d7c24e8174317af420f8ae80ea1187e3c0fd8618
+**Current**: sha256:0755afc454028a0326a714f24e5d847e4bd532170fa1cdfe5eb5543c2ea8314f
+**Details**: The source ingestion Unit's Code Generation documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T19:37:38Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u9-source-ingestion
+**Checkpoint**: review-receipt
+**Changed**: settlement-service/src/settlement/source_ingestion/api.py, settlement-service/src/settlement/source_ingestion/ingest.py, settlement-service/tests/db/source_ingestion/test_admin_api.py, settlement-service/tests/e2e/conftest.py
+**Recorded**: sha256:65a6819471f92a1b69662db2735ff7247d8e6ddd00d9b209f8c941c522bcbc65
+**Current**: sha256:48d3480b3b890c80be8212e26165f2ff4b180f2b3c59151b0bb1955abc8edb97
+**Details**: The source ingestion Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-11-28T19:40:05Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u9-source-ingestion
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Verification Id**: 3de8b867-9db5-4797-878d-71e514d6ca0d
+**Fingerprint**: sha256:04e063bbb8da6fe18216bb239623e7e2c6e0be86cabbcba3e8aebf7c3602695e
+**Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T19:40:46Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: picker
+**Picked**: ["승인 (Recommended)"]
+**Message Id**: 52a831fc
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-questions.md","entries":{"Plan Approval":"84fd072cdee53de4"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T19:40:46Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: U9 워킹 스켈레톤(Spring 트랜잭션 → 아웃박스 → Python 수집 → 원천 거래)을 승인하시겠어요? verify.sh 단계 3에서 Spring 생산자 시험 1건과 Python 끝단 간 시험 6건이 통과했습니다. 확인한 내용은 원천 거래 1건(수수료율 고정), 상태 이력 3건, 늦은 커밋 빈틈 PENDING→RESOLVED, 롤백 빈틈 EXPIRED, 재실행 변화 없음입니다. 처음 읽힘 지연은 최대 542ms라 빈틈 대기는 기본 10분을 유지합니다. 전체 verify.sh는 종료 코드 0이고, 기준선 회귀 0건, 코드 리뷰 READY입니다. 승인하면 push하고 PR(Closes #6)을 엽니다.
+**Reply**: 승인 (Recommended)
+**Options**: ["승인 (Recommended)","수정 요청"]
+**Recommended**: ["승인"]
+
+---
+
+## Error Logged
+**Timestamp**: 2026-11-28T19:40:52Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-bolt
+**Command**: aidlc-bolt engine bolt checkpoint --unit u9-source-ingestion --action approve --help
+**Error**: --help expects a value, got end of arguments.
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-11-28T19:40:54Z
+**Event**: GATE_APPROVED
+**Unit**: u9-source-ingestion
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:04e063bbb8da6fe18216bb239623e7e2c6e0be86cabbcba3e8aebf7c3602695e
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+**Run floors**: {"functional-design":"STAGE_STARTED:2026-11-28T07:06:36Z#2","nfr-requirements":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","nfr-design":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","infrastructure-design":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","code-generation":"STAGE_JUMPED:2026-11-28T07:06:36Z#2"}
+**Verification Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Verification Id**: 3de8b867-9db5-4797-878d-71e514d6ca0d
+**Approved Evidence**: {"functional-design":["sha256:1f256d744a085d1112f5b13540804533e7e0f20a9d780c62158b3dcbc8a8c1f5",null],"nfr-requirements":["sha256:6dcd9cac5611a753f3f1b786a9a6bbea04c4aabd38d7a1855ede16f56e0e522f",null],"nfr-design":["sha256:49d249fc48f78ec705f36a9d0d34f18651aab5fb8e15ac114b08f4496b84e474",null],"infrastructure-design":["sha256:81dde9cdc6c5c9d6e65695f5c00b6a29fd8b42647385ea6927195448dc390e0c",null],"code-generation":["sha256:f127695c9891ac1e6a2f3e37d7c24e8174317af420f8ae80ea1187e3c0fd8618","sha256:65a6819471f92a1b69662db2735ff7247d8e6ddd00d9b209f8c941c522bcbc65"]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:0c5fd3d30c34b2828046e023db0e6aaeb2abc0a8fd4ed3df45dec0c8f423ca50","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:84001678046e3a9f0527a3d91e9c763f235e34a660380406ca6015152d95ceca"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:89ea7e644481c8d9dd1b8ab9b41a9831a4aefee7f9ad9c2c7d115b74b326c0e5","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:84001678046e3a9f0527a3d91e9c763f235e34a660380406ca6015152d95ceca"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:417ee7068a4da0bde94101a7c85e1ccdab5439e3e8b452301857fd52d5b9335e","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:84001678046e3a9f0527a3d91e9c763f235e34a660380406ca6015152d95ceca"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:cad5d374dcd4508e3c3c3153ddc62e272c4dc9911fa8807fb7130197a0c05bad","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:84001678046e3a9f0527a3d91e9c763f235e34a660380406ca6015152d95ceca"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-plan.md","id":"R-05","fingerprint":"sha256:7561d20796bf3abc2e3055f91ed25e73dfcf0faf8efbd9826826d8253b79b496","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:84001678046e3a9f0527a3d91e9c763f235e34a660380406ca6015152d95ceca"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-plan.md","id":"R-06","fingerprint":"sha256:c79e960813e9c4db1c7b75537aca284f637b8eecf0965dc03ce6f4d2eccd5f02","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:84001678046e3a9f0527a3d91e9c763f235e34a660380406ca6015152d95ceca"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/functional-design/functional-spec.md","id":"R-09","fingerprint":"sha256:e46e5dd6dd53d90a08811d6510569ed8d4c7366194edbb933478104f136619d4","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u9-source-ingestion/1de8f7fd3c65264b/2.json","digest":"sha256:67e1bc06dd40d8b46ac50f876f34387b740ff6cb0d12dfa73e09dafd8eba1732"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md","id":"R-01","fingerprint":"sha256:7b26a8564a05add82e0ae29e6d7a01b2d3e0b4fc4b04dc95ea144f0662ede8ac","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:d18948bd7b0a4489b9271007d66a2b7f5ede0be84dd7a735526ee5edf3f7a364"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md","id":"R-02","fingerprint":"sha256:0ff965da453726bf047e37b3b8faa1f19946d43d5488638dc3b90c03d7a8b9cc","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:d18948bd7b0a4489b9271007d66a2b7f5ede0be84dd7a735526ee5edf3f7a364"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md","id":"R-03","fingerprint":"sha256:7bfac63e9386227060a55fdf689d21803596f1782d795cbc54f284370b877f85","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:d18948bd7b0a4489b9271007d66a2b7f5ede0be84dd7a735526ee5edf3f7a364"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md","id":"R-04","fingerprint":"sha256:b7866512316cd66c747b5706b2dcd75d80bb1e908ac71a9528a92f8bc2ccab07","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:d18948bd7b0a4489b9271007d66a2b7f5ede0be84dd7a735526ee5edf3f7a364"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md","id":"R-05","fingerprint":"sha256:f4af2dc4c507b1a2c801e0d4b815ef1e32a1dce32a680c1af5baf25872d86c70","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:d18948bd7b0a4489b9271007d66a2b7f5ede0be84dd7a735526ee5edf3f7a364"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md","id":"R-06","fingerprint":"sha256:847cb3af39fb99dc0c49f78adbdb356ff3a41c402a373e665c276f1115e4f9e3","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:d18948bd7b0a4489b9271007d66a2b7f5ede0be84dd7a735526ee5edf3f7a364"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md","id":"R-07","fingerprint":"sha256:b80560cb6d32873691c77c904f75dc96540c7001d9c7677a7d849665b4f92390","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:d18948bd7b0a4489b9271007d66a2b7f5ede0be84dd7a735526ee5edf3f7a364"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/infrastructure-design/cicd-pipeline.md","id":"R-08","fingerprint":"sha256:fe5420d19b89c576ea4dcf6c109c1114c442d6aab67144046ee583f7d6a75a96","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:d18948bd7b0a4489b9271007d66a2b7f5ede0be84dd7a735526ee5edf3f7a364"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/security-design.md","id":"R-01","fingerprint":"sha256:a793516ff60a83632f8a8f615729fcb22acbc426871776803701144068f32f9c","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:787a3ff03fcd045dbd43c6a9cf11b61434f8736ac3a43c164e360c72052e2b47"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/security-design.md","id":"R-02","fingerprint":"sha256:0811a8f305369f3f3250b87f4fc1a479e4827628e94313f764fcb40ad87ef7d5","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:787a3ff03fcd045dbd43c6a9cf11b61434f8736ac3a43c164e360c72052e2b47"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/security-design.md","id":"R-03","fingerprint":"sha256:27174e5bb8be7cb3d1fe48e23841d392dcd7b7430e0d8dfc60781bc20c188dae","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:787a3ff03fcd045dbd43c6a9cf11b61434f8736ac3a43c164e360c72052e2b47"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/security-design.md","id":"R-04","fingerprint":"sha256:36124cdf9794a64a8fa4083d33726f4fd6fe466cde3d233190f3b29a22f7b6c1","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:787a3ff03fcd045dbd43c6a9cf11b61434f8736ac3a43c164e360c72052e2b47"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/security-design.md","id":"R-05","fingerprint":"sha256:e621cbb1a57aa6d8d79b88d92cd51e9ad58d500db179855a1193016a3992f8b3","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:787a3ff03fcd045dbd43c6a9cf11b61434f8736ac3a43c164e360c72052e2b47"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-design/security-design.md","id":"R-06","fingerprint":"sha256:32ca8acc91dfb3b32d6cd55a434b455fa582d2b53c90bfd19694f7ff936ebf68","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:787a3ff03fcd045dbd43c6a9cf11b61434f8736ac3a43c164e360c72052e2b47"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/security-requirements.md","id":"R-01","fingerprint":"sha256:375b8e8eaae5d9ec096a1d3ff29b7999758506eaa95ae71015fd4608551da65c","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:5519f85ff80cff824ecf3c37ff1d9a4c1ad0ee9369013ce2e839e336f417c529"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/security-requirements.md","id":"R-02","fingerprint":"sha256:51ca3bb4ddc9311fd3b933fe7e352ffdc5bffbb7411ffebe46b55747a12cc62a","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:5519f85ff80cff824ecf3c37ff1d9a4c1ad0ee9369013ce2e839e336f417c529"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/security-requirements.md","id":"R-03","fingerprint":"sha256:3eafd924dc9549bc2db8994cdf528876a848ed80700769e9a771c24a107a9a44","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:5519f85ff80cff824ecf3c37ff1d9a4c1ad0ee9369013ce2e839e336f417c529"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/security-requirements.md","id":"R-04","fingerprint":"sha256:57fdb17886c0e5497c631ecef9bf8c60e2c9ca890fd905c2a80747a70d150b20","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:5519f85ff80cff824ecf3c37ff1d9a4c1ad0ee9369013ce2e839e336f417c529"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/nfr-requirements/security-requirements.md","id":"R-05","fingerprint":"sha256:ea87f283773ba6355ff11a122ee143bb90ecb7d5092b3ecb790c9be136999715","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u9-source-ingestion/1de8f7fd3c65264b/1.json","digest":"sha256:5519f85ff80cff824ecf3c37ff1d9a4c1ad0ee9369013ce2e839e336f417c529"}}]}
+
+---
+
+## Workflow Parked
+**Timestamp**: 2026-11-28T19:42:02Z
+**Event**: WORKFLOW_PARKED
+**Stage**: functional-design
+**Person Reply**: 승인 (Recommended)
+**Message Id**: 52a831fc
+
+---

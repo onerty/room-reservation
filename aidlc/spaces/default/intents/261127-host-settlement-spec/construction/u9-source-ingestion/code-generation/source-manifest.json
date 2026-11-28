@@ -1,0 +1,112 @@
+{
+  "stage": "code-generation",
+  "unit": "u9-source-ingestion",
+  "version": 1,
+  "writes": [
+    {
+      "path": "scripts/e2e/run-e2e.sh"
+    },
+    {
+      "path": "scripts/verify.sh"
+    },
+    {
+      "path": "settlement-service/README.md"
+    },
+    {
+      "path": "settlement-service/migrations/env.py"
+    },
+    {
+      "path": "settlement-service/migrations/versions/0002_source_ingestion.py"
+    },
+    {
+      "path": "settlement-service/pyproject.toml"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/__init__.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/__main__.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/admin.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/api.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/events.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/handlers.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/ingest.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/models.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/queries.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/reconciliation.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/scheduler.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/settings.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/source.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/startup.py"
+    },
+    {
+      "path": "settlement-service/tests/db/conftest.py"
+    },
+    {
+      "path": "settlement-service/tests/db/source_ingestion/__init__.py"
+    },
+    {
+      "path": "settlement-service/tests/db/source_ingestion/conftest.py"
+    },
+    {
+      "path": "settlement-service/tests/db/source_ingestion/test_admin_api.py"
+    },
+    {
+      "path": "settlement-service/tests/db/source_ingestion/test_handlers.py"
+    },
+    {
+      "path": "settlement-service/tests/db/source_ingestion/test_ingest.py"
+    },
+    {
+      "path": "settlement-service/tests/db/source_ingestion/test_reconciliation.py"
+    },
+    {
+      "path": "settlement-service/tests/db/source_ingestion/test_schema_and_startup.py"
+    },
+    {
+      "path": "settlement-service/tests/db/test_schema.py"
+    },
+    {
+      "path": "settlement-service/tests/e2e/__init__.py"
+    },
+    {
+      "path": "settlement-service/tests/e2e/conftest.py"
+    },
+    {
+      "path": "settlement-service/tests/e2e/test_skeleton.py"
+    },
+    {
+      "path": "settlement-service/tests/test_migrations.py"
+    },
+    {
+      "path": "settlement-service/tests/test_source_ingestion_unit.py"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/SettlementE2eProducerTest.java"
+    }
+  ]
+}

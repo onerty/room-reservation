@@ -151,7 +151,8 @@ stage_python() {
 }
 
 stage_e2e() {
-  echo "끝단 간 검증 단계 건너뜀"
+  # U9: 끝단 간 워킹 스켈레톤(Spring 트랜잭션 → 아웃박스 → Python 수집 → 원천 거래). 전용 격리 스키마만 씁니다.
+  bash scripts/e2e/run-e2e.sh
 }
 
 stage_spring

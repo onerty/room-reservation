@@ -1,0 +1,8 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u9-source-ingestion",
+  "upstream_ids": ["NFR7"],
+  "coverage": [
+    { "id": "NFR7", "status": "OK", "target": "NFR7.25, NFR7.26, NFR7.27, NFR7.28, NFR7.29, NFR7.30, NFR7.31, NFR7.32, NFR7.33, NFR7.34, NFR7.35, NFR7.36, NFR7.37, NFR7.38" }
+  ]
+}

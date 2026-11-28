@@ -11,16 +11,36 @@ from datetime import datetime
 from typing import Any
 
 import pytest
-from sqlalchemy import delete
+from sqlalchemy import delete, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
 from settlement.commission_policy.models import CommissionRateVersion
 from settlement.db import create_session_factory
 
+# U9 표는 수수료율 버전을 외래 키로 참조하므로 먼저 지웁니다(참조하는 쪽부터).
+_U9_TABLES = (
+    "quarantined_event",
+    "attribution_review",
+    "source_refund",
+    "source_transaction",
+    "processed_event",
+    "outbox_gap",
+    "unpaid_expiry",
+    "reservation_status_history",
+    "backfill_marker",
+)
+
 
 def _clear(engine: Engine) -> None:
     with Session(engine) as session:
+        for table in _U9_TABLES:
+            session.execute(text(f"DELETE FROM `{table}`"))  # noqa: S608  표 이름은 위 고정 목록
+        session.execute(
+            text(
+                "UPDATE ingestion_state SET committed_position = 0, scanned_position = 0, last_run_at = NULL"
+            )
+        )
         session.execute(delete(CommissionRateVersion))
         session.commit()
 

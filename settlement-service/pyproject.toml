@@ -42,11 +42,15 @@ max-line-length = 120
 [tool.ruff.lint.per-file-ignores]
 # 테스트는 assert를 쓰고, 시험용 고정 문자열과 무작위 값(성능 측정)을 씁니다.
 "tests/**" = ["S101", "S105", "S106", "S311"]
+# U9 DB·끝단 간 시험은 시험이 만든 격리 스키마 이름과 고정 표 이름으로 SQL을 만듭니다(값은 바인드 변수).
+"tests/db/**" = ["S101", "S105", "S106", "S311", "S608"]
+"tests/e2e/**" = ["S101", "S608"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--strict-markers -ra"
+addopts = "--strict-markers -ra -m 'not e2e'"
 markers = [
     "db: 실제 MySQL 정산 격리 스키마가 필요합니다 (SETTLEMENT_DB_URL 없으면 오류로 실패)",
+    "e2e: 끝단 간 워킹 스켈레톤. scripts/e2e/run-e2e.sh가 -m e2e로만 실행합니다(U9)",
     "perf: 성능 측정 (db와 함께 붙음)",
 ]

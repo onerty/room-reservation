@@ -1,0 +1,152 @@
+{
+  "stage": "nfr-design",
+  "unit": "u9-source-ingestion",
+  "upstream_ids": [
+    "NFR7.25",
+    "NFR7.26",
+    "NFR7.27",
+    "NFR7.28",
+    "NFR6.20",
+    "NFR6.21",
+    "NFR6.22",
+    "NFR6.23",
+    "NFR6.24",
+    "NFR6.25",
+    "NFR7.29",
+    "NFR7.30",
+    "NFR7.31",
+    "NFR3.9",
+    "NFR7.32",
+    "NFR7.33",
+    "NFR7.34",
+    "NFR7.35",
+    "NFR2.1",
+    "NFR5.1",
+    "NFR8.9",
+    "NFR7.36",
+    "NFR7.37",
+    "NFR7.38"
+  ],
+  "coverage": [
+    {
+      "id": "NFR7.25",
+      "status": "OK",
+      "target": "performance-design 1: PK range read, unique lookups, timed integration test"
+    },
+    {
+      "id": "NFR7.26",
+      "status": "OK",
+      "target": "performance-design 4: new snapshot per run, delay = interval + run time"
+    },
+    {
+      "id": "NFR7.27",
+      "status": "OK",
+      "target": "performance-design 3: occurred_at vs first-seen measurement, rule max(10m, 10x max)"
+    },
+    {
+      "id": "NFR7.28",
+      "status": "OK",
+      "target": "performance-design 2: event_type/occurred_at index, KST offset grouping"
+    },
+    {
+      "id": "NFR6.20",
+      "status": "OK",
+      "target": "security-design 1: require_admin on one router, route sweep test"
+    },
+    {
+      "id": "NFR6.21",
+      "status": "OK",
+      "target": "security-design 2: reason 1-500, actor from token sub, DB time, write-once fields"
+    },
+    {
+      "id": "NFR6.22",
+      "status": "OK",
+      "target": "security-design 3: source.py only, lock-free SELECT, statement scan test"
+    },
+    {
+      "id": "NFR6.23",
+      "status": "OK",
+      "target": "security-design 3: identifier regex, backtick quoting, bind variables"
+    },
+    {
+      "id": "NFR6.24",
+      "status": "OK",
+      "target": "security-design 4: field names and error kinds only, class names, no reason text in logs"
+    },
+    {
+      "id": "NFR6.25",
+      "status": "OK",
+      "target": "security-design 5: existing version check 400, duplicates 409"
+    },
+    {
+      "id": "NFR7.29",
+      "status": "OK",
+      "target": "scalability-design 1: named lock, 5s lock wait, in-process overlap guard, shutdown wait"
+    },
+    {
+      "id": "NFR7.30",
+      "status": "OK",
+      "target": "scalability-design 2: scannedPosition, batch size setting"
+    },
+    {
+      "id": "NFR7.31",
+      "status": "OK",
+      "target": "reliability-design 2: gap recheck, expiry by DB time, committed position in same commit"
+    },
+    {
+      "id": "NFR3.9",
+      "status": "OK",
+      "target": "reliability-design 1: one transaction per run, unique constraints"
+    },
+    {
+      "id": "NFR7.32",
+      "status": "OK",
+      "target": "reliability-design 1: per-event savepoint, UNEXPECTED_ERROR quarantine"
+    },
+    {
+      "id": "NFR7.33",
+      "status": "OK",
+      "target": "reliability-design 1: OperationalError rethrown, whole-run rollback"
+    },
+    {
+      "id": "NFR7.34",
+      "status": "OK",
+      "target": "reconciliation via observability-design 2 and performance-design 2 (KST grouping)"
+    },
+    {
+      "id": "NFR7.35",
+      "status": "OK",
+      "target": "reliability-design 4: stage_e2e with Java producer and pytest e2e"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "reliability-design 5: int amounts, SQL SUM on integer columns"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "reliability-design 5: no delete statements, source scan test"
+    },
+    {
+      "id": "NFR8.9",
+      "status": "OK",
+      "target": "logical-components 2: no change to existing service code; baseline kit compare"
+    },
+    {
+      "id": "NFR7.36",
+      "status": "OK",
+      "target": "observability-design 1: per-run INFO line"
+    },
+    {
+      "id": "NFR7.37",
+      "status": "OK",
+      "target": "observability-design 1: WARN attention and ERROR failed lines"
+    },
+    {
+      "id": "NFR7.38",
+      "status": "OK",
+      "target": "observability-design 2: reconciliation response fields"
+    }
+  ]
+}
