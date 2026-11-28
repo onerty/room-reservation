@@ -5,7 +5,7 @@
 > 근거 문서: `codekb/room-reservation-fork/code-quality-assessment.md`, `inception/requirements-analysis/requirements.md`, `inception/units-generation/unit-of-work.md`
 > 검증 키트: [`scripts/baseline/`](../../../../../../scripts/baseline/README.md) · 요약: 저장소 루트 `README.md`의 "기존 서비스 기능 검증 현황"
 
-**판정: 구현을 막는 선행 오류 없음.** 22개 검증 대상 중 PASS 10, FAIL 10, BLOCKED 1, NOT TESTED 1입니다(2026-11-29 #14 반영 후 23개 중 PASS 11: Redis 연결 설정 대상 추가). 정산의 원천 데이터와 직접 관련된 결함(예약·결제·취소)은 승인된 단위(U3·U4·U5·U6)에서 해결됩니다. 회원 인증 보안 결함, 숙소 객실 조회 오류, 객실 생성 배치 오류는 승인된 범위 밖이므로 별도 bugfix 후보로 분리합니다.
+**판정: 구현을 막는 선행 오류 없음.** 22개 검증 대상 중 PASS 10, FAIL 10, BLOCKED 1, NOT TESTED 1입니다(2026-11-29 #14 반영 후 23개 중 PASS 11: Redis 연결 설정 대상 추가. 같은 날 #15·#20·#17·#16·#21 반영 후 23개 중 PASS 16 · FAIL 5 · BLOCKED 1 · NOT TESTED 1). 정산의 원천 데이터와 직접 관련된 결함(예약·결제·취소)은 승인된 단위(U3·U4·U5·U6)에서 해결됩니다. 회원 인증 보안 결함, 숙소 객실 조회 오류, 객실 생성 배치 오류는 승인된 범위 밖이므로 별도 bugfix 후보로 분리합니다.
 
 ## 1. 검증 대상 식별
 
@@ -58,14 +58,14 @@ Controller와 Batch 코드(`@RestController`, `@*Mapping`, `JobBuilder`, `Applic
 | CU1 | 최신 약관 조회 | 200, 3건, 이용약관은 최신 버전 id | 200, 최신 버전 id 반환 | PASS |
 | CU2 | 닉네임 추천 | 200, 사전 조합 8개 | 200, 8개 | PASS |
 | CU3 | 인증번호 발송 | 200, Redis에 코드, TTL ≤ 300초 | 200, 저장됨, TTL 300초 | PASS |
-| CU3b | 인증번호 비노출 | 응답에 인증번호 없음 | **응답 메시지에 인증번호 포함** | FAIL |
+| CU3b | 인증번호 비노출 | 응답에 인증번호 없음 | **응답 메시지에 인증번호 포함** → 2026-11-29 #15([PR #34](https://github.com/onerty/room-reservation/pull/34)) 후 응답에 인증번호·전화번호 없음 | PASS |
 | CU4 | 인증번호 확인 | 틀린 코드 4xx, 맞는 코드 200, 키 삭제 | 401 / 200 / 삭제됨 | PASS |
 | CU5 | 회원가입 | 200, users 1행, 약관 동의 3행(마케팅 미동의) | 200, 저장됨 | PASS |
-| CU5b | 비밀번호 저장 형태 | 해시 저장 | **평문 저장** | FAIL |
+| CU5b | 비밀번호 저장 형태 | 해시 저장 | **평문 저장** → 2026-11-29 #16([PR #39](https://github.com/onerty/room-reservation/pull/39)) 후 BCrypt 해시 저장·비교 | PASS |
 | CU6 | 중복 가입 | 4xx | 409 | PASS |
 | CU7 | 필수 약관 미동의 가입 | 4xx | 400 | PASS |
 | CA1 | 로그인 | 틀린 비밀번호 4xx, 맞으면 200과 토큰 2개 | 401 / 200, 토큰 발급 | PASS |
-| CA1b | 로그인 응답 | 비밀번호 비노출 | **응답의 `user` 객체에 비밀번호 포함** | FAIL |
+| CA1b | 로그인 응답 | 비밀번호 비노출 | **응답의 `user` 객체에 비밀번호 포함** → 2026-11-29 #17([PR #38](https://github.com/onerty/room-reservation/pull/38)) 후 회원 요약(userId·userIdentifier·nickname·userType)만 반환 | PASS |
 | CA2 | 내 정보 | 토큰 있으면 200, 없으면 401/403 | 200 / **500** (인증 주체가 없을 때 처리 안 됨) | FAIL |
 | CA3 | 토큰 갱신 | 200, 새 access 토큰 | 200 (새 access 토큰이 `refreshToken` 필드에 담김) | PASS |
 | RD1 | 앱이 지정한 Redis 사용 (2026-11-29 추가) | `.env`·`BASELINE_REDIS_DB`가 지정한 Redis에 키 저장, `localhost:6379` DB 0에는 없음 | #14 수정 후 지정한 Redis·DB에 저장, DB 0에 없음 | PASS (신규) |
@@ -86,7 +86,7 @@ Controller와 Batch 코드(`@RestController`, `@*Mapping`, `JobBuilder`, `Applic
 |---|---|---|---|---|
 | RO1 | 숙소 검색(페이지) | 200, 1건, 최저가 50000 | 200, 1건, 50000 | PASS |
 | RO2 | 숙소 검색(스크롤) | 200, 1건 | 200, 1건 | PASS |
-| RO3 | 숙소의 예약 가능 객실 유형 | 200, 1건, 2박 100000 | **500 "eq(null) is not allowed"**. 요청 레코드 필드가 `AccommodationId`(대문자)라 경로 변수 `accommodationId`가 바인딩되지 않음 | FAIL |
+| RO3 | 숙소의 예약 가능 객실 유형 | 200, 1건, 2박 100000 | **500 "eq(null) is not allowed"**. 요청 레코드 필드가 `AccommodationId`(대문자)라 경로 변수 `accommodationId`가 바인딩되지 않음 → 2026-11-29 #20([PR #37](https://github.com/onerty/room-reservation/pull/37)) 후 200, 잘못된 조건은 400 | PASS |
 
 ### yeogi-customer: 예약·결제·취소
 
@@ -107,7 +107,7 @@ Controller와 Batch 코드(`@RestController`, `@*Mapping`, `JobBuilder`, `Applic
 | ID | 확인 내용 | 기대 | 실제 | 판정 |
 |---|---|---|---|---|
 | BA1 | `ReservationExpireJob` (앱 기동 시 1회) | COMPLETED, 대상 예약 CANCELED, 객실 해제, 재고 복구 | 일치 | PASS |
-| BA2 | `RoomGenerationJob2` | COMPLETED, 이후 날짜 객실 생성 | **FAILED** `IllegalStateException: stream has already been operated upon or closed`. 객실 마지막 날짜 변화 없음 | FAIL |
+| BA2 | `RoomGenerationJob2` | COMPLETED, 이후 날짜 객실 생성 | **FAILED** `IllegalStateException: stream has already been operated upon or closed`. 객실 마지막 날짜 변화 없음 → 2026-11-29 #21([PR #40](https://github.com/onerty/room-reservation/pull/40)) 후 COMPLETED, KST 기준 다음 달 객실 생성, 재실행 중복 없음 | PASS |
 | BA3 | `RoomQueryTestRunner` | - | `@Component`가 주석 처리되어 실행되지 않는 코드. 코드를 바꾸지 않고는 실행할 수 없음 | NOT TESTED |
 
 BA1 참고: 만료 배치는 앱을 띄울 때 한 번만 돌고 주기 실행이 없습니다(FR9.1). 이번 판정은 "한 번 실행했을 때의 처리"만 다룹니다. 주기 실행은 U6에서 구현합니다.
@@ -122,9 +122,10 @@ BA1 참고: 만료 배치는 앱을 띄울 때 한 번만 돌고 주기 실행�
 | 결제 취소 (미저장·환불 기록) | FAIL | U5 (#8) | FR1.1, FR2 |
 | 취소 뒤 재고 반환·재예약 | BLOCKED | U5 (#8) 완료 후 재검증 | FR1.1 |
 | 만료 배치 주기 실행 | (BA1 범위 밖) | U6 (#9) | FR9.1 |
-| 인증번호 응답 노출, 비밀번호 평문 저장, 로그인 응답 비밀번호 노출, 로그아웃 무효화 안 됨, 토큰 없는 /me 500 | FAIL | **별도 bugfix 후보 (범위 밖)** | 정산과 직접 관련 없음(제약 C4). 정산 구현을 막지 않음 |
-| 숙소의 예약 가능 객실 유형 조회 | FAIL | **별도 bugfix 후보 (범위 밖)** | 정산과 무관하고, 예약 API는 객실 유형 ID로 바로 호출할 수 있어 흐름을 막지 않음 |
-| 객실 생성 배치 | FAIL | **별도 bugfix 후보 (범위 밖)** | 테스트는 숙소 등록으로 객실을 만들 수 있어 구현을 막지 않음. 운영에서는 다음 달 말 이후 예약이 불가능해짐 |
+| 인증번호 응답 노출, 비밀번호 평문 저장, 로그인 응답 비밀번호 노출 | 해결 (CU3b·CU5b·CA1b PASS) | #15·#16·#17 머지(2026-11-29, PR #34·#39·#38) | 기준선 회귀 0건 |
+| 로그아웃 무효화 안 됨, 토큰 없는 /me 500 | FAIL | **별도 bugfix (#18·#19, 범위 밖)** | U3 머지 후 진행. 정산 구현을 막지 않음 |
+| 숙소의 예약 가능 객실 유형 조회 | 해결 (RO3 PASS) | #20 머지(2026-11-29, PR #37) | 기준선 회귀 0건 |
+| 객실 생성 배치 | 해결 (BA2 PASS) | #21 머지(2026-11-29, PR #40) | 기준선 회귀 0건. 실행 방식(주기 실행)은 U6에서 바꿈 |
 | 앱과 DB의 시각 기준 차이 (앱 KST, MySQL `NOW()` UTC) | 결정됨 | decisions ADR-015: 저장 UTC, 업무 날짜·기간 KST. U1에서 세션 UTC 설정, 각 Unit에 적용 | 2026-11-28 사람 결정 |
 | Redis 설정 무시 (`.env` 대신 `localhost:6379` 고정) | 해결 (RD1 PASS) | #14, [PR #32](https://github.com/onerty/room-reservation/pull/32) 머지(2026-11-29) | 기준선 회귀 0건. U3가 RS256 키 주입 방식을 정할 때 같은 `spring.*` 설정 방식을 참고 |
 
