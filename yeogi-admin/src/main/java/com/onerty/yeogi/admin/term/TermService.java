@@ -8,6 +8,7 @@ import com.onerty.yeogi.common.exception.YeogiException;
 import com.onerty.yeogi.common.term.Term;
 import jakarta.persistence.OptimisticLockException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -29,7 +30,12 @@ public class TermService {
                 .version(1)
                 .build();
 
-        return TermResponse.from(termRepository.save(term));
+        try {
+            return TermResponse.from(termRepository.save(term));
+        } catch (DataIntegrityViolationException e) {
+            // 같은 약관을 동시에 처음 등록하면 (title, version=1) 고유 제약(#72)이 한쪽을 막습니다.
+            throw new YeogiException(ErrorType.ALREADY_EXIST_TERM);
+        }
     }
 
     public TermResponse updateTermContent(UpdateTermRequest updateTermRequest) {
@@ -46,7 +52,8 @@ public class TermService {
 
         try {
             return TermResponse.from(termRepository.save(newTermVersion));
-        } catch (OptimisticLockException e) {
+        } catch (OptimisticLockException | DataIntegrityViolationException e) {
+            // 동시 수정: 두 요청이 같은 다음 버전을 계산하면 (title, version) 고유 제약(#72)이 나중 쪽을 막습니다.
             throw new YeogiException(ErrorType.TERM_CONFLICT);
         }
     }

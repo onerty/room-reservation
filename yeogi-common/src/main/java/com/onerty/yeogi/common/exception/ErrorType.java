@@ -44,6 +44,7 @@ public enum ErrorType {
     RESERVATION_USER_MISMATCH("r0007", HttpStatus.FORBIDDEN, "다른 회원의 예약은 만들 수 없습니다"),
     RESERVATION_INVALID_CONDITION("r0008", HttpStatus.BAD_REQUEST, "예약 조건이 올바르지 않습니다."),
     ROOM_CAPACITY_EXCEEDED("r0009", HttpStatus.BAD_REQUEST, "예약 인원이 객실 정원을 넘습니다."),
+    RESERVATION_PAST_CHECK_IN("r0010", HttpStatus.BAD_REQUEST, "지난 날짜는 체크인으로 예약할 수 없습니다."),
 
     RESERVATION_NOT_FOUND("r0001", HttpStatus.NOT_FOUND, "존재하지 않는 예약입니다."),
     RESERVATION_ALREADY_PAID("r0002", HttpStatus.CONFLICT, "이미 결제 처리된 예약입니다."),

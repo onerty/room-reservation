@@ -134,8 +134,8 @@ stage_spring() (
     "SELECT CONCAT_WS(':', version, type, success) FROM flyway_schema_history ORDER BY installed_rank")"
   existing_history="$(mysql_cli --batch --skip-column-names "$hibernate_schema" --execute \
     "SELECT CONCAT_WS(':', version, type, success) FROM flyway_schema_history ORDER BY installed_rank")"
-  if [[ $fresh_history != $'1:SQL:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1\n4:SQL:1\n5:SQL:1' ||
-        $existing_history != $'1:BASELINE:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1\n4:SQL:1\n5:SQL:1' ]]; then
+  if [[ $fresh_history != $'1:SQL:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1\n4:SQL:1\n5:SQL:1\n6:SQL:1' ||
+        $existing_history != $'1:BASELINE:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1\n4:SQL:1\n5:SQL:1\n6:SQL:1' ]]; then
     echo "Unexpected Flyway migration history" >&2
     exit 1
   fi
