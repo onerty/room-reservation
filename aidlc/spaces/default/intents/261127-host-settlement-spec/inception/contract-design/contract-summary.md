@@ -412,14 +412,21 @@ paths:
       parameters:
         - { name: targetMonth, in: query, schema: { type: string, example: "2026-10" } }
         - { name: status, in: query, schema: { $ref: '#/components/schemas/StatementStatus' } }
+        - { name: overdue, in: query, schema: { type: boolean }, description: 확정 기한 초과만 (U10 추가) }
       responses: { '200': { description: 목록 } }
+  /admin/statements/drafts:
+    post:
+      summary: 끝난 달의 초안 생성·재생성 (U10 추가 경로, ADMIN, FR14)
+      requestBody: { content: { application/json: { schema: { type: object, required: [targetMonth], properties: { targetMonth: { type: string, example: "2026-10" } } } } } }
+      responses: { '200': { description: 생성·갱신 결과 }, '400': { description: 끝나지 않은 달 또는 운영 시작 전 달 }, '409': { description: STATEMENT_JOBS_BUSY } }
   /admin/statements/{id}:
     get: { summary: 정산서 상세 (U10, ADMIN), responses: { '200': { description: 상세, content: { application/json: { schema: { $ref: '#/components/schemas/StatementDetail' } } } } } }
   /admin/statements/{id}/confirm:
     post:
       summary: 정산서 확정 (U10, ADMIN, FR17.1)
       parameters: [{ name: If-Match, in: header, required: true, schema: { type: string }, description: 정산서 version (낙관적 잠금) }]
-      responses: { '200': { description: 확정됨 }, '409': { description: 상태·버전 충돌 } }
+      requestBody: { required: false, content: { application/json: { schema: { type: object, properties: { overrideReason: { type: string, description: 관련 대사 경고가 있을 때 필수 (U10 추가) } } } } } }
+      responses: { '200': { description: 확정됨 }, '409': { description: 상태·버전 충돌, STATEMENT_STALE, RECONCILIATION_WARNING }, '503': { description: RECONCILIATION_UNAVAILABLE } }
   /admin/statements/{id}/payout-records:
     post:
       summary: 지급 완료·회수 완료 기록 (U10, ADMIN, FR19.2, FR19.5)
@@ -485,20 +492,37 @@ components:
               appliedRate: { type: string, example: "10.50" }
               commission: { $ref: '#/components/schemas/Money' }
               payoutAmount: { $ref: '#/components/schemas/Money' }
+              sourceTransactionId: { type: integer, description: U10 추가 }
+              appliedRateVersionId: { type: integer, description: U10 추가 }
+              refunds:
+                type: object
+                description: U10 추가. 초기 반영 합산 환불 내역
+                properties:
+                  backfilledRefundAmount: { $ref: '#/components/schemas/Money' }
+                  sourceRefunds: { type: array, items: { type: object, properties: { refundId: { type: integer }, amount: { $ref: '#/components/schemas/Money' }, canceledAt: { type: string, format: date-time } } } }
         adjustments:
           type: array
           items:
             type: object
             properties:
-              adjustmentType: { type: string, enum: [REFUND, DISPUTE, CARRYOVER] }
-              sourceType: { type: string }
+              adjustmentType: { type: string, enum: [REFUND, DISPUTE, CARRYOVER, LATE_TRANSACTION], description: LATE_TRANSACTION은 U10 추가 }
+              sourceType: { type: string, enum: [REFUND, TRANSACTION, DISPUTE] }
               sourceId: { type: string }
               amount: { $ref: '#/components/schemas/Money' }
               reason: { type: string }
+              sourceTransactionId: { type: integer, description: U10 추가 }
+              previousPayoutAmount: { $ref: '#/components/schemas/Money' }
+              recalculatedPayoutAmount: { $ref: '#/components/schemas/Money' }
+              originStatementId: { type: integer, description: U10 추가 }
+              createdAt: { type: string, format: date-time }
+              createdBy: { type: string }
         reconciliationWarnings:
           type: array
-          description: ADMIN 응답에만 포함 (1.1절)
+          description: ADMIN 응답에만 포함 (1.1절). U10에서 관련·전역 경고로 나눔
           items: { type: string }
+        overdue: { type: boolean, description: ADMIN 응답에만 포함 (U10 추가) }
+        statusHistory: { type: array, description: ADMIN 응답에만 포함 (U10 추가), items: { type: object } }
+        payoutRecord: { type: object, description: ADMIN 응답에만 포함 (U10 추가) }
     Error:
       type: object
       required: [code, message]
@@ -513,6 +537,20 @@ components:
 - 정산서를 바꾸는 요청(확정, 지급 기록)은 `If-Match`로 version을 받습니다. 버전이 다르면 409를 반환합니다(FR19.5, ADR-014).
 - 호스트가 자기 소유가 아닌 정산서를 조회하면 403이 아니라 404를 반환합니다. 정산서가 있는지 자체를 알리지 않기 위해서입니다.
 - 오류 응답은 `Error` 스키마를 따릅니다.
+- 응답 헤더 `ETag`에 정산서 version을 줍니다.
+
+**U10 오류 코드**(2026-11-29 U10 구현에서 추가, 4절의 추가 변경. 기준: `construction/u10-settlement-statement/functional-design/functional-spec.md` 2절)
+
+| 코드 | HTTP | 언제 |
+|---|---|---|
+| `VALIDATION_ERROR` | 400 | 형식 오류, `If-Match` 없음, 끝나지 않은 달·운영 시작 전 달 생성 요청 |
+| `NOT_FOUND` | 404 | 없음, 호스트에게 남의 것·초안 |
+| `STATEMENT_VERSION_CONFLICT` | 409 | `If-Match` version 불일치 |
+| `INVALID_STATUS` | 409 | 그 상태에서 할 수 없는 처리 |
+| `STATEMENT_STALE` | 409 | 초안이 최신이 아님(반영 안 된 거래·환불이 있음) |
+| `RECONCILIATION_WARNING` | 409 | 관련 대사 경고가 있는데 `overrideReason`이 없음. 본문에 경고 목록 |
+| `STATEMENT_JOBS_BUSY` | 409 | 초안 생성 요청 때 정산서 작업이 실행 중 |
+| `RECONCILIATION_UNAVAILABLE` | 503 | 확정 때 대사 결과를 읽지 못함 |
 
 ### C9. 정산 서비스 내부 모듈 인터페이스
 
