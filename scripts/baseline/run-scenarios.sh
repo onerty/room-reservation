@@ -65,6 +65,15 @@ call GET "$CUSTOMER/api/users/v1/phone/certification?phoneNumber=$PHONE"
 code=$(redis GET "$PHONE"); ttl=$(redis TTL "$PHONE")
 leak=$(printf '%s' "$RESP" | grep -c "$code")
 rec CU3 customer "휴대폰 인증번호 발송(Redis 저장)" "GET /api/users/v1/phone/certification" "$(v '[ "$HTTP" = 200 ] && [ -n "$code" ] && [ "$ttl" -gt 0 ] && [ "$ttl" -le 300 ]')" "200, Redis에 4자리 코드, TTL ≤ 300초 (실제 SMS 발송 없음)" "HTTP $HTTP, 코드 저장=$( [ -n "$code" ] && echo 예 || echo 아니오), TTL ${ttl}s"
+# 앱이 .env로 지정한 Redis(호스트·포트·DB)에 쓰는지: 지정 위치에 키가 있고, 예전 고정 주소(localhost:6379 DB 0)에는 없어야 함
+legacy=$(redis-cli -h 127.0.0.1 -p 6379 -n 0 EXISTS "$PHONE" 2>/dev/null)
+case "$APP_REDIS_HOST" in localhost|127.0.0.1) same_host=1 ;; *) same_host=0 ;; esac
+if [ "$same_host" = 1 ] && [ "$APP_REDIS_PORT" = 6379 ] && [ "$BASELINE_REDIS_DB" = 0 ]; then
+  rec RD1 customer "앱이 지정한 Redis 사용" "(설정) spring.data.redis.*" BLOCKED "지정 Redis(.env·BASELINE_REDIS_DB)에 키 저장, localhost:6379 DB 0에는 없음" "지정 위치가 localhost:6379 DB 0과 같아 구분할 수 없음"
+else
+  rec RD1 customer "앱이 지정한 Redis 사용" "(설정) spring.data.redis.*" "$(v '[ -n "$code" ] && [ "$legacy" != 1 ]')" "지정 Redis(.env·BASELINE_REDIS_DB)에 키 저장, localhost:6379 DB 0에는 없음" "지정 위치 DB ${BASELINE_REDIS_DB}에 키=$( [ -n "$code" ] && echo 있음 || echo 없음), localhost:6379 DB 0에 키=$( [ "$legacy" = 1 ] && echo 있음 || echo 없음)"
+fi
+[ "$legacy" = 1 ] && redis-cli -h 127.0.0.1 -p 6379 -n 0 DEL "$PHONE" >/dev/null 2>&1
 rec CU3b customer "인증번호를 응답에 노출하지 않음" "GET /api/users/v1/phone/certification" "$(v '[ "$leak" = 0 ]')" "응답 본문에 인증번호 없음" "응답에 인증번호 포함=$( [ "$leak" != 0 ] && echo 예 || echo 아니오)"
 call POST "$CUSTOMER/api/users/v1/phone/certification" "{\"phoneNumber\":\"$PHONE\",\"certificationNumber\":\"0000\"}"
 wrong=$HTTP

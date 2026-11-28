@@ -3,7 +3,7 @@
 #   bash scripts/baseline/compare.sh [이전 결과] [현재 결과]
 #   기본값: build/baseline/results.prev.tsv(run-scenarios.sh가 직전 결과를 옮겨 둔 파일), build/baseline/results.tsv
 # 다른 브랜치나 문서의 기준선과 비교하려면 그 results.tsv 경로를 첫 인자로 줍니다.
-# 종료 코드: 회귀(PASS→다른 판정)가 있으면 1, 없으면 0, 파일이 없으면 2.
+# 종료 코드: 회귀(PASS→다른 판정)가 있으면 1, 없으면 0, 파일이 없으면 2. 이전 결과에 없던 항목은 "신규", 사라진 항목은 "삭제"로 표시하고 회귀로 세지 않습니다.
 set -uo pipefail
 OUT="${BASELINE_OUT:-$(cd "$(dirname "$0")/../.." && pwd)/build/baseline}"
 PREV="${1:-$OUT/results.prev.tsv}"
@@ -21,10 +21,10 @@ awk -F'\t' '
     for (i = 1; i <= n; i++) {
       id = order[i]; p = (id in prev) ? prev[id] : "-"; c = (id in cur) ? cur[id] : "-"
       if (p == c) continue
-      if (p == "PASS") { kind = "회귀"; reg++ }
-      else if (c == "PASS") { kind = "개선"; fixed++ }
-      else if (p == "-") kind = "신규"
+      if (p == "-") kind = "신규"
       else if (c == "-") kind = "삭제"
+      else if (p == "PASS") { kind = "회귀"; reg++ }
+      else if (c == "PASS") { kind = "개선"; fixed++ }
       else kind = "변경"
       printf "[%s] %-6s %s → %s  %s\n", kind, id, p, c, feat[id]
       changed++
