@@ -17,6 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.security.SecureRandom;
 import java.util.Collections;
@@ -167,6 +168,10 @@ public class UserService {
     }
 
     public String sendCertification(String phoneNumber) {
+        // 전화번호가 없거나 공백뿐이면 빈 키로 저장하지 않고 400(a0002)입니다(#48).
+        if (!StringUtils.hasText(phoneNumber)) {
+            throw new YeogiException(ErrorType.SMS_AUTH_MISSING_REQUIRED_FIELD);
+        }
         // 추측하기 어려운 난수로 4자리 인증번호를 만듭니다(#47).
         String code = CertificationCode.generate(CERTIFICATION_RANDOM);
         redisTemplate.opsForValue().set(phoneNumber, code, 5, TimeUnit.MINUTES);
@@ -175,6 +180,11 @@ public class UserService {
     }
 
     public void verifyCertification(VerifyCertificationRequest request) {
+        // 본문·전화번호·인증번호가 없으면 400(a0002)입니다(#48).
+        if (request == null) {
+            throw new YeogiException(ErrorType.SMS_AUTH_MISSING_REQUIRED_FIELD);
+        }
+        request.check();
         String phoneNumber = request.phoneNumber();
         String certificationNumber = request.certificationNumber();
         String storedCode = redisTemplate.opsForValue().get(phoneNumber);
