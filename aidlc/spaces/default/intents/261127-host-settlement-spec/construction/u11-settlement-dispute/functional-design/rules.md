@@ -4,7 +4,7 @@
 > - `inception/requirements-analysis/requirements.md`(FR21.1~FR21.4, FR17.2, FR20.3, FR22.1, NFR3, NFR4, NFR6)
 > - `inception/domain-design/decisions.md`(지급 기록·이의 경합, 조정 원인 유일성)
 > - `inception/contract-design/contract-summary.md`(C7, C8, C9)
-> - U10 Functional Design(BR10 `add_adjustment`, 정산서 상태)
+> - U10 Functional Design(이의 조정 규칙 `add_adjustment`, 정산서 상태)
 >
 > 이 단계에서 사람에게 묻지 않았습니다. 정책은 요구사항과 계약으로 정해지고, 나머지는 바꾸기 쉬운 기본값이라 근거만 남깁니다(project.md Corrections). `rationale`에 "기본값"으로 적었습니다.
 
@@ -19,7 +19,7 @@ rules:
     logic: "토큰이 HOST가 아니면 403입니다. 정산서가 없거나, 귀속 호스트가 토큰의 호스트가 아니거나, 초안이면 404입니다(남의 정산서·초안의 존재를 드러내지 않음, U10 호스트 상세와 같음)."
     violation: 401, 403, 404
     source: FR21.1
-    rationale: FR21.1, FR20.3, U10 BR7.1.
+    rationale: FR21.1, FR20.3, U10 호스트 조회 규칙.
   - id: BR1.2
     statement: 확정 후 처리되지 않은 정산서(PAYOUT_PENDING, RECOVERY_PENDING, NO_ACTION_REQUIRED)에만 이의를 낼 수 있습니다.
     category: validation
@@ -93,7 +93,7 @@ rules:
     logic: "add_adjustment(statement_id, source_type='DISPUTE', source_id=이의 ID, amount, reason, actor)를 부릅니다. U10이 정산서 행을 잠그고 합계·상태를 다시 계산합니다(부호 기반 상태 전이, FR19.1). 이의에 조정 ID·금액·결정 필드를 채우고 이력을 남깁니다."
     violation: 해당 없음
     source: FR21.3
-    rationale: FR21.3, C9, U10 BR10.1. 조정의 실제 반영과 트랜잭션 규칙은 U10 소유입니다.
+    rationale: FR21.3, C9, U10 이의 조정 규칙. 조정의 실제 반영과 트랜잭션 규칙은 U10 소유입니다.
   - id: BR2.5
     statement: 승인 시점에 정산서가 이미 처리 완료(PAID·RECOVERED)이면 승인을 거부합니다.
     category: validation

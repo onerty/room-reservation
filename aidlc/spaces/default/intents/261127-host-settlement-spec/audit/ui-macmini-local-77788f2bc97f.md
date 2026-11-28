@@ -18368,3 +18368,37 @@
 **Duration ms**: 144
 
 ---
+
+## Review Requested
+**Timestamp**: 2026-11-28T23:55:05Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u11-settlement-dispute
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:e9c070013bd915f306d8652dc7b0691a5d9f3bea2b90bdbd68d05322d20a62ac
+**Request Id**: review:de740f14adb14064670128120e95f90e
+**Review File**: .aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.de740f14adb14064670128120e95f90e.review.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T23:55:21Z
+**Event**: SENSOR_FIRED
+**Fire id**: ab163799
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T23:55:21Z
+**Event**: SENSOR_PASSED
+**Fire id**: ab163799
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/traceability.json
+**Duration ms**: 85
+
+---
