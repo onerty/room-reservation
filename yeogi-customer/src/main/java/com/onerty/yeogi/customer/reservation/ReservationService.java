@@ -49,6 +49,7 @@ public class ReservationService {
             ErrorType.ACCOMMODATION_HOST_NOT_FOUND, "no_host",
             ErrorType.ROOM_STOCK_NOT_FOUND, "no_stock",
             ErrorType.USER_NOT_FOUND, "user_not_found",
+            ErrorType.ROOM_CAPACITY_EXCEEDED, "capacity_exceeded",
             ErrorType.LOCK_ACQUISITION_FAILED, "lock_timeout");
 
     private final ReservationRepository reservationRepository;
@@ -95,6 +96,10 @@ public class ReservationService {
         Accommodation accommodation = roomType.getAccommodation();
         if (accommodation == null || accommodation.getHost() == null) {
             throw new YeogiException(ErrorType.ACCOMMODATION_HOST_NOT_FOUND);
+        }
+        // 정원 확인(#68): 잠그지 않고 읽은 객실 유형으로 판단해, 정원을 넘는 요청은 재고 행을 잠그기 전에 거부합니다.
+        if (req.guestCount() > roomType.getCapacity()) {
+            throw new YeogiException(ErrorType.ROOM_CAPACITY_EXCEEDED);
         }
 
         List<LocalDate> nights = ReservationInventory.nights(req.checkIn(), req.checkOut());
