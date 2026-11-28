@@ -6808,3 +6808,200 @@
 **Tokens By Agent**: main=602/373.4k/112M/981.5k; aidlc-product-lead-agent=14/10.1k/327.7k/152.7k; aidlc-developer-agent=72/60.5k/5.5M/224.5k; aidlc-architecture-reviewer-agent=24/26.4k/583.8k/357.3k
 
 ---
+
+## Session Start
+**Timestamp**: 2026-11-28T07:05:48Z
+**Event**: SESSION_STARTED
+**Source**: clear
+**Session**: ecadd9cf-fbba-4ee8-894a-fe39cb37f9cd
+
+---
+
+## Scope Change
+**Timestamp**: 2026-11-28T07:06:29Z
+**Event**: SCOPE_CHANGED
+**Old Scope**: bugfix
+**New Scope**: feature
+**Stage Count Delta**: +14
+**Stages in Scope**: 23
+**Approval Gates**: 23
+**Depth**: Standard
+
+---
+
+## Stage Start
+**Timestamp**: 2026-11-28T07:06:29Z
+**Event**: STAGE_STARTED
+**Stage**: functional-design
+**Agent**: aidlc-architect-agent
+**Answer Mode**: file (reused from intent-capture)
+
+---
+
+## Stage Jump
+**Timestamp**: 2026-11-28T07:06:36Z
+**Event**: STAGE_JUMPED
+**Direction**: REDO
+**Source**: functional-design
+**Target**: functional-design
+**Scope**: feature
+**Details**: REDO jump from functional-design to functional-design (3.1). Scope: feature.
+**Source Baseline**: sha256:ad93f6e8b52207924f6c70bc509126b8086cbfb5c714da8b04dc5d970226e6d0
+**Git Name**: onerty
+
+---
+
+## Stage Start
+**Timestamp**: 2026-11-28T07:06:36Z
+**Event**: STAGE_STARTED
+**Stage**: functional-design
+**Agent**: aidlc-architect-agent
+**Answer Mode**: file (reused from intent-capture)
+**Source Baseline**: sha256:ad93f6e8b52207924f6c70bc509126b8086cbfb5c714da8b04dc5d970226e6d0
+
+---
+
+## Construction Policy Set
+**Timestamp**: 2026-11-28T07:07:28Z
+**Event**: CONSTRUCTION_POLICY_SET
+**Field**: Construction Iteration
+**Value**: unit-major
+**Previous Value**: unset
+**Construction Iteration**: unit-major
+**Construction Checkpoints**: unset
+**Person Reply**: scope를 feature로 변경 하고 구현단계 시작해줘
+**Message Id**: 4c7bb004
+
+---
+
+## Construction Policy Set
+**Timestamp**: 2026-11-28T07:07:32Z
+**Event**: CONSTRUCTION_POLICY_SET
+**Field**: Construction Checkpoints
+**Value**: enabled
+**Previous Value**: unset
+**Construction Iteration**: unit-major
+**Construction Checkpoints**: enabled
+**Person Reply**: scope를 feature로 변경 하고 구현단계 시작해줘
+**Message Id**: 4c7bb004
+
+---
+
+## Autonomy Mode Set
+**Timestamp**: 2026-11-28T07:08:31Z
+**Event**: AUTONOMY_MODE_SET
+**Mode**: gated
+
+---
+
+## Session End
+**Timestamp**: 2026-11-28T07:10:59Z
+**Event**: SESSION_ENDED
+**Reason**: prompt_input_exit
+**Session**: ecadd9cf-fbba-4ee8-894a-fe39cb37f9cd
+
+---
+
+## Session Resume
+**Timestamp**: 2026-11-28T07:11:43Z
+**Event**: SESSION_RESUMED
+**Source**: resume
+**Session**: ecadd9cf-fbba-4ee8-894a-fe39cb37f9cd
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T07:11:46Z
+**Event**: HUMAN_TURN
+**Session**: ecadd9cf-fbba-4ee8-894a-fe39cb37f9cd
+**Origin**: person
+**Source**: typed
+**Message Id**: 1a7f5246
+
+---
+
+## Workflow Parked
+**Timestamp**: 2026-11-28T07:11:58Z
+**Event**: WORKFLOW_PARKED
+**Stage**: functional-design
+**Person Reply**: <pasted_content id="f41e">\n현재 구현 단계 진행을 중단하고 워크플로우 상태의 정합성을 먼저 확인해 줘.\n\n1. U8의 Functional Design이 먼저 실행된 원인과 U1의 Functional Design이 생략된 원인을 확인해 줘.\n2. Functional Design의 생략 조건, Unit별 진행 상태, 전체 워크플로우 상태가 일치하는지 확인해 줘.\n3. Requirements Analysis 승인 이후 requirements.md와 traceability.json이 변경된 이유와 변경 내역, 이후 설계 및 승인 상태에 미치는 영향을 확인해 줘.\n4. bolt-plan에서 Functional Design 단계에 결정하기로 한 사항이 누락되지 않도록 확인해 줘.\n5. U1부터 의존성 순서에 따라 Unit별로 설계, 구현, 검증을 진행할 수 있도록 상태 복구 방안을 제시해 줘.\n\n기존 승인 명세 및 GitHub Issue는 임의로 변경하지 말고, 상태 초기화나 단계 재실행이 필요하다면 영향 범위와 근거를 먼저 보고해 줘.\n\n원인 확인 및 복구 방안 승인 전까지 구현을 진행하지 마.\n</pasted_content id="f41e">
+**Message Id**: 1a7f5246
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T07:18:00Z
+**Event**: HUMAN_TURN
+**Session**: ecadd9cf-fbba-4ee8-894a-fe39cb37f9cd
+**Origin**: person
+**Source**: typed
+**Message Id**: 6424fb27
+
+---
+
+## Error Logged
+**Timestamp**: 2026-11-28T07:19:45Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-utility
+**Command**: aidlc-utility recompose --skip market-research,feasibility,team-formation,rough-mockups,practices-discovery,user-stories,refined-mockups,deployment-pipeline,environment-provisioning,deployment-execution,observability-setup,incident-response,performance-validation,feedback-optimization --reason 승인된 bolt-plan 범위 유지: 기존에 생략 승인한 7단계 유지, 운영 국면 제외 (사람 승인 6424fb27)
+**Error**: Cannot recompose "market-research": it is behind the current stage ("functional-design"), and a plan change only reaches stages ahead. The workflow does not go back to it, so there is nothing to skip.
+
+---
+
+## Plan Recomposed
+**Timestamp**: 2026-11-28T07:19:52Z
+**Event**: RECOMPOSED
+**Scope**: feature
+**Stages skipped**: deployment-pipeline, environment-provisioning, deployment-execution, observability-setup, incident-response, performance-validation, feedback-optimization
+**Stages added**: none
+**Stages in Scope**: 26
+**Reason**: 운영 국면은 승인된 bolt-plan 범위 밖이라 이번 실행에서 제외 (사람 승인 6424fb27)
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T07:20:40Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/github-tracking.md
+**Context**: construction > github-tracking.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T07:21:12Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a76581dac79c3725d
+**Message**: 배정 5건 승인, ba58eb4는 U1 PR에 포함하고 재개해줘
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T07:22:08Z
+**Event**: HUMAN_TURN
+**Session**: ecadd9cf-fbba-4ee8-894a-fe39cb37f9cd
+**Origin**: person
+**Source**: typed
+**Message Id**: f8ad811f
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T07:22:29Z
+**Event**: HUMAN_TURN
+**Session**: ecadd9cf-fbba-4ee8-894a-fe39cb37f9cd
+**Origin**: person
+**Source**: typed
+**Message Id**: db1d05fc
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T07:23:34Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/github-tracking.md
+**Context**: construction > github-tracking.md
+
+---

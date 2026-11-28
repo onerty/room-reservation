@@ -5,28 +5,27 @@
 - **Project Description Source**: project-description.json
 - **Project Type**: Brownfield
 - **Project Type Source**: workspace scan
-- **Scope**: bugfix
-- **Plan**: settlement-spec-inception
+- **Scope**: feature
 - **Start Date**: 2026-11-27T11:06:26Z
 - **Question Id**: de202cca
 - **State Version**: 8
-- **Active Agent**: aidlc-delivery-agent
+- **Active Agent**: aidlc-architect-agent
 - **Worktree Path**:
 - **Bolt Refs**:
 - **Practices Affirmed Timestamp**:
 
 ## Scope Configuration
-- **Stages to Execute**: 0.1 (workspace-scaffold), 0.2 (workspace-detection), 0.3 (state-init), 1.1 (intent-capture), 1.4 (scope-definition), 1.7 (approval-handoff), 2.1 (reverse-engineering), 2.3 (requirements-analysis), 2.6 (domain-design), 2.7 (units-generation), 2.8 (contract-design), 2.9 (delivery-planning)
-- **Stages to Skip**: 1.2 (market-research), 1.3 (feasibility), 1.5 (team-formation), 1.6 (rough-mockups), 2.2 (practices-discovery), 2.4 (user-stories), 2.5 (refined-mockups), 3.1 (functional-design), 3.2 (nfr-requirements), 3.3 (nfr-design), 3.4 (infrastructure-design), 3.5 (code-generation), 3.6 (build-and-test), 3.7 (ci-pipeline), 4.1 (deployment-pipeline), 4.2 (environment-provisioning), 4.3 (deployment-execution), 4.4 (observability-setup), 4.5 (incident-response), 4.6 (performance-validation), 4.7 (feedback-optimization)
+- **Stages to Execute**: 0.1 (workspace-scaffold), 0.2 (workspace-detection), 0.3 (state-init), 1.1 (intent-capture), 1.2 (market-research), 1.3 (feasibility), 1.4 (scope-definition), 1.5 (team-formation), 1.6 (rough-mockups), 1.7 (approval-handoff), 2.1 (reverse-engineering), 2.2 (practices-discovery), 2.3 (requirements-analysis), 2.4 (user-stories), 2.5 (refined-mockups), 2.6 (domain-design), 2.7 (units-generation), 2.8 (contract-design), 2.9 (delivery-planning), 3.1 (functional-design), 3.2 (nfr-requirements), 3.3 (nfr-design), 3.4 (infrastructure-design), 3.5 (code-generation), 3.6 (build-and-test), 3.7 (ci-pipeline)
+- **Stages to Skip**: 4.1 (deployment-pipeline), 4.2 (environment-provisioning), 4.3 (deployment-execution), 4.4 (observability-setup), 4.5 (incident-response), 4.6 (performance-validation), 4.7 (feedback-optimization)
 - **Depth**: Standard
 - **Test Strategy**: Standard
 - **Review Override**: adversarial
-- **Guard Policy**: off (from scope bugfix)
-- **Sensors**: on (from scope bugfix)
+- **Guard Policy**: off (from scope feature)
+- **Sensors**: on (from scope feature)
 - **Learnings**: off (set by you)
 - **Summary Confirmation**: off (set by you)
-- **Plan Approval**: on (from scope bugfix)
-- **Collaborators**: off (from scope bugfix)
+- **Plan Approval**: on (from scope feature)
+- **Collaborators**: off (from scope feature)
 
 ## Workspace State
 - **Project Root**: .
@@ -35,12 +34,24 @@
 - **Build System**: gradle (build.gradle)
 
 ## Execution Plan Summary
-- **Total Stages**: 12
+- **Total Stages**: 26
 - **Completed**: 12
-- **In Progress**: none
+- **In Progress**: functional-design
 
 ## Runtime State
 - **Revision Count**: 3
+
+- **Skeleton Stance**: off
+
+- **Construction Iteration**: unit-major
+
+- **Construction Checkpoints**: enabled
+
+- **Parked**: 2026-11-28T07:11:58Z
+
+- **Parked At Stage**: functional-design
+
+- **Parked By**: person
 
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
@@ -48,7 +59,7 @@
 - **Initialization**: Verified
 - **Ideation**: Verified
 - **Inception**: Verified
-- **Construction**: Skipped
+- **Construction**: Active
 - **Operation**: Skipped
 
 ## Stage Progress
@@ -61,32 +72,32 @@
 
 ### IDEATION PHASE
 - [x] intent-capture — EXECUTE
-- [ ] market-research — SKIP
-- [ ] feasibility — SKIP
+- [ ] market-research — EXECUTE
+- [ ] feasibility — EXECUTE
 - [x] scope-definition — EXECUTE
-- [ ] team-formation — SKIP
-- [ ] rough-mockups — SKIP
+- [ ] team-formation — EXECUTE
+- [ ] rough-mockups — EXECUTE
 - [x] approval-handoff — EXECUTE
 
 ### INCEPTION PHASE
 - [x] reverse-engineering — EXECUTE
-- [ ] practices-discovery — SKIP
+- [ ] practices-discovery — EXECUTE
 - [x] requirements-analysis — EXECUTE
-- [ ] user-stories — SKIP
-- [ ] refined-mockups — SKIP
+- [ ] user-stories — EXECUTE
+- [ ] refined-mockups — EXECUTE
 - [x] domain-design — EXECUTE
 - [x] units-generation — EXECUTE
 - [x] contract-design — EXECUTE
 - [x] delivery-planning — EXECUTE
 
 ### CONSTRUCTION PHASE
-- [ ] functional-design — SKIP
-- [ ] nfr-requirements — SKIP
-- [ ] nfr-design — SKIP
-- [ ] infrastructure-design — SKIP
-- [ ] code-generation — SKIP
-- [ ] build-and-test — SKIP
-- [ ] ci-pipeline — SKIP
+- [-] functional-design — EXECUTE
+- [ ] nfr-requirements — EXECUTE
+- [ ] nfr-design — EXECUTE
+- [ ] infrastructure-design — EXECUTE
+- [ ] code-generation — EXECUTE
+- [ ] build-and-test — EXECUTE
+- [ ] ci-pipeline — EXECUTE
 
 ### OPERATION PHASE
 - [ ] deployment-pipeline — SKIP
@@ -98,13 +109,15 @@
 - [ ] feedback-optimization — SKIP
 
 ## Current Status
-- **Lifecycle Phase**: INCEPTION
-- **Current Stage**: delivery-planning
-- **Next Stage**: none
-- **Status**: Completed
-- **Last Updated**: 2026-11-28T06:13:40Z
+- **Lifecycle Phase**: CONSTRUCTION
+- **Current Stage**: functional-design
+- **Next Stage**: nfr-requirements
+- **Status**: Running
+- **Last Updated**: 2026-11-28T07:19:52Z
+
+- **Construction Autonomy Mode**: gated
 
 ## Session Resume Point
 - **Last Completed Stage**: delivery-planning
-- **Next Action**: Workflow complete
+- **Next Action**: Execute Functional Design
 - **Pending Artifacts**: none
