@@ -49,5 +49,7 @@
 
 ## 5. 기준선 (NFR8.20)
 
+- 첫 실행은 `ApplicationReadyEvent` 뒤에 시작하므로 `RoomGenerationJob2`(기동 러너)와 겹치지 않습니다(F-1). 검증 때 기준선 키트 `run-batch.sh`를 세 번 연속 돌려 BA1·BA2가 매번 PASS인지 확인합니다.
+
 - 기준선 키트 `run-batch.sh`는 기동 직후 `ReservationExpireJob]] completed` 로그와 COMPLETED 상태를 봅니다. 스케줄러의 첫 실행이 이것을 만듭니다.
 - 대상 예약은 생성·수정 시각을 함께 20분 당기므로 새 기준에서도 만료됩니다.

@@ -21,7 +21,11 @@
     "NFR7.68",
     "NFR8.19",
     "NFR8.20",
-    "NFR8.21"
+    "NFR8.21",
+    "NFR7.69",
+    "NFR7.70",
+    "NFR7.71",
+    "NFR5.6"
   ],
   "coverage": [
     {
@@ -123,6 +127,26 @@
       "id": "NFR8.21",
       "status": "OK",
       "target": "logical-components ReservationExpireScheduler, observability-design launch_failed"
+    },
+    {
+      "id": "NFR7.69",
+      "status": "OK",
+      "target": "observability-design 표 1행"
+    },
+    {
+      "id": "NFR7.70",
+      "status": "OK",
+      "target": "observability-design 표 2~4행"
+    },
+    {
+      "id": "NFR7.71",
+      "status": "OK",
+      "target": "observability-design 실행 기록"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "security-design 4절"
     }
   ]
 }

@@ -7,7 +7,7 @@
 | 영역 | 선택 | 근거 |
 |---|---|---|
 | 언어·프레임워크 | Java 17, Spring Boot 3.4.3, Spring Batch 5, Spring Data JPA(yeogi-batch) | 기존 서비스 |
-| 주기 실행 | `@EnableScheduling`(지금 batch에 없음)과 `@Scheduled`(고정 지연, 첫 실행 즉시)로 기존 `ReservationExpireJob`을 실행합니다. 설정 속성으로 켜고 끄며 주기를 바꿉니다(기본 5분, 시험은 짧게). 실행마다 고유한 작업 파라미터(실행 시각)를 줘 매번 새 작업 실행이 생깁니다. 기동 시 `CommandLineRunner`는 없앱니다 | FR9.1, ADR-010. 대안(외부 cron)은 배포 구성이 늘고 지금 배치 앱이 계속 떠 있으므로 쓰지 않음 |
+| 주기 실행 | 기동 러너가 끝난 뒤(`ApplicationReadyEvent`) `TaskScheduler.scheduleWithFixedDelay`(고정 지연, 첫 실행 즉시)로 기존 `ReservationExpireJob`을 실행합니다. `@Scheduled`는 기동 러너와 동시에 돌 수 있어 쓰지 않습니다(NFR 설계 리뷰 1차 F-1). 설정 속성으로 켜고 끄며 주기를 바꿉니다(기본 5분, 시험은 짧게). 실행마다 고유한 작업 파라미터(실행 시각)를 줘 매번 새 작업 실행이 생깁니다. 기동 시 `CommandLineRunner`는 없앱니다 | FR9.1, ADR-010. 대안(외부 cron)은 배포 구성이 늘고 지금 배치 앱이 계속 떠 있으므로 쓰지 않음 |
 | 건별 처리 | Tasklet 단계 하나에서 ID를 키셋으로 읽고, 건마다 `TransactionTemplate`(READ COMMITTED)으로 처리합니다. 건 하나를 만료하는 구성 요소는 yeogi-common에 둬 배치와 끝단 간 생산자(yeogi-customer 시험)가 같이 씁니다(U4 `ReservationLifecycle`과 같은 위치) | ADR-010(chunk 트랜잭션 거절), BR1.2, BR2.1. 대안(chunk + skip 정책)은 chunk 재시도·스킵 동작이 건별 경계와 어긋나므로 쓰지 않음 |
 | 잠금 | 예약 행 `SELECT … FOR UPDATE`(대기 3초) + 기존 `@Version` | BR2.1, U5와 같은 순서 |
 | 상태 전이·재고 | U4 `ReservationLifecycle.expireUnpaid`·`ReservationInventory` | FD 경계 |
