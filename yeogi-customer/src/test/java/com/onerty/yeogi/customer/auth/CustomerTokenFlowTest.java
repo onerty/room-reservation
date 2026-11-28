@@ -11,17 +11,21 @@ import com.onerty.yeogi.common.identity.token.TokenIssuer;
 import com.onerty.yeogi.common.identity.token.TokenType;
 import com.onerty.yeogi.common.user.User;
 import com.onerty.yeogi.customer.user.UserRepository;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -54,12 +58,23 @@ class CustomerTokenFlowTest {
     @Autowired
     private TokenIssuer issuer;
 
+    @Autowired
+    private StringRedisTemplate redis;
+
+    private final List<String> createdKeys = new ArrayList<>();
     private User user;
 
     @BeforeEach
     void createUser() {
         user = users.saveAndFlush(User.builder().userType(0).nickname("u" + UUID.randomUUID().toString().substring(0, 6))
                 .userIdentifier(UUID.randomUUID() + "@flow.test").userPassword(passwordEncoder.encode(PASSWORD)).build());
+    }
+
+    @AfterEach
+    void cleanRedis() {
+        if (!createdKeys.isEmpty()) {
+            redis.delete(createdKeys);
+        }
     }
 
     private JsonNode login() throws Exception {
@@ -128,6 +143,9 @@ class CustomerTokenFlowTest {
     @Test
     void logoutVerifiesAccessTokenAndBlacklistsIt() throws Exception {
         JsonNode data = login();
+        // 로그아웃이 만드는 Redis 키(접근 토큰 블랙리스트, 회원별 로그아웃 시각)는 이 시험이 지웁니다(#51).
+        createdKeys.add(data.get("accessToken").asText());
+        createdKeys.add(TokenRevocationStore.REFRESH_CUTOFF_PREFIX + user.getUserId());
         assertThat(mvc.perform(delete(TOKEN).header("Authorization", "Bearer " + data.get("accessToken").asText()))
                 .andReturn().getResponse().getStatus()).isEqualTo(200);
         assertThat(mvc.perform(delete(TOKEN).header("Authorization", "Bearer " + data.get("refreshToken").asText()))
