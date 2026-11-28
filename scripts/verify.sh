@@ -141,6 +141,7 @@ stage_spring() (
   fi
   echo "Fresh installation and existing database baseline produce equivalent schemas"
   ./gradlew test --rerun jacocoTestReport :yeogi-common:testKst --rerun
+  python3 scripts/coverage/test-results-summary.py
   bash scripts/coverage/test-diff-coverage.sh
   python3 scripts/coverage/diff-coverage.py --base "${COVERAGE_BASE:-origin/feature-try-ai-dlc}" --threshold 80
 )
