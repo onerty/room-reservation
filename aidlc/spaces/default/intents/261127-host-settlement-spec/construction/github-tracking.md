@@ -17,7 +17,7 @@
 | 1 | U1 u1-schema-migration | B1 | - (선행: #23) | [#1](https://github.com/onerty/room-reservation/issues/1) | `feature-1/u1-schema-migration-pr` | [#26](https://github.com/onerty/room-reservation/pull/26) | 머지됨 |
 | 2 | U8 u8-commission-policy | B2 | - | [#2](https://github.com/onerty/room-reservation/issues/2) | `feature-2/u8-commission-policy` | [#36](https://github.com/onerty/room-reservation/pull/36) | 머지됨 |
 | 3 | U2 u2-settlement-outbox | B1 | U1 (#1) | [#3](https://github.com/onerty/room-reservation/issues/3) | `feature-3/u2-settlement-outbox` | [#42](https://github.com/onerty/room-reservation/pull/42) | 머지됨 |
-| 4 | U3 u3-identity-access | B3 | U1 (#1) | [#4](https://github.com/onerty/room-reservation/issues/4) | `feature-4/u3-identity-access` | - | 구현 중 |
+| 4 | U3 u3-identity-access | B3 | U1 (#1) | [#4](https://github.com/onerty/room-reservation/issues/4) | `feature-4/u3-identity-access` | [#43](https://github.com/onerty/room-reservation/pull/43) | PR 열림 |
 | 5 | U4 u4-reservation-integrity | B3 | U1, U2 (#1, #3) | [#5](https://github.com/onerty/room-reservation/issues/5) | - | - | 이슈 생성 |
 | 6 | U9 u9-source-ingestion (워킹 스켈레톤 승인) | B2 | U2, U8 (#3, #2) | [#6](https://github.com/onerty/room-reservation/issues/6) | - | - | 이슈 생성 |
 | 7 | U10 u10-settlement-statement | B6 | U9 (#6) | [#7](https://github.com/onerty/room-reservation/issues/7) | - | - | 이슈 생성 |
@@ -123,3 +123,4 @@ bolt-plan이 Bolt에만 배정하고 단위를 정하지 않았던 5건(U9 끝�
 - 2026-11-29: U2 PR [#42](https://github.com/onerty/room-reservation/pull/42) 열림(`feature-3/u2-settlement-outbox` → `feature-try-ai-dlc`, 커밋 `2eb825b`). 머지는 Main의 병합 조건 확인 뒤 진행. 다음 단위는 머지 뒤 Main이 배정함.
 - 2026-11-29: Main이 U2 PR #42를 머지함(`3c63961`). U3(#4)를 `origin/feature-try-ai-dlc`(`3c63961`)에서 만든 `feature-4/u3-identity-access`에서 시작함(autonomous). Functional·NFR Requirements·NFR Design·Infrastructure Design 리뷰 READY(`3b35fd9`). 코드 생성 계획 사람 승인.
 - 2026-11-29: U3 구현·검증 완료. `VERIFY_DB_NAME=yeogi_verify_u3 ./scripts/verify.sh` 종료 코드 0: 스키마 비교 2건 통과, Flyway 이력 1·1.1·2·3·4, Java 테스트 82건 실패 0, 변경 Java 줄 커버리지 91.2%(361/396), Python 189건 통과(Java 토큰 교차 검증 3건 포함)·커버리지 97.18%. 기준선 키트(`BASELINE_PORT_OFFSET=10`, `BASELINE_REDIS_DB=1`) 28 PASS·7 FAIL, 회귀 0건(U3로 바뀐 항목 없음). 개인 키·시드 비밀번호는 환경 변수·`build/` 아래 로컬 파일로만 주입함. 재개 지점: U3 코드 리뷰.
+- 2026-11-29: U3 코드 리뷰 READY(Minor 4건, `u3-identity-access/code-generation/reviews/review-01.md`). 단위 확인은 autonomous 모드로 검증 후 자동 승인. PR [#43](https://github.com/onerty/room-reservation/pull/43) 열림(`feature-4/u3-identity-access` → `feature-try-ai-dlc`, 커밋 `922c1dc`). 머지는 Main의 병합 조건 확인 뒤 진행. 다음 단위는 머지 뒤 Main이 배정함.
