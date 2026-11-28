@@ -1,0 +1,29 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u8-commission-policy",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR2.1", "NFR5.1", "NFR6.1", "NFR6.7", "NFR6.8", "NFR6.2", "NFR6.3", "NFR3.7", "NFR6.4", "NFR6.5", "NFR6.6", "NFR1.3", "NFR3.1", "NFR3.2", "NFR3.3", "NFR3.6", "NFR5.2", "NFR8.1", "NFR3.4", "NFR3.5"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "cicd-pipeline 1절 10단계 pytest 성능 측정, monitoring-design 조회 시간 지표" },
+    { "id": "NFR1.2", "status": "OK", "target": "cicd-pipeline 1절 10단계 pytest 응답 시간 측정" },
+    { "id": "NFR1.3", "status": "N/A", "target": "코드 구조 요구사항으로 인프라 자원이 필요 없음 (단일 로컬 프로세스)" },
+    { "id": "NFR2.1", "status": "N/A", "target": "입력 변환 코드 요구사항으로 인프라 자원이 필요 없음" },
+    { "id": "NFR3.1", "status": "OK", "target": "infrastructure-specification Infrastructure Services의 settlement_lock 표와 InnoDB REPEATABLE READ, cicd-pipeline 1절 실제 MySQL 동시성 테스트" },
+    { "id": "NFR3.2", "status": "N/A", "target": "유일 제약 기반 코드 동작으로 별도 인프라 없음" },
+    { "id": "NFR3.3", "status": "N/A", "target": "트랜잭션 경계는 코드 설계(reliability-design 1절)로 별도 인프라 없음" },
+    { "id": "NFR3.4", "status": "N/A", "target": "오류 구분은 코드 설계로 별도 인프라 없음" },
+    { "id": "NFR3.5", "status": "OK", "target": "infrastructure-specification Deployment 실행 방식(alembic upgrade 후 기동), 환경 변수 표" },
+    { "id": "NFR3.6", "status": "OK", "target": "infrastructure-specification Infrastructure Services 세션 시간대 +00:00" },
+    { "id": "NFR3.7", "status": "OK", "target": "monitoring-design Logs & Tracing 요청 ID와 표준 출력 로그" },
+    { "id": "NFR5.1", "status": "OK", "target": "infrastructure-specification 계정과 권한(앱 계정 DELETE·DDL 없음)" },
+    { "id": "NFR5.2", "status": "OK", "target": "cicd-pipeline 1절 10단계 리비전 검사 테스트, 4절 downgrade는 개발용" },
+    { "id": "NFR6.1", "status": "N/A", "target": "인가 판정은 코드(security-design 1절)로 별도 인프라 없음" },
+    { "id": "NFR6.2", "status": "N/A", "target": "토큰 검증은 코드로 별도 인프라 없음" },
+    { "id": "NFR6.3", "status": "OK", "target": "infrastructure-specification 공개 키 디렉터리 SETTLEMENT_JWT_PUBLIC_KEYS_DIR, cicd-pipeline 1절 시험용 키 실행 중 생성" },
+    { "id": "NFR6.4", "status": "OK", "target": "infrastructure-specification 환경 변수 표와 .env.sample, cicd-pipeline 1절 6단계·2절 비밀값 추가 없음" },
+    { "id": "NFR6.5", "status": "OK", "target": "infrastructure-specification 계정과 권한 표, Shared Infrastructure 접근 경계" },
+    { "id": "NFR6.6", "status": "N/A", "target": "입력 검증은 코드로 별도 인프라 없음" },
+    { "id": "NFR6.7", "status": "N/A", "target": "오류 응답 형식은 코드로 별도 인프라 없음" },
+    { "id": "NFR6.8", "status": "OK", "target": "monitoring-design 인증 거부 건수 지표, Logs & Tracing" },
+    { "id": "NFR8.1", "status": "OK", "target": "cicd-pipeline 1절 stage_python 서브셸 분리, 3절 stage_spring 그대로·기준선 키트" }
+  ]
+}

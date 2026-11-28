@@ -1135,3 +1135,282 @@
 **Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
 
 ---
+
+## Unit Started
+**Timestamp**: 2026-11-28T12:03:27Z
+**Event**: UNIT_STARTED
+**Stage**: infrastructure-design
+**Unit**: u8-commission-policy
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:04:19Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/infrastructure-specification.md
+**Context**: construction > u8-commission-policy > infrastructure-design > infrastructure-specification.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:04:43Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/cicd-pipeline.md
+**Context**: construction > u8-commission-policy > infrastructure-design > cicd-pipeline.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T12:04:52Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/monitoring-design.md
+**Context**: construction > u8-commission-policy > infrastructure-design > monitoring-design.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:05:10Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/traceability.json
+**Context**: construction > u8-commission-policy > infrastructure-design > traceability.json
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:05:17Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3d14885e
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:05:18Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3d14885e
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 274
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:05:18Z
+**Event**: SENSOR_FIRED
+**Fire id**: 67a7c4f5
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:05:18Z
+**Event**: SENSOR_PASSED
+**Fire id**: 67a7c4f5
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/monitoring-design.md
+**Duration ms**: 284
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:05:19Z
+**Event**: SENSOR_FIRED
+**Fire id**: 564203b6
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:05:19Z
+**Event**: SENSOR_PASSED
+**Fire id**: 564203b6
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 293
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:05:19Z
+**Event**: SENSOR_FIRED
+**Fire id**: 820c09f5
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:05:19Z
+**Event**: SENSOR_PASSED
+**Fire id**: 820c09f5
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/traceability.json
+**Duration ms**: 302
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:05:20Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6e5ed869
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:05:20Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6e5ed869
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 290
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T12:05:20Z
+**Event**: SENSOR_FIRED
+**Fire id**: 60e6a58e
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T12:05:21Z
+**Event**: SENSOR_PASSED
+**Fire id**: 60e6a58e
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Unit**: u8-commission-policy
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u8-commission-policy/infrastructure-design/traceability.json
+**Duration ms**: 321
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T12:05:21Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: infrastructure-design
+**Unit**: u1-schema-migration
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:81d6357ad66083b89877c232d47cfa69d4efa40b019345082685f8fd527906e4
+**Current**: (review text not on this machine)
+**Details**: The written review for Infrastructure Design (unit u1-schema-migration) is not on this machine; using its recorded verdict.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T12:05:21Z
+**Event**: REVIEW_REQUESTED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u8-commission-policy
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:47924ea14a2ffca856336025769c7eeeba6921e27679581e1814ba47ba12f784
+**Request Id**: review:d49d1abf2adfbc2d046ac1990b06fd6c
+**Review File**: .aidlc-engine/reviews/infrastructure-design/units/u8-commission-policy/83f988de6f2d3d8c/1.d49d1abf2adfbc2d046ac1990b06fd6c.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:05:29Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T12:05:40Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T12:06:36Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/infrastructure-design/units/u8-commission-policy/83f988de6f2d3d8c/1.d49d1abf2adfbc2d046ac1990b06fd6c.review.md
+**Context**: .aidlc-engine > reviews > infrastructure-design > units > u8-commission-policy > 83f988de6f2d3d8c > 1.d49d1abf2adfbc2d046ac1990b06fd6c.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T12:06:45Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: af754e6abcf1ceb19
+**Review File Digest**: .aidlc-engine/reviews/infrastructure-design/units/u8-commission-policy/83f988de6f2d3d8c/1.d49d1abf2adfbc2d046ac1990b06fd6c.review.md=0c088ecd467dc75f5aff05bf58c3d912c3154988b3c9ac4dc87500cb88df999a
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T12:06:48Z
+**Event**: HOST_TURN
+**Session**: 175b0005-f8a1-4e88-9643-e5949d6b2bec
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T12:06:52Z
+**Event**: REVIEW_COMPLETED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u8-commission-policy
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:47924ea14a2ffca856336025769c7eeeba6921e27679581e1814ba47ba12f784
+**Artifact Fingerprint**: sha256:47924ea14a2ffca856336025769c7eeeba6921e27679581e1814ba47ba12f784
+**Request Id**: review:d49d1abf2adfbc2d046ac1990b06fd6c
+**Review Record**: .aidlc-engine/reviews/infrastructure-design/units/u8-commission-policy/83f988de6f2d3d8c/1.json
+**Review Record Digest**: sha256:527df3ca7bb53455adcc2280d1488e297ada211def4d163fb95369412e7c1a7d
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T12:06:56Z
+**Event**: UNIT_COMPLETED
+**Stage**: infrastructure-design
+**Unit**: u8-commission-policy
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
