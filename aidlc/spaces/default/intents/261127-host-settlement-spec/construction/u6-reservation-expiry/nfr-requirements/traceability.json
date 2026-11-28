@@ -1,0 +1,14 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u6-reservation-expiry",
+  "upstream_ids": [
+    "NFR8"
+  ],
+  "coverage": [
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR8.17, NFR8.18, NFR8.19, NFR8.20, NFR8.21"
+    }
+  ]
+}
