@@ -33,6 +33,7 @@
 - 정산 기능을 모두 마친 뒤 `dev`에 병합할지는 사람이 따로 정합니다.
 - 정산 범위 밖 기존 오류(bugfix 이슈 #13~#21)는 `feature-try-ai-dlc`에서 `bugfix-<이슈번호>/<이름>` 브랜치를 만들어 정산 Unit과 병렬로 진행하고, `feature-try-ai-dlc`로 PR을 엽니다. bugfix 브랜치에서는 정산 작업 기록(`aidlc/spaces/default/intents/261127-host-settlement-spec/`)을 바꾸지 않습니다. 정산 Unit과 겹치는 bugfix는 추적 이슈 #12의 병합 순서를 따릅니다. (사람이 지시, 2026-11-28)
 - 모든 PR(정산·bugfix)은 기준선 검증 키트(`scripts/baseline/`)를 실행해 결과를 본문에 붙입니다. 해당 이슈의 대상 항목이 FAIL에서 PASS로 바뀌었는지, 이전에 PASS였던 항목이 FAIL로 바뀌지 않았는지(회귀 0건) 확인하고, 바뀐 결과는 README의 "기존 서비스 기능 검증 현황"과 `verification/baseline-existing-features.md`에 반영합니다. (사람이 지시, 2026-11-28)
+- 구현 단계의 단위별 실행 단계, 설계 결정 배정, 진행 설정은 `construction/github-tracking.md`의 "구현 단계 실행 기준" 절을 따릅니다. 결정을 배정한 조건부 단계는 그 단위에서 건너뛰지 않습니다. `scripts/verify.sh`는 단위마다 자기 검증 단계를 추가하는 방식으로 넓힙니다. 문서·워크플로우 상태만 바꾸는 변경은 단위 브랜치와 분리해 `docs-<이슈번호>/<이름>` 브랜치의 문서 PR로 올립니다. (사람이 지시, 2026-11-28)
 - 여러 브랜치를 동시에 검증할 때는 격리 스키마, 앱 포트, Redis 키를 브랜치마다 분리합니다(#13). Redis 설정 bugfix(#14) 전에는 앱이 `localhost:6379`를 고정으로 쓰므로 동시 실행 시 테스트 키가 겹칠 수 있습니다.
 
 ## Walking Skeleton

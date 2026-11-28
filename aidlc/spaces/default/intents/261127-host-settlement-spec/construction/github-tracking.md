@@ -61,9 +61,15 @@
 | U11 | service | 실행 | 전체 | 전체 | 전체 | 이의 기록 스키마 (FD) |
 | U7 | service | 실행 | 전체 | 전체 | 전체 | 대상 조회 조건, 실행 단위 (FD). 운영 시작 월은 B7 실행 직전 사람이 결정 |
 
-모든 단위는 Code Generation을 거칩니다. Build and Test와 CI Pipeline은 도구가 전체 단위가 끝난 뒤 한 번 실행합니다. 그래서 단위별 검증(`./scripts/verify.sh`, 기준선 키트)은 project.md 규칙에 따라 각 단위의 Code Generation 뒤, PR을 열기 전에 합니다. 구현 단계 검증 명령을 물으면 `./scripts/verify.sh`로 답합니다.
+bolt-plan이 Bolt에만 배정하고 단위를 정하지 않았던 5건(U9 끝단 간 테스트 스키마, U8 Python 버전 고정, U1·U8 CI 반영, U1 `verify.sh` 생성, U1 MySQL 버전 확인)은 위 표대로 배정합니다(2026-11-28 사람 승인, 메시지 db1d05fc).
 
-- 2026-11-28: U1 브랜치 `feature-1/u1-schema-migration`을 `origin/feature-try-ai-dlc`(`0321fdd`) 기준으로 다시 만듦. U1과 무관한 기록 커밋 `ba58eb4`(이 파일의 ADR-015 이슈 반영 기록 한 줄)는 로컬 `feature-try-ai-dlc`에만 두고 분리함.
+### 단위별 검증과 승인
+
+- 모든 단위는 Code Generation을 거칩니다. Build and Test와 CI Pipeline은 도구가 전체 단위가 끝난 뒤 한 번 실행합니다. 그래서 단위별 검증(`./scripts/verify.sh`, 기준선 키트)은 project.md 규칙에 따라 각 단위의 Code Generation 뒤, PR을 열기 전에 합니다. 구현 단계 검증 명령을 물으면 `./scripts/verify.sh`로 답합니다.
+- `verify.sh`는 단위가 진행될수록 검증 범위를 넓힐 수 있게 만듭니다. U1에서 단계 1(Spring)만 있는 골격으로 만들고, 이후 단위는 기존 단계를 고치지 않고 자기 검증 단계를 추가합니다. 예: U8의 Python 단계, U9의 끝단 간 단계. 아직 만들지 않은 단위의 단계는 건너뛴다는 한 줄을 출력합니다. 만든 단위의 단계는 실행 환경이 없으면 실패합니다. 테스트를 건너뛰어 통과로 처리하지 않습니다(bolt-plan "검증 스크립트").
+- 단위마다 사람이 확인하고 승인합니다(Review each checkpoint). 앞 단위 PR이 머지되기 전에는 다음 단위를 시작하지 않습니다.
+
+- 2026-11-28: U1과 무관한 기록 커밋 `ba58eb4`(이 파일의 ADR-015 이슈 반영 기록 한 줄)와 이 실행 기준을 별도 문서 PR(`docs-12/construction-setup`)로 분리함. 문서 PR이 머지된 뒤 최신 `origin/feature-try-ai-dlc` 기준으로 U1 브랜치를 다시 만들고 U1 NFR Requirements부터 재개함.
 
 ## 기록
 
