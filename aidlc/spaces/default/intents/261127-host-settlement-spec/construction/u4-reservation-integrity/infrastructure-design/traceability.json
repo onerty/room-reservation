@@ -1,0 +1,26 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-reservation-integrity",
+  "upstream_ids": ["NFR8.3", "NFR8.4", "NFR8.8", "NFR7.16", "NFR7.10", "NFR7.15", "NFR7.11", "NFR7.14", "NFR7.12", "NFR7.13", "NFR7.18", "NFR7.17", "NFR7.19", "NFR7.22", "NFR8.5", "NFR8.7", "NFR7.20", "NFR7.21", "NFR8.6"],
+  "coverage": [
+    { "id": "NFR8.3", "status": "OK", "target": "monitoring-design.md: latency printed by integration test" },
+    { "id": "NFR8.4", "status": "OK", "target": "infrastructure-specification.md: MySQL session lock wait set and restored per create transaction, server config unchanged" },
+    { "id": "NFR8.8", "status": "OK", "target": "infrastructure-specification.md: MySQL row locks; deadlock handling is application code (nfr-design reliability-design 2)" },
+    { "id": "NFR7.16", "status": "OK", "target": "infrastructure-specification.md: READ COMMITTED for create transaction only, no schema index change" },
+    { "id": "NFR7.10", "status": "OK", "target": "cicd-pipeline.md 1: V5 adds snapshot columns only" },
+    { "id": "NFR7.15", "status": "OK", "target": "cicd-pipeline.md 5: security files untouched, merge latest integration branch before build and PR" },
+    { "id": "NFR7.11", "status": "OK", "target": "cicd-pipeline.md 4: concurrency test on real MySQL isolated schema" },
+    { "id": "NFR7.14", "status": "N/A", "target": "error mapping is application code; no infrastructure change" },
+    { "id": "NFR7.12", "status": "OK", "target": "infrastructure-specification.md: outbox table structure unchanged, payload defined in code" },
+    { "id": "NFR7.13", "status": "OK", "target": "monitoring-design.md Logs & Tracing: no user data in logs" },
+    { "id": "NFR7.18", "status": "OK", "target": "monitoring-design.md SLIs / SLOs: verification criteria" },
+    { "id": "NFR7.17", "status": "OK", "target": "infrastructure-specification.md: Redis not used for reservation creation" },
+    { "id": "NFR7.19", "status": "OK", "target": "infrastructure-specification.md: single MySQL transaction incl. outbox" },
+    { "id": "NFR7.22", "status": "N/A", "target": "transition logic is application code; no infrastructure change" },
+    { "id": "NFR8.5", "status": "OK", "target": "cicd-pipeline.md 4: characterization test run before change" },
+    { "id": "NFR8.7", "status": "OK", "target": "cicd-pipeline.md 1: baseline kit unchanged, RS1/RS4 keep passing" },
+    { "id": "NFR7.20", "status": "N/A", "target": "event count is application code; outbox table unchanged" },
+    { "id": "NFR7.21", "status": "N/A", "target": "transaction propagation is application code" },
+    { "id": "NFR8.6", "status": "OK", "target": "cicd-pipeline.md 4: RS2/RS3 reproduction before and after, baseline compare" }
+  ]
+}

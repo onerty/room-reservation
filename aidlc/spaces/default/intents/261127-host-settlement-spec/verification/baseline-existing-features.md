@@ -5,7 +5,7 @@
 > 근거 문서: `codekb/room-reservation-fork/code-quality-assessment.md`, `inception/requirements-analysis/requirements.md`, `inception/units-generation/unit-of-work.md`
 > 검증 키트: [`scripts/baseline/`](../../../../../../scripts/baseline/README.md) · 요약: 저장소 루트 `README.md`의 "기존 서비스 기능 검증 현황"
 
-**판정: 구현을 막는 선행 오류 없음.** 22개 검증 대상 중 PASS 10, FAIL 10, BLOCKED 1, NOT TESTED 1입니다(2026-11-29 #14 반영 후 23개 중 PASS 11: Redis 연결 설정 대상 추가. 같은 날 #15·#20·#17·#16·#21 반영 후 23개 중 PASS 16 · FAIL 5 · BLOCKED 1 · NOT TESTED 1. #18·#19 반영 후 PASS 18 · FAIL 3 · BLOCKED 1 · NOT TESTED 1). 정산의 원천 데이터와 직접 관련된 결함(예약·결제·취소)은 승인된 단위(U3·U4·U5·U6)에서 해결됩니다. 회원 인증 보안 결함, 숙소 객실 조회 오류, 객실 생성 배치 오류는 승인된 범위 밖이므로 별도 bugfix 후보로 분리합니다.
+**판정: 구현을 막는 선행 오류 없음.** 22개 검증 대상 중 PASS 10, FAIL 10, BLOCKED 1, NOT TESTED 1입니다(2026-11-29 #14 반영 후 23개 중 PASS 11: Redis 연결 설정 대상 추가. 같은 날 #15·#20·#17·#16·#21 반영 후 23개 중 PASS 16 · FAIL 5 · BLOCKED 1 · NOT TESTED 1. #18·#19 반영 후 PASS 18 · FAIL 3 · BLOCKED 1 · NOT TESTED 1. U4 반영 후 PASS 19 · FAIL 2 · BLOCKED 1 · NOT TESTED 1: 예약 생성 대상의 RS2·RS3 PASS). 정산의 원천 데이터와 직접 관련된 결함(예약·결제·취소)은 승인된 단위(U3·U4·U5·U6)에서 해결됩니다. 회원 인증 보안 결함, 숙소 객실 조회 오류, 객실 생성 배치 오류는 승인된 범위 밖이므로 별도 bugfix 후보로 분리합니다.
 
 ## 1. 검증 대상 식별
 
@@ -93,8 +93,8 @@ Controller와 Batch 코드(`@RestController`, `@*Mapping`, `JobBuilder`, `Applic
 | ID | 확인 내용 | 기대 | 실제 | 판정 |
 |---|---|---|---|---|
 | RS1 | 예약 생성(2박) | 200, PENDING, 객실 2개 연결, 재고 2→1 | 일치 | PASS |
-| RS2 | 동시 예약 3건(객실 2개) | 2건만 성공, 객실 2개 연결, 재고 0 | **3건 모두 성공, 객실 연결 1개, 재고 1** (차감 유실) | FAIL |
-| RS3 | 이어서 같은 날짜 예약 | 4xx(재고 없음) | **200**. 객실 2개에 예약 4건, 그중 2건은 객실 없음 | FAIL |
+| RS2 | 동시 예약 3건(객실 2개) | 2건만 성공, 객실 2개 연결, 재고 0 | 기준선: **3건 모두 성공, 객실 연결 1개, 재고 1** (차감 유실). U4 반영 후(2026-11-29): 예약 2건, 객실 연결 2개, 재고 0 | PASS |
+| RS3 | 이어서 같은 날짜 예약 | 4xx(재고 없음) | 기준선: **200**. 객실 2개에 예약 4건, 그중 2건은 객실 없음. U4 반영 후: 404, 예약 2건, 재고 0 | PASS |
 | RS4 | 없는 객실 유형 | 4xx | 404 | PASS |
 | PY1 | 결제(정확한 금액) | 200, 예약 RESERVED, 결제 COMPLETED | 일치 | PASS |
 | PY2 | 결제 취소 | 200, 예약·결제 CANCELED, 객실 해제, 재고 복구, 환불 기록 1건, 재취소 4xx | **200인데 DB 변화 없음**(RESERVED/COMPLETED, 객실 유지, 재고 그대로, 환불 기록 0건). **재취소도 200** | FAIL |
@@ -116,7 +116,7 @@ BA1 참고: 만료 배치는 앱을 띄울 때 한 번만 돌고 주기 실행�
 
 | 기능 | 판정 | 처리 | 근거 |
 |---|---|---|---|
-| 예약 생성 (동시성·매진) | FAIL | U4 (#5) | FR8.1, FR8.2 |
+| 예약 생성 (동시성·매진) | 해결 (RS2·RS3 PASS) | U4 (#5) | FR8.1, FR8.2. 기준선 회귀 0건. DB 트랜잭션과 재고 행 잠금으로 바꿈 |
 | 결제 (원자성·실패 결제·결제 시각) | FAIL | U5 (#8) | FR1.2, FR6.1, FR6.2 |
 | 결제·취소 요청자 확인 | FAIL | U3 (#4), U5 (#8) | FR7.1 |
 | 결제 취소 (미저장·환불 기록) | FAIL | U5 (#8) | FR1.1, FR2 |

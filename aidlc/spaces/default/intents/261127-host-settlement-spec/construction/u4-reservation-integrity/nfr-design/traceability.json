@@ -1,0 +1,28 @@
+{
+  "stage": "nfr-design",
+  "unit": "u4-reservation-integrity",
+  "upstream_ids": ["NFR8.3", "NFR8.4", "NFR8.8", "NFR7.10", "NFR7.11", "NFR7.12", "NFR7.13", "NFR7.14", "NFR7.15", "NFR7.16", "NFR7.17", "NFR7.18", "NFR7.19", "NFR7.20", "NFR7.21", "NFR7.22", "NFR7.23", "NFR7.24", "NFR8.5", "NFR8.6", "NFR8.7"],
+  "coverage": [
+    { "id": "NFR8.3", "status": "OK", "target": "performance-design 3: query budget, single measured run" },
+    { "id": "NFR8.4", "status": "OK", "target": "performance-design 1: SET SESSION innodb_lock_wait_timeout=3 at transaction start, DEFAULT in finally" },
+    { "id": "NFR8.8", "status": "OK", "target": "security-design 3 / reliability-design 2: PessimisticLockingFailureException -> 409 l0001, explicit flush, full rollback" },
+    { "id": "NFR7.10", "status": "OK", "target": "security-design 1: server-derived snapshot, updatable=false mapping, no request field" },
+    { "id": "NFR7.11", "status": "OK", "target": "security-design 2: stock row exclusive lock plus conditional UPDATE for stock and room" },
+    { "id": "NFR7.12", "status": "OK", "target": "security-design 4: fixed four-field payload record" },
+    { "id": "NFR7.13", "status": "OK", "target": "security-design 4 / observability-design 1: id and reason only" },
+    { "id": "NFR7.14", "status": "OK", "target": "security-design 3: error table with r0006 added" },
+    { "id": "NFR7.15", "status": "OK", "target": "security-design 5: security files unchanged, checked with git diff" },
+    { "id": "NFR7.16", "status": "OK", "target": "performance-design 2 / scalability-design: PK-scoped stock lock, READ COMMITTED, no room row locking reads" },
+    { "id": "NFR7.17", "status": "OK", "target": "scalability-design: DB row locks only, no Redis or in-memory lock" },
+    { "id": "NFR7.18", "status": "OK", "target": "scalability-design: serialized per stock row, rejected requests return 404 or 409" },
+    { "id": "NFR7.19", "status": "OK", "target": "reliability-design 1: single READ COMMITTED transaction incl. outbox insert" },
+    { "id": "NFR7.20", "status": "OK", "target": "reliability-design 1: one event per transition inside the transaction" },
+    { "id": "NFR7.21", "status": "OK", "target": "reliability-design 1: ReservationLifecycle propagation MANDATORY, transition check first" },
+    { "id": "NFR7.22", "status": "OK", "target": "reliability-design 3: state check before release, @Version for expiry/payment race" },
+    { "id": "NFR7.23", "status": "OK", "target": "observability-design 1: logger reservation.create, fixed formats" },
+    { "id": "NFR7.24", "status": "OK", "target": "observability-design 2: settlement_event history per reservation" },
+    { "id": "NFR8.5", "status": "OK", "target": "reliability-design 4: characterization tests first, unchanged code" },
+    { "id": "NFR8.6", "status": "OK", "target": "reliability-design 4: latch-based RS2/RS3 reproduction 10 runs, before and after" },
+    { "id": "NFR8.7", "status": "OK", "target": "reliability-design 4: characterization tests check response fields and status" }
+  ]
+}

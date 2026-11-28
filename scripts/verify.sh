@@ -126,14 +126,16 @@ stage_spring() (
     [[ -z $table || $table == \#* ]] && continue
     mysql_cli --execute "DROP TABLE \`$hibernate_schema\`.\`$table\`;"
   done < scripts/migration/post-baseline-entity-tables.txt
+  # U4: V1 표에 나중에 더한 열은 기존 DB에 없으므로, 되돌림 SQL을 기준 스키마에서만 실행합니다.
+  mysql_cli "$hibernate_schema" --execute "$(cat scripts/migration/post-baseline-entity-revert.sql)"
   DB_URL="$endpoint$hibernate_schema$query" ./gradlew :yeogi-migration:bootRun
   bash scripts/migration/compare-schema.sh --all-tables "$VERIFY_DB_NAME" "$hibernate_schema"
   fresh_history="$(mysql_cli --batch --skip-column-names "$VERIFY_DB_NAME" --execute \
     "SELECT CONCAT_WS(':', version, type, success) FROM flyway_schema_history ORDER BY installed_rank")"
   existing_history="$(mysql_cli --batch --skip-column-names "$hibernate_schema" --execute \
     "SELECT CONCAT_WS(':', version, type, success) FROM flyway_schema_history ORDER BY installed_rank")"
-  if [[ $fresh_history != $'1:SQL:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1\n4:SQL:1' ||
-        $existing_history != $'1:BASELINE:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1\n4:SQL:1' ]]; then
+  if [[ $fresh_history != $'1:SQL:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1\n4:SQL:1\n5:SQL:1' ||
+        $existing_history != $'1:BASELINE:1\n1.1:SQL:1\n2:SQL:1\n3:SQL:1\n4:SQL:1\n5:SQL:1' ]]; then
     echo "Unexpected Flyway migration history" >&2
     exit 1
   fi
