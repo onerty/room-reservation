@@ -46,6 +46,16 @@
 - 승인된 설계와 완료 단계를 불필요하게 반복 검토하지 않는다.
 - 기존 상태 문서를 활용하고 중복된 인수인계 문서를 만들지 않는다.
 
+다중 에이전트 운영(사람이 지시, 2026-11-29)
+
+- Herdr에서 세 세션을 씁니다. Main(저장소 루트, `feature-try-ai-dlc`)은 오케스트레이터로 작업을 배정하고 확인하며, 정산 Unit을 직접 구현하거나 정산 기록의 AI-DLC 단계를 진행하지 않습니다. Feature(`build/worktrees/feature`)는 정산 Unit을 AI-DLC 절차로 진행하고, Bugfix(`build/worktrees/bugfix`)는 범위 밖 bugfix와 회귀 테스트를 맡습니다.
+- Main은 `hc send --if idle <터미널> "<지시>"`로 작업을 보냅니다. 지시에는 범위, 선행 조건, 완료 조건, 검증 방법, 검증 격리 값을 넣습니다. 일하고 있는 Worker에게는 지시를 보내지 않습니다. 터미널 번호는 이 PC에서만 의미가 있으므로 세션마다 `hc ls`로 다시 확인합니다.
+- Worker는 PR을 열었을 때, 사람의 승인을 기다릴 때, 차단되거나 오류가 났을 때 `hc send <Main 터미널> "[Feature|Bugfix] ..."`로 보고합니다. Main은 짧은 주기로 조회하지 않고 이 보고와 `hc wait`로 완료를 확인합니다.
+- Main은 보고를 실제 PR, 브랜치, 검증 결과와 대조합니다. 단계 승인과 PR 머지는 사람이 합니다(앞의 규칙 유지). 머지를 확인한 뒤에만 선행 조건이 풀린 다음 작업을 배정합니다.
+- 대기열, Worker 배정, 차단 상태는 추적 이슈 #12의 "작업자 배정 현황" 댓글(`<!-- orchestration-board -->`) 하나에 Main이 갱신합니다. Unit·PR 진행은 지금처럼 각 단위 브랜치의 `construction/github-tracking.md`에 남깁니다.
+- 동시에 검증할 때는 Worker마다 `VERIFY_DB_NAME`, `BASELINE_PORT_OFFSET`, `BASELINE_REDIS_DB`를 다르게 줍니다(Feature: `yeogi_verify_u<n>`, 10, 0 / Bugfix: `yeogi_verify_b<n>`, 20, 2).
+- bugfix PR이 바꾼 기준선 결과 중 정산 기록 안의 `verification/baseline-existing-features.md` 반영은, 머지 뒤 Main이 `docs-12/...` 문서 PR로 합니다.
+
 ## Walking Skeleton
 
 <!-- Project-specific specialisation. Example: -->
