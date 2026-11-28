@@ -8511,3 +8511,12 @@
 **Context**: construction > u4-reservation-integrity > code-generation > code-summary.md
 
 ---
+
+## Workflow Parked
+**Timestamp**: 2026-11-28T18:22:46Z
+**Event**: WORKFLOW_PARKED
+**Stage**: functional-design
+**Person Reply**: 1
+**Message Id**: e95413b8
+
+---

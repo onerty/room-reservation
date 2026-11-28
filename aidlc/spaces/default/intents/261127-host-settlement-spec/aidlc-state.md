@@ -136,6 +136,12 @@
 
 
 
+- **Parked**: 2026-11-28T18:22:46Z
+
+- **Parked At Stage**: functional-design
+
+- **Parked By**: person
+
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
 
@@ -196,7 +202,7 @@
 - **Current Stage**: functional-design
 - **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-11-28T18:14:01Z
+- **Last Updated**: 2026-11-28T18:22:46Z
 
 - **Construction Autonomy Mode**: autonomous
 
