@@ -15494,3 +15494,239 @@
 **Duration ms**: 73
 
 ---
+
+## Review Requested
+**Timestamp**: 2026-11-28T22:49:33Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u6-reservation-expiry
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:80ab0e0274674e384164cc208015f3aa04ae83eec3b0ee51ecd2ed1b947854bc
+**Request Id**: review:ec778a0571f2894f538d6b5d636db2c4
+**Review File**: .aidlc-engine/reviews/functional-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.ec778a0571f2894f538d6b5d636db2c4.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T22:49:51Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:50:03Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a0fe1164549778a78
+**Message**: 계속 진행해 주세요
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:50:10Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ad783ee1081cc3281
+**Message**: 리뷰 결과 나오면 계속 진행해 주세요
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T22:50:13Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: . (unit u6-reservation-expiry)
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:50:14Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a36b19e60c443a735
+**Message**: 리뷰 끝나면 이어서 진행해 주세요
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:50:23Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a6a38515df7f18fe1
+**Message**: 계속 진행해 주세요
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T22:50:25Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: . (unit u6-reservation-expiry)
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:50:29Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a8feba5e05a828374
+**Message**: 리뷰 끝나면 계속 진행해 주세요
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:50:34Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a3e980dd60def6012
+**Message**: 계속 진행해 주세요
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:50:44Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a2c40917a65fb0a52
+**Message**: 리뷰 끝나면 계속 진행해 주세요
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:50:50Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a2613fad05799240e
+**Message**: 리뷰 끝나면 이어서 진행해 주세요
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T22:51:27Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/functional-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.ec778a0571f2894f538d6b5d636db2c4.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u6-reservation-expiry > 1de8f7fd3c65264b > 1.ec778a0571f2894f538d6b5d636db2c4.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:51:41Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:51:41Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: af14463f73fd187fb
+**Review File Digest**: .aidlc-engine/reviews/functional-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.ec778a0571f2894f538d6b5d636db2c4.review.md=92bc709b57269f0f97ae817ae3889b90b2980c15b305d97922cc0e5462592b85
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T22:51:49Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u6-reservation-expiry
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:80ab0e0274674e384164cc208015f3aa04ae83eec3b0ee51ecd2ed1b947854bc
+**Artifact Fingerprint**: sha256:80ab0e0274674e384164cc208015f3aa04ae83eec3b0ee51ecd2ed1b947854bc
+**Request Id**: review:ec778a0571f2894f538d6b5d636db2c4
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u6-reservation-expiry/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:f387739e715f536b56a61118ed0cdecea79a6b254900d2479de8b1a1ec752f4a
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T22:51:50Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:52:19Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7a36d334
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:52:19Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7a36d334
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/traceability.json
+**Duration ms**: 81
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:52:19Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1e85d850
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:52:19Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1e85d850
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:52:20Z
+**Event**: SENSOR_FIRED
+**Fire id**: 837d7718
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:52:20Z
+**Event**: SENSOR_PASSED
+**Fire id**: 837d7718
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/rules.md
+**Duration ms**: 74
+
+---

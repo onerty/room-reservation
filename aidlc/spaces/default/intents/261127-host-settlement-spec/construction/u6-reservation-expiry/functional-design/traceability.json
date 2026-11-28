@@ -6,7 +6,9 @@
     "FR4.1",
     "FR9.1",
     "FR9.2",
-    "FR9.3"
+    "FR9.3",
+    "FR14.4",
+    "NFR8"
   ],
   "coverage": [
     {
@@ -33,6 +35,16 @@
       "id": "FR9.3",
       "status": "OK",
       "target": "BR2.1, BR2.5"
+    },
+    {
+      "id": "FR14.4",
+      "status": "OK",
+      "target": "BR2.3, BR2.4, BR3.1"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "BR4.1"
     }
   ],
   "reverse": [
@@ -40,11 +52,6 @@
       "id": "BR2.3",
       "status": "N/A",
       "target": "FR14.4(정산 대상 제외)에 따른 이전 데이터 보호, 기본값"
-    },
-    {
-      "id": "BR4.1",
-      "status": "N/A",
-      "target": "NFR8 회귀 안전망(비기능)"
     }
   ]
 }
