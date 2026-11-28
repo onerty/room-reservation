@@ -17,6 +17,7 @@
   - 조정의 실제 반영 규칙(U10)
   - 호스트용 이의 조회 API(계약에 없음, 승인 결과는 호스트 정산서 상세의 조정 항목으로 보임, FR20.2)
   - 기존 서비스(Spring) 변경
+  - 호스트가 자기 이의의 결과(특히 반려 사유)를 보는 API. 계약 C8에 없고 FR21.4는 기록 요건이라 범위 밖입니다. 승인 결과는 정산서 상세의 조정으로 보이고, 반려 결과 조회는 알려진 한계로 둡니다.
 
 ## 2. API (계약 C7·C8, 경로 `/api/v1`)
 
@@ -35,7 +36,7 @@
 
 1. 토큰을 확인합니다. HOST가 아니면 403입니다.
 2. 본문을 검사합니다(1~2,000자, 공백만 아님). 어기면 400입니다.
-3. 트랜잭션(READ COMMITTED)을 시작하고 정산서 행을 잠가 읽습니다. 없거나, 남의 것이거나, 초안이면 404입니다.
+3. 트랜잭션을 시작하고 정산서 행을 잠가 읽습니다. 없거나, 남의 것이거나, 초안이면 404입니다. 세션은 U10의 정산서 세션 팩토리(`app.state.statement_session_factory`, READ COMMITTED)로 열고 `session.begin()` 안에서 처리합니다. 기본 요청 세션은 READ COMMITTED가 아니므로 쓰지 않습니다.
 4. PAID·RECOVERED이면 409 `DISPUTE_NOT_ALLOWED`입니다.
 5. 같은 정산서에 SUBMITTED 이의가 있으면 409 `DISPUTE_ALREADY_OPEN`입니다.
 6. SUBMITTED 이의와 접수 이력(HOST, 호스트 ID)을 저장하고 커밋합니다. 201입니다.
@@ -44,7 +45,7 @@
 
 1. 토큰을 확인합니다. ADMIN이 아니면 403입니다.
 2. 본문을 검사합니다(decision, reason, APPROVE면 0이 아닌 금액, REJECT면 금액 없음). 어기면 400입니다.
-3. 트랜잭션(READ COMMITTED)을 시작하고 이의 행을 잠가 읽습니다. 없으면 404, SUBMITTED가 아니면 409 `DISPUTE_ALREADY_DECIDED`입니다.
+3. 같은 정산서 세션 팩토리로 트랜잭션을 시작하고, 이의 행을 잠가 읽습니다(그 트랜잭션의 첫 SQL). 없으면 404, SUBMITTED가 아니면 409 `DISPUTE_ALREADY_DECIDED`입니다.
 4. APPROVE이면 다음을 합니다.
    - U10 `add_adjustment(statement, DISPUTE, 이의 ID, 금액, 사유, 관리자)`를 부릅니다. 정산서 행을 잠그고, 조정을 붙이고, 합계·상태를 다시 계산합니다.
    - 처리 완료이면 409 `STATEMENT_ALREADY_PROCESSED`이고 전부 되돌립니다.

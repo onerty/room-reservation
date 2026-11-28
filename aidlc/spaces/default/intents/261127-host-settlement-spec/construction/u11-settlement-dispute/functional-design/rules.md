@@ -34,7 +34,7 @@ rules:
     category: validation
     applies_to: 요청 본문 content
     trigger: 이의 제기 요청
-    logic: "앞뒤 공백을 뺀 길이가 0이면 400, 2,000자를 넘으면 400입니다. 저장은 받은 그대로 합니다."
+    logic: "앞뒤 공백을 뺀 길이가 0이면 400입니다. 받은 원문의 길이(문자 수)가 2,000자를 넘으면 400입니다. 저장은 받은 원문 그대로 하므로 열 길이(2,000자)를 넘지 않습니다."
     violation: 400
     source: FR21.1
     rationale: 계약 C8 maxLength 2000. 기본값.
@@ -99,7 +99,7 @@ rules:
     category: validation
     applies_to: 승인
     trigger: APPROVE
-    logic: "U10 add_adjustment가 StatementAlreadyProcessed를 내면 409 STATEMENT_ALREADY_PROCESSED이고 전부 되돌립니다. 이의는 SUBMITTED로 남고, 관리자는 반려할 수 있습니다."
+    logic: "U10 add_adjustment가 StatementAlreadyProcessed를 내면 409 STATEMENT_ALREADY_PROCESSED이고 전부 되돌립니다. 이의는 SUBMITTED로 남고, 관리자는 반려할 수 있습니다. add_adjustment가 내는 그 밖의 오류(정산서 없음, 확정 전 상태)는 U10 오류 코드와 상태 그대로 돌려주고 전부 되돌립니다. 이의를 낼 때 확정 후 상태만 받으므로 정상 흐름에서는 나오지 않습니다."
     violation: 409 STATEMENT_ALREADY_PROCESSED
     source: FR21.1
     rationale: FR21.1 "이의 승인 시점에 이미 처리가 끝났다면 승인도 거부", 계약 C7 409. 이의를 자동 반려하지 않는 것은 반려 사유를 사람이 남기게 하려는 기본값입니다.
@@ -128,7 +128,7 @@ rules:
     category: constraint
     applies_to: 정합성 점검
     trigger: 점검 실행
-    logic: "APPROVED 이의마다 원인이 (DISPUTE, 이의 ID)인 조정이 정확히 하나 있고 금액이 같습니다. DISPUTE 조정마다 APPROVED 이의가 있습니다. 어긋나면 점검 결과에 남깁니다."
+    logic: "APPROVED 이의마다 원인이 (DISPUTE, 이의 ID)인 조정이 정확히 하나 있고, 금액과 정산서 ID가 이의와 같습니다. DISPUTE 조정마다 APPROVED 이의가 있습니다. 어긋나면 점검 결과에 남깁니다. 이 점검은 U10 정합성 점검과 함께 실행됩니다(모든 정산 DB 시험 끝의 자동 점검과 반영 작업 끝)."
     violation: 점검 실패
     source: NFR4
     rationale: U10 정합성 점검(NFR4)에 이의 쪽 불변식을 더합니다.
