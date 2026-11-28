@@ -5,7 +5,7 @@
 > 근거 문서: `codekb/room-reservation-fork/code-quality-assessment.md`, `inception/requirements-analysis/requirements.md`, `inception/units-generation/unit-of-work.md`
 > 검증 키트: [`scripts/baseline/`](../../../../../../scripts/baseline/README.md) · 요약: 저장소 루트 `README.md`의 "기존 서비스 기능 검증 현황"
 
-**판정: 구현을 막는 선행 오류 없음.** 22개 검증 대상 중 PASS 10, FAIL 10, BLOCKED 1, NOT TESTED 1입니다(2026-11-29 #14 반영 후 23개 중 PASS 11: Redis 연결 설정 대상 추가. 같은 날 #15·#20·#17·#16·#21 반영 후 23개 중 PASS 16 · FAIL 5 · BLOCKED 1 · NOT TESTED 1). 정산의 원천 데이터와 직접 관련된 결함(예약·결제·취소)은 승인된 단위(U3·U4·U5·U6)에서 해결됩니다. 회원 인증 보안 결함, 숙소 객실 조회 오류, 객실 생성 배치 오류는 승인된 범위 밖이므로 별도 bugfix 후보로 분리합니다.
+**판정: 구현을 막는 선행 오류 없음.** 22개 검증 대상 중 PASS 10, FAIL 10, BLOCKED 1, NOT TESTED 1입니다(2026-11-29 #14 반영 후 23개 중 PASS 11: Redis 연결 설정 대상 추가. 같은 날 #15·#20·#17·#16·#21 반영 후 23개 중 PASS 16 · FAIL 5 · BLOCKED 1 · NOT TESTED 1. #18·#19 반영 후 PASS 18 · FAIL 3 · BLOCKED 1 · NOT TESTED 1). 정산의 원천 데이터와 직접 관련된 결함(예약·결제·취소)은 승인된 단위(U3·U4·U5·U6)에서 해결됩니다. 회원 인증 보안 결함, 숙소 객실 조회 오류, 객실 생성 배치 오류는 승인된 범위 밖이므로 별도 bugfix 후보로 분리합니다.
 
 ## 1. 검증 대상 식별
 
@@ -66,10 +66,10 @@ Controller와 Batch 코드(`@RestController`, `@*Mapping`, `JobBuilder`, `Applic
 | CU7 | 필수 약관 미동의 가입 | 4xx | 400 | PASS |
 | CA1 | 로그인 | 틀린 비밀번호 4xx, 맞으면 200과 토큰 2개 | 401 / 200, 토큰 발급 | PASS |
 | CA1b | 로그인 응답 | 비밀번호 비노출 | **응답의 `user` 객체에 비밀번호 포함** → 2026-11-29 #17([PR #38](https://github.com/onerty/room-reservation/pull/38)) 후 회원 요약(userId·userIdentifier·nickname·userType)만 반환 | PASS |
-| CA2 | 내 정보 | 토큰 있으면 200, 없으면 401/403 | 200 / **500** (인증 주체가 없을 때 처리 안 됨) | FAIL |
+| CA2 | 내 정보 | 토큰 있으면 200, 없으면 401/403 | 200 / **500** (인증 주체가 없을 때 처리 안 됨) → 2026-11-29 #19([PR #45](https://github.com/onerty/room-reservation/pull/45)) 후 토큰 없으면 401 | PASS |
 | CA3 | 토큰 갱신 | 200, 새 access 토큰 | 200 (새 access 토큰이 `refreshToken` 필드에 담김) | PASS |
 | RD1 | 앱이 지정한 Redis 사용 (2026-11-29 추가) | `.env`·`BASELINE_REDIS_DB`가 지정한 Redis에 키 저장, `localhost:6379` DB 0에는 없음 | #14 수정 후 지정한 Redis·DB에 저장, DB 0에 없음 | PASS (신규) |
-| CA4 | 로그아웃 | 200, 블랙리스트 등록, 이후 그 토큰과 refresh 토큰 거부 | 200, 등록됨, **로그아웃한 토큰으로 /me 200, refresh 갱신 200** (블랙리스트를 아무도 확인하지 않음) | FAIL |
+| CA4 | 로그아웃 | 200, 블랙리스트 등록, 이후 그 토큰과 refresh 토큰 거부 | 200, 등록됨, **로그아웃한 토큰으로 /me 200, refresh 갱신 200** (블랙리스트를 아무도 확인하지 않음) → 2026-11-29 #18([PR #44](https://github.com/onerty/room-reservation/pull/44)) 후 로그아웃한 access 토큰 401, refresh 갱신 거부 | PASS |
 
 참고: 회원가입은 휴대폰 인증을 마쳤는지 확인하지 않습니다(인증 없이 가입 가능). 요구사항이 정의되지 않아 판정 대상에서 뺐습니다.
 
@@ -123,7 +123,7 @@ BA1 참고: 만료 배치는 앱을 띄울 때 한 번만 돌고 주기 실행�
 | 취소 뒤 재고 반환·재예약 | BLOCKED | U5 (#8) 완료 후 재검증 | FR1.1 |
 | 만료 배치 주기 실행 | (BA1 범위 밖) | U6 (#9) | FR9.1 |
 | 인증번호 응답 노출, 비밀번호 평문 저장, 로그인 응답 비밀번호 노출 | 해결 (CU3b·CU5b·CA1b PASS) | #15·#16·#17 머지(2026-11-29, PR #34·#39·#38) | 기준선 회귀 0건 |
-| 로그아웃 무효화 안 됨, 토큰 없는 /me 500 | FAIL | **별도 bugfix (#18·#19, 범위 밖)** | U3 머지 후 진행. 정산 구현을 막지 않음 |
+| 로그아웃 무효화 안 됨, 토큰 없는 /me 500 | 해결 (CA4·CA2 PASS) | #18·#19 머지(2026-11-29, PR #44·#45) | 기준선 회귀 0건. 로그아웃은 그 회원의 refresh 토큰 전체를 무효화(다른 기기 포함) |
 | 숙소의 예약 가능 객실 유형 조회 | 해결 (RO3 PASS) | #20 머지(2026-11-29, PR #37) | 기준선 회귀 0건 |
 | 객실 생성 배치 | 해결 (BA2 PASS) | #21 머지(2026-11-29, PR #40) | 기준선 회귀 0건. 실행 방식(주기 실행)은 U6에서 바꿈 |
 | 앱과 DB의 시각 기준 차이 (앱 KST, MySQL `NOW()` UTC) | 결정됨 | decisions ADR-015: 저장 UTC, 업무 날짜·기간 KST. U1에서 세션 UTC 설정, 각 Unit에 적용 | 2026-11-28 사람 결정 |
