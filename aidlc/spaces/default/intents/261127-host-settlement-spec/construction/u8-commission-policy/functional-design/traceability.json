@@ -1,0 +1,38 @@
+{
+  "stage": "functional-design",
+  "unit": "u8-commission-policy",
+  "upstream_ids": [
+    "FR12.1",
+    "FR12.2",
+    "FR12.3"
+  ],
+  "coverage": [
+    {
+      "id": "FR12.1",
+      "status": "OK",
+      "target": "BR1.1, BR1.2, BR1.3, BR2.3, BR2.6, BR2.7, BR4.1"
+    },
+    {
+      "id": "FR12.2",
+      "status": "OK",
+      "target": "BR2.1, BR2.4, BR3.1, BR3.2"
+    },
+    {
+      "id": "FR12.3",
+      "status": "OK",
+      "target": "BR2.1, BR2.2, BR2.5"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR4.2",
+      "status": "N/A",
+      "target": "정산 서비스 공통 골격의 토큰 검증 (unit-of-work U8 책임, 계약 C4, FR11.2)"
+    },
+    {
+      "id": "BR4.3",
+      "status": "N/A",
+      "target": "정산 서비스 공통 골격의 오류 형식 (unit-of-work U8 책임, 계약 C7 공통 규칙)"
+    }
+  ]
+}

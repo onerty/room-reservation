@@ -1,0 +1,27 @@
+{
+  "stage": "nfr-design",
+  "unit": "u8-commission-policy",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR6.1", "NFR6.2", "NFR6.3", "NFR6.4", "NFR6.5", "NFR6.6", "NFR6.7", "NFR5.1", "NFR2.1", "NFR3.1", "NFR3.2", "NFR1.3", "NFR3.3", "NFR3.4", "NFR3.5", "NFR3.6", "NFR5.2", "NFR8.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "performance-design 1절: effective_from 유일 인덱스로 질의 1회, 3절 질의 수·실행 계획 판정" },
+    { "id": "NFR1.2", "status": "OK", "target": "performance-design 2·3절: 전체 목록 1회 응답, 10배 상한 판정과 측정 기록" },
+    { "id": "NFR1.3", "status": "OK", "target": "scalability-design 3절: 요청 사이 상태 없음, 읽기 전용 공유 자원만" },
+    { "id": "NFR2.1", "status": "OK", "target": "security-design 3절: rate 문자열 전용, 문자열 분해로 0.01% 단위 정수 변환" },
+    { "id": "NFR3.1", "status": "OK", "target": "scalability-design 1절: settlement_lock 잠금 행 SELECT FOR UPDATE와 effective_from 유일 인덱스" },
+    { "id": "NFR3.2", "status": "OK", "target": "scalability-design 2절: 같은 시각 409로 재전송 중복 방지" },
+    { "id": "NFR3.3", "status": "OK", "target": "reliability-design 1절: 요청 단위 세션, 예외 시 롤백" },
+    { "id": "NFR3.4", "status": "OK", "target": "reliability-design 3절: NoEffectiveRate와 DB 오류 구분, 감추지 않고 전파" },
+    { "id": "NFR3.5", "status": "OK", "target": "reliability-design 4절: 설정·키·DB·Alembic head 시작 시 확인" },
+    { "id": "NFR3.6", "status": "OK", "target": "reliability-design 2절: 연결마다 time_zone +00:00, UTC 시각 타입, DB 서버 시각을 등록 기준으로 사용" },
+    { "id": "NFR5.1", "status": "OK", "target": "security-design 4·5절: 수정·삭제 경로와 저장소 함수 없음, 405" },
+    { "id": "NFR5.2", "status": "OK", "target": "reliability-design 6절: 리비전 파일의 파괴적 구문 검사 테스트" },
+    { "id": "NFR6.1", "status": "OK", "target": "security-design 1절 8단계: 관리자 확인 403" },
+    { "id": "NFR6.2", "status": "OK", "target": "security-design 1절 2~7단계: RS256 고정, kid 형식·존재, 필수 클레임, 여유 시간 0초" },
+    { "id": "NFR6.3", "status": "OK", "target": "security-design 2절: 시작 시 kid별 공개 키 적재, 0개·형식 오류 시 시작 실패" },
+    { "id": "NFR6.4", "status": "OK", "target": "security-design 5절: 환경 변수 전용, 비밀번호 가림" },
+    { "id": "NFR6.5", "status": "Deferred", "target": "infrastructure-design: 정산 앱 계정의 스키마별 권한" },
+    { "id": "NFR6.6", "status": "OK", "target": "security-design 3절: 엄격 요청 모델, rate·effectiveFrom 검증, 매개변수 바인딩" },
+    { "id": "NFR6.7", "status": "OK", "target": "security-design 4절: 오류 코드표, 동일 401 message, 서비스 생성 요청 ID" },
+    { "id": "NFR8.1", "status": "OK", "target": "reliability-design 7절: stage_spring 유지, stage_python만 추가" }
+  ]
+}
