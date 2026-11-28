@@ -17,11 +17,27 @@
 <!-- A project that merges into another branch than team.md names says so on its own line, read before team.md's: -->
 <!-- - **Integration branch**: develop -->
 
+- **Integration branch**: feature-try-ai-dlc
+
+구현 단계의 GitHub 협업 규칙입니다(사람이 지시, 2026-11-28).
+
+- 저장소는 `onerty/room-reservation`(fork)입니다. 모든 `gh` 명령에 `--repo onerty/room-reservation`을 붙이고, upstream(`f-lab-edu/room-reservation`)에는 이슈나 PR을 만들지 않습니다.
+- `bolt-plan.md`를 기반으로 단위(Unit)마다 GitHub 이슈를 하나씩 만들고, 전체를 묶는 추적 이슈를 하나 둡니다. 이슈 본문에는 구현 범위, 선행 의존성(이슈 번호), 관련 명세(경로), 완료 조건을 간단히 적습니다.
+- 단위마다 통합 브랜치의 최신 상태에서 `feature-<이슈번호>/<단위 이름>` 브랜치를 만들어 구현합니다. 통합 브랜치에 직접 커밋하지 않습니다.
+- 구현과 검증(`./scripts/verify.sh`)이 끝나면 단위 브랜치를 push하고, 통합 브랜치를 대상으로 PR을 만듭니다. PR 본문에는 관련 이슈(`Closes #n`), 변경 사항, 주요 기술적 결정과 근거, 테스트 결과, AI-DLC 기록 경로를 넣습니다.
+- PR 승인과 머지는 사람이 직접 합니다. AI는 PR을 머지하지 않습니다.
+- 앞 단위의 PR이 머지되기 전에는 다음 단위를 시작하지 않습니다. 의존 관계가 없는 단위도 같습니다. 진행 상태 파일과 감사 로그가 PR마다 바뀌어 충돌하기 때문입니다. 단위 확인 질문에 PR 링크를 함께 보여 주고, 사람이 머지한 뒤 승인하면 다음 단위로 넘어갑니다.
+- 이슈·브랜치·PR 링크와 상태는 진행 중인 기록의 `construction/github-tracking.md`에 남기고, 단위 진행이 바뀔 때마다 갱신합니다. 세션을 바꾸면 이 파일과 `aidlc-state.md`로 진행 상태를 복구합니다.
+- 정산 기능을 모두 마친 뒤 통합 브랜치를 `main`에 병합하는 일은 사람이 합니다.
+
 ## Walking Skeleton
 
 <!-- Project-specific specialisation. Example: -->
 <!-- The walking skeleton must exercise the legacy service adapter as well -->
 <!-- as the new service boundary. -->
+
+- 이 프로젝트는 구현 단계 도구의 워킹 스켈레톤 검사(첫 단위를 스켈레톤으로 검사하는 절차)를 쓰지 않습니다(we don't run the skeleton ceremony). 도구는 첫 단위 U1만 검사할 수 있는데, U1만으로는 끝단 간 연결을 보여 줄 수 없기 때문입니다. (사람이 지시, 2026-11-28, delivery-planning Q11·Q13 대안 A1)
+- 대신 정산 기능의 끝단 간 스켈레톤(Spring 트랜잭션 → 아웃박스 → Python 수집 → 원천 거래)은 U9를 만들 때 가장 먼저 끝내고, U9 단위 확인 때 사람이 승인합니다. U1에서는 마이그레이션 자체가 정상 동작하는지만 검증합니다.
 
 ## Testing Posture
 
