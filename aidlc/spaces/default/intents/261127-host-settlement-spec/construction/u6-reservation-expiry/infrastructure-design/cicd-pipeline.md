@@ -43,7 +43,7 @@
   4. 스키마를 지웁니다.
 - 특성 시험은 기존 작업을 `JobLauncherTestUtils`로 직접 실행합니다.
   - 커밋 A(변경 전)의 특성 시험과 `RoomGenerationJobTest`는 기동 러너 두 개(`ReservationExpireJobRunner`, `RoomGenerationJobRunner`)를 `@MockitoBean`으로 막습니다. 지금 `RoomGenerationJobTest`와 같은 방식입니다.
-  - 러너를 지우는 구현 커밋에서 두 시험의 `ReservationExpireJobRunner` `@MockitoBean` 줄을 함께 지웁니다. 그래서 컴파일이 깨지는 중간 커밋이 없습니다. 그 뒤에는 `build.gradle`의 시험 속성으로 스케줄러가 꺼져 있습니다.
+  - 러너를 지우는 구현 커밋에서 두 시험의 `ReservationExpireJobRunner` `@MockitoBean` 줄을 함께 지웁니다. 그래서 컴파일이 깨지는 중간 커밋이 없습니다. 그 뒤에는 `build.gradle`의 시험 속성으로 스케줄러가 꺼져 있습니다. `yeogi-batch/build.gradle`의 시험 속성 추가도 스케줄러를 만드는 같은 구현 커밋에 넣습니다(인프라 리뷰 2차 Minor).
 - 기준선 판정이 바뀌면 PR 본문에 적고 Main에 반영을 요청합니다. 예상은 변화 없음입니다(BA1 PASS 유지).
 
 ## 3. 병합
