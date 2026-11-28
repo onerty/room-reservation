@@ -13,7 +13,7 @@ Hibernate 6.6.8의 `create` 경로에서는 표준 정렬 전략이 추정 저�
 ## 실행
 
 - 빈 스키마는 생성한 뒤 `./gradlew :yeogi-migration:bootRun`을 실행합니다. 기존 스키마에 적용하려면 V1과 동등성을 먼저 확인하고 백업을 확보합니다.
-- `./scripts/verify.sh`는 빈 스키마에 대한 신규 설치와 Hibernate가 만든 기존 스키마의 baseline 경로를 각각 실행합니다. 기존 스키마 경로에서는 V1 이후 마이그레이션이 만드는 엔티티 표(`post-baseline-entity-tables.txt`)를 지우고, V1 표에 더한 열(`post-baseline-entity-revert.sql`)을 Hibernate 기준 스키마에서만 되돌린 뒤 Flyway를 적용합니다. 전체 테이블의 구조, 컬럼과 기본값, PK·FK·인덱스·제약조건을 대조한 뒤 테스트와 변경 라인 커버리지 검사를 실행합니다. 격리 스키마 이름은 `VERIFY_DB_NAME`으로 지정합니다. 생성과 삭제가 가능한 검증 전용 DB 계정이 필요합니다.
+- `./scripts/verify.sh`는 빈 스키마에 대한 신규 설치와 Hibernate가 만든 기존 스키마의 baseline 경로를 각각 실행합니다. 기존 스키마 경로에서는 V1 이후 마이그레이션이 만드는 엔티티 표(`post-baseline-entity-tables.txt`)를 지우고, V1 표에 더한 열(`post-baseline-entity-revert.sql`)을 Hibernate 기준 스키마에서만 되돌린 뒤 Flyway를 적용합니다. 전체 테이블의 구조, 컬럼과 기본값, PK·FK·인덱스·제약조건을 대조한 뒤 테스트와 변경 라인 커버리지 검사를 실행합니다. 격리 스키마 이름은 `VERIFY_DB_NAME`으로 지정합니다. Redis DB 번호는 `VERIFY_REDIS_DB`(1~15)로 지정하고, 없으면 이미 주어진 `SPRING_DATA_REDIS_DATABASE`, 그것도 없으면 기준선 키트와 같은 규칙으로 `VERIFY_DB_NAME`에서 정한 1~15를 씁니다. 개발용 DB 0은 쓰지 않으며, 검증은 Redis 키를 지우지 않습니다(테스트가 만든 키만 테스트가 지움, #51). 생성과 삭제가 가능한 검증 전용 DB 계정이 필요합니다.
 - 검증은 호스트 `mysql` CLI를 우선 사용합니다. CLI가 없으면 로컬 Docker 컨테이너의 공개 포트가 JDBC 포트와 일치해야 합니다. 기본값은 Compose의 `mysql` 서비스이며, 외부에서 시작한 컨테이너는 `MYSQL_CONTAINER`로 지정합니다. 스키마 생성·삭제 전 CLI와 두 JDBC 계정이 조회한 MySQL 서버 UUID를 대조합니다.
 - `yeogi-v2`에는 MySQL 8.0·8.4 격리 검증과 기존 기능 기준선 비교가 통과한 뒤 적용합니다. 변환 대상 6개 테이블의 행 수가 모두 0인지 확인하고, 구조와 데이터를 `build/backup/` 아래에 `mysqldump`로 백업합니다. 이후 V1 동등성을 확인하고 Flyway를 실행한 뒤 이력, 행 수, 앱 기동을 확인합니다.
 - 적용에 실패하면 먼저 실패한 버전과 스키마, 백업을 대조합니다. 일부 적용된 변경을 복구한 뒤에만 `flyway repair` 사용 여부를 판단합니다.
