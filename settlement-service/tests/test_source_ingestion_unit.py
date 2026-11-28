@@ -129,6 +129,7 @@ def test_valid_payment_completed() -> None:
     ("overrides", "reason"),
     [
         ({"amount": 2**31}, "INVALID_FIELD"),
+        ({"hostId": 2**63}, "INVALID_FIELD"),
         ({"amount": -1}, "INVALID_FIELD"),
         ({"amount": "100"}, "INVALID_FIELD"),
         ({"paidAt": "2026-12-01T00:00:00"}, "INVALID_FIELD"),
@@ -158,6 +159,38 @@ def test_unknown_field_is_ignored_for_forward_compatibility() -> None:
     )
 
 
+def test_enum_value_outside_contract_is_invalid() -> None:
+    body = json.dumps(
+        {"reservationId": 1, "previousStatus": None, "newStatus": "DONE", "cause": "CREATED"}
+    )
+    parsed = events.validate(events.RESERVATION_STATUS_CHANGED, body)
+    assert isinstance(parsed, events.Invalid)
+    assert parsed.detail.startswith("newStatus:")
+
+
 def test_not_json_is_invalid() -> None:
     parsed = events.validate(events.PAYMENT_COMPLETED, "{not json")
     assert isinstance(parsed, events.Invalid)
+
+
+# ---------- 삭제 경로 없음 (NFR5.1) ----------
+
+
+def test_u9_code_has_no_delete_path() -> None:
+    import re
+    from pathlib import Path
+
+    package = Path(__file__).resolve().parents[1] / "src" / "settlement" / "source_ingestion"
+    pattern = re.compile(
+        r"\bDELETE\b|\.delete\(|session\.delete|TRUNCATE|DROP\s+TABLE", re.IGNORECASE
+    )
+    hits = [
+        f"{path.name}:{number}"
+        for path in sorted(package.glob("*.py"))
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+        if pattern.search(line) and "SourceWriteBlocked" not in line
+    ]
+    assert hits == []
+    from settlement.source_ingestion.api import router
+
+    assert all("DELETE" not in route.methods for route in router.routes)  # type: ignore[attr-defined]

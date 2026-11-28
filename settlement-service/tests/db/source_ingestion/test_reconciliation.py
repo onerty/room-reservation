@@ -257,22 +257,53 @@ def test_scheduler_runs_in_one_process_without_overlap(
     assert scalar(db_engine, "SELECT COUNT(*) FROM source_transaction") == 50
 
 
+SERIES = "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < {count}) "
+
+
 def test_ten_thousand_events_reconcile_within_five_seconds(
-    session_factory, source_writer, source_schema, settings, run
+    db_engine, session_factory, source_writer, source_schema, settings, rate
 ) -> None:
-    # NFR7.38 성능 근거: 정산 쪽 1만 건, 원천 쪽 1만 건 대사
+    """NFR7.28: 사건 1만 건(결제 5천·상태 5천), 원천 거래 5천 건, 원천 쪽 결제 5천 건 대사."""
     with source_writer.begin() as connection:
         connection.execute(text("SET SESSION cte_max_recursion_depth = 10001"))
         connection.execute(
             text(
-                f"INSERT INTO `{source_schema}`.`payment` (amount, paid_at, status, reservation_id) "
-                "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 10000) "
-                "SELECT 100, TIMESTAMP('2026-12-01') + INTERVAL i MINUTE, 'COMPLETED', i FROM n"
+                f"INSERT INTO `{source_schema}`.`payment` (id, amount, paid_at, status, reservation_id) "
+                + SERIES.format(count=5000)
+                + "SELECT i, 100, TIMESTAMP('2026-12-01') + INTERVAL i MINUTE, 'COMPLETED', i FROM n"
             )
+        )
+    # 정산 쪽 행은 시험 준비로 직접 넣습니다(수집 성능은 NFR7.25 시험이 따로 확인).
+    with db_engine.begin() as connection:
+        connection.execute(text("SET SESSION cte_max_recursion_depth = 10001"))
+        connection.execute(
+            text(
+                "INSERT INTO processed_event (event_id, sequence, event_type, aggregate_type, aggregate_id, "
+                "occurred_at, outcome, processed_at) "
+                + SERIES.format(count=10000)
+                + "SELECT LPAD(i, 36, '0'), i, IF(i <= 5000, 'PAYMENT_COMPLETED', 'RESERVATION_STATUS_CHANGED'), "
+                "'RESERVATION', i, TIMESTAMP('2026-12-01') + INTERVAL (IF(i <= 5000, i, i - 5000)) MINUTE, "
+                "'APPLIED', NOW(6) FROM n"
+            )
+        )
+        connection.execute(
+            text(
+                "INSERT INTO source_transaction (payment_id, reservation_id, accommodation_id, host_id, "
+                "check_out_date, amount, paid_at, commission_rate_version_id, commission_rate_basis_points, "
+                "backfilled_refund_amount, origin, source_event_id, created_at) "
+                + SERIES.format(count=5000)
+                + "SELECT i, i, 11, 21, '2026-12-10', 100, TIMESTAMP('2026-12-01') + INTERVAL i MINUTE, :rate, "
+                "1000, 0, 'EVENT', LPAD(i, 36, '0'), NOW(6) FROM n"
+            ),
+            {"rate": rate.id},
         )
     with session_factory() as session:
         started = time.monotonic()
         result = reconcile(session, settings)
         elapsed = time.monotonic() - started
-    assert sum(v["source"] for v in result["categories"]["normal"]["payments"].values()) == 10000
+    print(f"[perf] reconciliation(사건 10,000·원천 거래 5,000): {elapsed:.3f}s (목표 5s)")
+    payments = result["categories"]["normal"]["payments"].values()
+    assert sum(v["source"] for v in payments) == 5000
+    assert sum(v["settlement"] for v in payments) == 5000
+    assert result["mismatches"] == []
     assert elapsed < 5

@@ -19,7 +19,7 @@ INT_MAX = 2**31 - 1
 Id = Annotated[int, Field(strict=True, ge=1, le=BIGINT_MAX)]
 Amount = Annotated[int, Field(strict=True, ge=0, le=INT_MAX)]
 PositiveAmount = Annotated[int, Field(strict=True, ge=1, le=INT_MAX)]
-Status = Annotated[str, Field(min_length=1, max_length=20)]
+Status = Literal["PENDING", "RESERVED", "CANCELED"]  # 기존 ReservationStatus 계약 값(BR2.3)
 
 PAYMENT_COMPLETED = "PAYMENT_COMPLETED"
 PAYMENT_REFUNDED = "PAYMENT_REFUNDED"
