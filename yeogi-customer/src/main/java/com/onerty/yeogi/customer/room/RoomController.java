@@ -40,6 +40,7 @@ public class RoomController {
     public List<SearchAccommodationRoomResponse> searchRooms(
             @ModelAttribute SearchAccommodationRoomRequest req
     ) {
+        req.check();
         return roomService.searchAvailableRoomsByAccommodation(req);
     }
 }
