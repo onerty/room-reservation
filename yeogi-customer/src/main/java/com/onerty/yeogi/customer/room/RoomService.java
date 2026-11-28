@@ -122,7 +122,7 @@ public class RoomService {
                         roomType.description))
                 .from(roomType)
                 .join(roomType.stocks, stock)
-                .where(roomType.accommodation.id.eq(request.AccommodationId()),
+                .where(roomType.accommodation.id.eq(request.accommodationId()),
                         roomType.capacity.goe(request.guestCount()),
                         stock.id.date.between(request.checkIn(), request.checkOut().minusDays(1)),
                         stock.stock.gt(0))

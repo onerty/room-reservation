@@ -7,12 +7,12 @@
 - 상세 환경, 재현 절차, 기대·실제 결과: [`verification/baseline-existing-features.md`](aidlc/spaces/default/intents/261127-host-settlement-spec/verification/baseline-existing-features.md)
 - 재검증 스크립트와 테스트 데이터: [`scripts/baseline/`](scripts/baseline/README.md)
 
-**집계: 검증 대상 23개 — PASS 12 · FAIL 9 · BLOCKED 1 · NOT TESTED 1**
+**집계: 검증 대상 23개 — PASS 13 · FAIL 8 · BLOCKED 1 · NOT TESTED 1**
 
 | 모듈 | 대상 | PASS | FAIL | BLOCKED | NOT TESTED |
 |---|---|---|---|---|---|
 | yeogi-admin | 2 | 2 | 0 | 0 | 0 |
-| yeogi-customer | 17 | 8 | 8 | 1 | 0 |
+| yeogi-customer | 17 | 9 | 7 | 1 | 0 |
 | yeogi-host | 1 | 1 | 0 | 0 | 0 |
 | yeogi-batch | 3 | 1 | 1 | 0 | 1 |
 
@@ -41,7 +41,7 @@
 | 내 정보 | `GET /api/users/v1/auth/me` | FAIL | 토큰 없이 호출하면 401이 아니라 500 | 범위 밖 |
 | 숙소 검색(페이지) | `GET /api/rooms/page` | PASS | | - |
 | 숙소 검색(스크롤) | `GET /api/rooms/scroll` | PASS | | - |
-| 숙소의 예약 가능 객실 유형 | `GET /api/rooms/{accommodationId}/rooms` | FAIL | 500. 요청 필드 `AccommodationId`(대문자)가 경로 변수와 바인딩되지 않음 | 범위 밖 |
+| 숙소의 예약 가능 객실 유형 | `GET /api/rooms/{accommodationId}/rooms` | PASS | 기준선에서는 500(요청 필드 `AccommodationId`(대문자)가 경로 변수와 바인딩되지 않음). #20에서 필드 이름을 고치고, 조건이 잘못되면(값 누락, 0박 이하, 인원 1 미만) 400으로 응답(RO3) | [#20](https://github.com/onerty/room-reservation/issues/20) |
 | 예약 생성 | `POST /api/reservation` | FAIL | 동시 예약 시 객실 2개에 예약 3~4건 생성, 재고 차감 유실 | [#5](https://github.com/onerty/room-reservation/issues/5) (U4) |
 | 결제 | `POST /api/payment` | FAIL | 실패 결제 뒤 재결제 500, 확정 결제 없는 RESERVED 예약 발생, 인증 없이 결제 가능 | [#8](https://github.com/onerty/room-reservation/issues/8) (U5), [#4](https://github.com/onerty/room-reservation/issues/4) (U3) |
 | 결제 취소 | `DELETE /api/payment` | FAIL | 성공 응답이지만 DB에 반영 안 됨, 환불 기록 없음, 재취소도 성공, 인증 없이 취소 가능 | [#8](https://github.com/onerty/room-reservation/issues/8) (U5), [#4](https://github.com/onerty/room-reservation/issues/4) (U3) |
