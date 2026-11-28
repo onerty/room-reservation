@@ -7,12 +7,12 @@
 - 상세 환경, 재현 절차, 기대·실제 결과: [`verification/baseline-existing-features.md`](aidlc/spaces/default/intents/261127-host-settlement-spec/verification/baseline-existing-features.md)
 - 재검증 스크립트와 테스트 데이터: [`scripts/baseline/`](scripts/baseline/README.md)
 
-**집계: 검증 대상 23개 — PASS 11 · FAIL 10 · BLOCKED 1 · NOT TESTED 1**
+**집계: 검증 대상 23개 — PASS 12 · FAIL 9 · BLOCKED 1 · NOT TESTED 1**
 
 | 모듈 | 대상 | PASS | FAIL | BLOCKED | NOT TESTED |
 |---|---|---|---|---|---|
 | yeogi-admin | 2 | 2 | 0 | 0 | 0 |
-| yeogi-customer | 17 | 7 | 9 | 1 | 0 |
+| yeogi-customer | 17 | 8 | 8 | 1 | 0 |
 | yeogi-host | 1 | 1 | 0 | 0 | 0 |
 | yeogi-batch | 3 | 1 | 1 | 0 | 1 |
 
@@ -31,7 +31,7 @@
 |---|---|---|---|---|
 | 최신 약관 조회 | `GET /api/users/v1/terms/agree` | PASS | | - |
 | 닉네임 추천 | `GET /api/users/v1/nicknames-recommendation` | PASS | 닉네임 사전은 등록 API가 없어 테스트 데이터로 넣음 | - |
-| 휴대폰 인증번호 발송 | `GET /api/users/v1/phone/certification` | FAIL | 인증번호가 응답 메시지에 그대로 포함됨 (Redis 저장·TTL은 정상, 실제 SMS 발송 코드 없음) | 범위 밖 |
+| 휴대폰 인증번호 발송 | `GET /api/users/v1/phone/certification` | PASS | 기준선에서는 인증번호가 응답 메시지에 그대로 포함됐음. #15에서 응답에서 제거(CU3b). 실제 SMS 발송 코드는 아직 없어, `local`·`dev` 프로필에서만 인증번호를 로그에 남김(`prod`에서는 남기지 않음) | [#15](https://github.com/onerty/room-reservation/issues/15) |
 | 휴대폰 인증번호 확인 | `POST /api/users/v1/phone/certification` | PASS | | - |
 | 회원가입 | `POST /api/users/signup` | FAIL | 비밀번호를 평문으로 저장 (가입·약관 동의 저장은 정상) | 범위 밖 |
 | 로그인 | `POST /api/users/v1/auth/token` | FAIL | 응답의 `user` 객체에 비밀번호 포함 (토큰 발급은 정상) | 범위 밖 |
