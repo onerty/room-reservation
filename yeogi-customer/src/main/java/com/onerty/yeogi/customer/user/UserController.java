@@ -36,13 +36,13 @@ public class UserController {
     }
 
     @GetMapping("/v1/phone/certification")
-    public BaseResponse<MessageResponse> sendCertification(@RequestParam String phoneNumber) {
+    public BaseResponse<MessageResponse> sendCertification(@RequestParam(required = false) String phoneNumber) {
         String responseMessage = userService.sendCertification(phoneNumber);
         return new BaseResponse.success<>(new MessageResponse(responseMessage));
     }
 
     @PostMapping("/v1/phone/certification")
-    public BaseResponse<MessageResponse> verifyCertification(@RequestBody VerifyCertificationRequest request) {
+    public BaseResponse<MessageResponse> verifyCertification(@RequestBody(required = false) VerifyCertificationRequest request) {
         userService.verifyCertification(request);
         return new BaseResponse.success<>(new MessageResponse("인증되었습니다"));
     }
