@@ -206,6 +206,10 @@ def test_attribution_review_attribute_creates_admin_transaction(
     assert (
         client.post(path, json=attribute_body(refundAmount=90000), headers=admin).status_code == 400
     )
+    far = attribute_body(paidAt="9999-12-31T23:59:59Z")
+    assert client.post(path, json=far, headers=admin).status_code == 400
+    old = attribute_body(checkOutDate="0001-01-01")
+    assert client.post(path, json=old, headers=admin).status_code == 400
     response = client.post(path, json=attribute_body(), headers=admin)
     assert response.status_code == 200
     assert response.json()["status"] == "ATTRIBUTED"

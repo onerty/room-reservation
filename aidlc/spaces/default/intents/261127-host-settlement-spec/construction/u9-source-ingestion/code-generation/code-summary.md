@@ -154,7 +154,7 @@ Python 끝단 간: tests=6 skipped=0 failures=0 errors=0
 
 | 명령 | 결과 |
 |---|---|
-| `./scripts/verify.sh`(위 격리 값, 단계 3 포함) | **종료 코드 0**. Java 빌드·테스트 통과, 변경 Java 줄 커버리지 검사 통과(Java 운영 코드 변경 없음). Python 291건 통과(e2e 6건 제외), 커버리지 95.04%. 끝단 간 단계 통과 |
+| `./scripts/verify.sh`(위 격리 값, 단계 3 포함) | **종료 코드 0**. Java 빌드·테스트 통과, 변경 Java 줄 커버리지 검사 통과(Java 운영 코드 변경 없음). Python 300건 통과(e2e 6건 제외), 커버리지 95.22%(리뷰 반영 뒤 재실행). 끝단 간 단계 통과 |
 | 기준선 키트(`BASELINE_PORT_OFFSET=10`, `BASELINE_REDIS_DB=1`: reset → start-apps → run-scenarios → run-batch → stop-apps) | 33 PASS · 3 FAIL(PY2·PY3·PY4, U5 범위). `compare.sh` 직전 실행 대비 회귀 0건(RS5 신규 PASS). 문서 판정 대비 RS2·RS3 FAIL→PASS(U4), **회귀 0건** |
 
 PR 전에 최신 `origin/feature-try-ai-dlc`를 병합했습니다. 충돌은 없었습니다. 이 병합에는 #72 V6, #63·#64·#68·#69가 들어 있습니다. 위 두 결과는 병합한 상태에서 실행한 것입니다.
@@ -165,3 +165,12 @@ PR 전에 최신 `origin/feature-try-ai-dlc`를 병합했습니다. 충돌은 �
 - 만료 시각은 별도 열이 없어 `reservation.updated_at`을 씁니다. U6이 만료 시각 열을 두면 그 열로 바꿉니다.
 - 운영 계정의 SELECT 전용 권한은 DB 계정 권한 변경이라 하지 않았습니다(사람 승인 대상). 대신 실행 전 훅으로 기존 스키마 쓰기와 잠금 조회를 막습니다.
 - 정산 서비스 인스턴스가 여럿이면 DB 잠금으로 한 번에 하나만 실행합니다. 같은 프로세스 안의 겹침은 실행 중 표시로 건너뜁니다.
+- 코드 리뷰 1차는 READY였고, Minor 6건이 나왔습니다(`reviews/review-01.md`).
+  - 고친 것(3건)
+    - 보류 재시도에서 저장 오류(DataError·IntegrityError)가 나면 실행 전체가 멈췄습니다. 이제 그 사건만 MALFORMED(UNEXPECTED_ERROR)로 격리합니다(BR3.5).
+    - 귀속 지정의 `paidAt`·`checkOutDate`가 2000-01-01~2099-12-31 밖이면 500이 아니라 400입니다.
+    - 명령줄 `-m`이 `addopts`를 덮어써 끝단 간 시험이 잘못 모이던 문제를 고쳤습니다. 이제 `SETTLEMENT_E2E_DIR`이 없으면 오류 대신 건너뜀입니다. 검증 단계 3은 건너뜀 0건을 확인합니다.
+  - 고치지 않고 남긴 것(3건)
+    - 빈틈 행은 순번마다 하나씩 만들고 상한이 없습니다. 순번이 크게 뛰면 한 실행에서 행이 많이 생길 수 있습니다. 기존 서비스의 순번은 AUTO_INCREMENT라 롤백된 만큼만 빕니다. 만료 빈틈도 실행마다 다시 조회합니다. 운영 규모에서 문제가 되면 U10 이후에 다룹니다.
+    - `commissionRateVersionId`는 NO_COMMISSION_RATE가 아닌 RETRY에도 적용됩니다. 지정한 버전과 수행자·사유가 원천 거래에 남으므로 추적할 수 있습니다.
+    - `run-e2e.sh`는 실행 중인 pytest가 끝난 뒤에 TERM·INT 신호를 처리합니다. 정리는 늦게라도 반드시 실행됩니다.

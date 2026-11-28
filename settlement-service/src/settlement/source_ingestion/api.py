@@ -28,6 +28,8 @@ AdminPrincipal = Depends(require_admin)
 RequestSession = Depends(get_session, scope="function")
 FROM_QUERY = Query(None, alias="from")
 TO_QUERY = Query(None, alias="to")
+EARLIEST_DATE = date(2000, 1, 1)  # 저장 열(DATETIME·DATE) 범위 안의 업무 범위
+LATEST_DATE = date(2099, 12, 31)
 
 Reason = Annotated[str, Field(min_length=1, max_length=500)]
 Id = Annotated[int, Field(strict=True, ge=1, le=BIGINT_MAX)]
@@ -186,6 +188,10 @@ def resolve_attribution_review(
         )
         if any(value is None for value in values):
             raise ApiError(400, "VALIDATION_ERROR", "ATTRIBUTE에는 귀속 값이 모두 필요합니다")
+        if not (EARLIEST_DATE <= body.checkOutDate <= LATEST_DATE) or not (  # type: ignore[operator]
+            EARLIEST_DATE <= body.paidAt.date() <= LATEST_DATE  # type: ignore[union-attr]
+        ):
+            raise ApiError(400, "VALIDATION_ERROR", "날짜는 2000-01-01~2099-12-31 범위여야 합니다")
         attribution = admin.Attribution(
             host_id=body.hostId,  # type: ignore[arg-type]
             accommodation_id=body.accommodationId,  # type: ignore[arg-type]

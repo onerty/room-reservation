@@ -203,8 +203,21 @@ def retry_held(
     row = held_row(session, held)
     if row is None:
         return None
-    with session.begin_nested():
+    savepoint = session.begin_nested()
+    try:
         outcome = handlers.handle(ctx, row)
+    except (DataError, IntegrityError) as error:
+        # 처음 처리(process_row)와 같이 저장 오류는 그 사건만 격리합니다(BR3.5). 실행을 막지 않습니다.
+        savepoint.rollback()
+        outcome = Outcome(
+            handlers.QUARANTINE,
+            handlers.MALFORMED,
+            "UNEXPECTED_ERROR",
+            type(getattr(error, "orig", error)).__name__,
+            held.reservation_id,
+        )
+        savepoint = session.begin_nested()
+    with savepoint:
         if outcome.status == handlers.HELD:
             return outcome
         processed = session.get(ProcessedEvent, held.event_id)
