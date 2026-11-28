@@ -116,4 +116,9 @@ final class ExpiryFixture {
     static java.time.Instant utc(LocalDateTime utcRaw) {
         return utcRaw.toInstant(java.time.ZoneOffset.UTC);
     }
+
+    /** 이 시험 도구가 만든 PENDING 예약을 닫아, 공유 검증 스키마에서 다음 실행의 대상(확인 필요 건 포함)으로 남지 않게 합니다. */
+    void closeLeftovers() {
+        jdbc.update("UPDATE reservation SET status = 'CANCELED' WHERE room_type_id = ? AND status = 'PENDING'", roomTypeId);
+    }
 }

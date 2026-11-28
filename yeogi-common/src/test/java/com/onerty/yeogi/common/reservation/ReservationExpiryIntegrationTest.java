@@ -52,6 +52,12 @@ class ReservationExpiryIntegrationTest {
         next = LocalDate.of(2032, 1, 1).plusDays(ThreadLocalRandom.current().nextInt(0, 10_000));
     }
 
+    /** 남은 PENDING 예약(확인 필요 건 포함)을 닫아 공유 검증 스키마의 배치 시험 대상에서 빼냅니다. */
+    @org.junit.jupiter.api.AfterEach
+    void closeLeftovers() {
+        jdbc.update("UPDATE reservation SET status = 'CANCELED' WHERE room_type_id = ? AND status = 'PENDING'", roomTypeId);
+    }
+
     /** 1박 PENDING 예약(객실 연결, 재고 0). 시각은 UTC 원시 값입니다. */
     private long pending(LocalDateTime createdUtc, LocalDateTime updatedUtc) {
         LocalDate in = next;

@@ -20,7 +20,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * 주기 실행(U6 BR1.1, NFR8.21, NFR3.22). 이 시험만 스케줄러를 켜고 주기를 1초로 줄입니다. 기동 러너가 끝난 뒤에 첫 실행이
  * 시작되는지, 실행마다 새 작업 실행이 생기고 서로 겹치지 않는지 봅니다. 실제 MySQL 격리 스키마가 필요합니다.
+ * 스케줄러가 켜진 컨텍스트가 캐시에 남아 다른 시험의 데이터를 만료하지 않도록, 끝나면 컨텍스트를 닫습니다(코드 리뷰 1차 Major).
  */
+@org.springframework.test.annotation.DirtiesContext(classMode = org.springframework.test.annotation.DirtiesContext.ClassMode.AFTER_CLASS)
 @SpringBootTest(properties = {"yeogi.batch.reservation-expiry.enabled=true", "yeogi.batch.reservation-expiry.fixed-delay=PT1S"})
 class ReservationExpireSchedulerTest {
 

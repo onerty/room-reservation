@@ -55,6 +55,11 @@ class ReservationExpiryConcurrencyTest {
         fx = ExpiryFixture.create(jdbc);
     }
 
+    @org.junit.jupiter.api.AfterEach
+    void tearDown() {
+        fx.closeLeftovers();
+    }
+
     private static LocalDateTime cutoff() {
         return ExpiryFixture.jvm(Instant.now().minus(Duration.ofMinutes(15)));
     }

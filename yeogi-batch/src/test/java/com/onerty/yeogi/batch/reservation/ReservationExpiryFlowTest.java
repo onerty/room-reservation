@@ -66,6 +66,7 @@ class ReservationExpiryFlowTest {
 
     @AfterEach
     void tearDown() {
+        fx.closeLeftovers();
         ((Logger) LoggerFactory.getLogger(ReservationExpireTasklet.LOGGER_NAME)).detachAppender(logs);
     }
 
