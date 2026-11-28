@@ -12641,3 +12641,438 @@
 **Message Id**: 4c325180
 
 ---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:57:12Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a8324a6fda006b50f
+**Message**: (No suggestion — the next step is Main's merge and assignment of the next unit.)
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T20:58:20Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 7adbc3f0
+**Open Questions**: afb42fc9
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/code-generation/code-generation-questions.md","entries":{"Plan Approval":"2b278efbc7c6877e"}}
+
+---
+
+## Workflow Unparked
+**Timestamp**: 2026-11-28T20:58:27Z
+**Event**: WORKFLOW_UNPARKED
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:00:05Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-design-questions.md
+**Context**: construction > u5-payment-integrity > functional-design > functional-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-11-28T21:00:09Z
+**Event**: DECISION_RECORDED
+**Stage**: functional-design
+**Decision**: U5 FD 정책 2건(Q1 기존 실패·대기 결제 행 처리, Q2 귀속 스냅샷 없는 예약의 결제)
+**Options**: Q1·Q2 각 A(권장)/B/C/X
+**Unit**: u5-payment-integrity
+**Question Id**: 2e48b65b
+**Question Type**: stage-question
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:d54a44fcdc6969082cb729d063ba5ef15b03aea82705e106d9f48a330d3fab33
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T21:04:30Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: picker
+**Picked**: ["1번 방향으로 진행하되 다음 조건을 충족해 주세요.\n\n- FAILED와 PENDING을 구분하여 처리합니다.\n- 최종 실패가 확인된 결제만 연결을 해제하고 재결제를 허용합니다.\n- PENDING은 PG 결제 상태 및 만료 여부를 확인하여 이중 결제 가능성을 방지합니다.\n- 기존 결제 식별자, 예약 연결 정보, 결제 시도 이력을 보존합니다.\n- reservation_id의 NULL 허용이 기존 조회, 결제 콜백, 취소·환불, 정산 로직에 미치는 영향을 검토합니다.\n- 마이그레이션 전후 데이터 정합성과 재결제 멱등성을 검증합니다.\n- 기존 승인 명세와 충돌하는 정책이 있다면 구현 전에 보고해 주세요.","결제 거부 409 (Recommended)"]
+**Message Id**: 7bb0b4ab
+**Open Questions**: afb42fc9, 2e48b65b
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-design-questions.md","entries":{"Q1":"664ca4806316acfc","Q2":"9782842d2efdf988"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T21:04:31Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: Q1. 기존 payment 표에 남아 있는 FAILED·PENDING 결제 행을 어떻게 처리할까요? (reservation_id가 유일 키라 이 행이 있으면 같은 예약을 다시 결제할 수 없습니다. 마이그레이션 검사 때문에 행을 지울 수는 없습니다.)
+**Reply**: 1번 방향으로 진행하되 다음 조건을 충족해 주세요.\n\n- FAILED와 PENDING을 구분하여 처리합니다.\n- 최종 실패가 확인된 결제만 연결을 해제하고 재결제를 허용합니다.\n- PENDING은 PG 결제 상태 및 만료 여부를 확인하여 이중 결제 가능성을 방지합니다.\n- 기존 결제 식별자, 예약 연결 정보, 결제 시도 이력을 보존합니다.\n- reservation_id의 NULL 허용이 기존 조회, 결제 콜백, 취소·환불, 정산 로직에 미치는 영향을 검토합니다.\n- 마이그레이션 전후 데이터 정합성과 재결제 멱등성을 검증합니다.\n- 기존 승인 명세와 충돌하는 정책이 있다면 구현 전에 보고해 주세요.
+**Options**: ["시도 표로 복사·연결 해제 (Recommended)","성공 시 FAILED 행 덮어쓰기","손대지 않음"]
+**Recommended**: ["시도 표로 복사·연결 해제"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T21:04:31Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: Q2. 숙소·호스트 귀속 스냅샷이 없는 예약(U4 이전에 만들어진 미결제 예약)이 결제를 요청하면 어떻게 할까요? 결제 완료 사건에는 숙소·호스트 ID가 필수입니다.
+**Reply**: 결제 거부 409 (Recommended)
+**Options**: ["결제 거부 409 (Recommended)","현재 호스트로 채워 결제","결제만 받고 사건 보류"]
+**Recommended**: ["결제 거부 409"]
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T21:05:38Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: picker
+**Picked**: ["1번으로 진행해 주세요.\n\n추가로 기존 PENDING 예약이 U6 미결제 만료 배치에서 어떻게 처리되는지 확인해 주세요. 재결제 차단으로 인해 예약 및 재고가 영구적으로 점유되거나, 만료 처리로 인해 결제 정합성이 훼손되지 않아야 합니다.\n\n기존 명세와 충돌하지 않는다면 추가 정책 변경 없이 진행해 주세요."]
+**Message Id**: 3fa2f65e
+**Open Questions**: afb42fc9, 2e48b65b
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-design-questions.md","entries":{"Q1":"664ca4806316acfc","Q2":"9782842d2efdf988"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T21:05:39Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: Q1 보완: PG 연동이 없어(AS7) PENDING의 PG 상태는 확인할 수 없고, PENDING을 만드는 코드도 없습니다. FAILED는 즉시 확정되는 최종 실패입니다. 공통으로 기존 행과 ID는 지우지 않고, 결제 시도 표에 원래 결제 ID·예약 ID·상태·금액·시각을 그대로 복사해 보존합니다. 마이그레이션 전후 건수 대조와 재결제 멱등 시험도 넣습니다. 이 조건에서 기존 PENDING 행은 어떻게 할까요?
+**Reply**: 1번으로 진행해 주세요.\n\n추가로 기존 PENDING 예약이 U6 미결제 만료 배치에서 어떻게 처리되는지 확인해 주세요. 재결제 차단으로 인해 예약 및 재고가 영구적으로 점유되거나, 만료 처리로 인해 결제 정합성이 훼손되지 않아야 합니다.\n\n기존 명세와 충돌하지 않는다면 추가 정책 변경 없이 진행해 주세요.
+**Options**: ["PENDING은 연결 유지·결제 차단 (Recommended)","PENDING도 FAILED처럼 해제"]
+**Recommended**: ["PENDING은 연결 유지·결제 차단"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-11-28T21:06:14Z
+**Event**: QUESTION_ANSWERED
+**Stage**: functional-design
+**Details**: Q1 A(조건부: FAILED만 연결 해제·재결제 허용, PENDING은 연결 유지·결제 409, 원래 ID·예약 연결·이력 보존, 전후 대조·재결제 멱등 시험), Q2 A
+**Unit**: u5-payment-integrity
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:07:32Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/entities.md
+**Context**: construction > u5-payment-integrity > functional-design > entities.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:08:28Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+**Context**: construction > u5-payment-integrity > functional-design > rules.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:08:59Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md
+**Context**: construction > u5-payment-integrity > functional-design > functional-spec.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:11Z
+**Event**: SENSOR_FIRED
+**Fire id**: e8bcc4a5
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-28T21:09:11Z
+**Event**: SENSOR_FAILED
+**Fire id**: e8bcc4a5
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/functional-design/traceability-e8bcc4a5.md
+**Findings count**: 1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:11Z
+**Event**: SENSOR_FIRED
+**Fire id**: 802c6065
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 802c6065
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/entities.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 56dacf2a
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 56dacf2a
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/entities.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: e56cd842
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: e56cd842
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1ba9831a
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1ba9831a
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9b7077a2
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9b7077a2
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7515d5be
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7515d5be
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:09:26Z
+**Event**: SENSOR_FIRED
+**Fire id**: 945d0301
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:09:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: 945d0301
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+**Duration ms**: 84
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T21:09:28Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:522d94e16141d20fd0c08fec759ef5e364679d6fd7d4b334eb8a203c620149c7
+**Request Id**: review:e9db1d19b368e04abd44ee65d733e48f
+**Review File**: .aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.e9db1d19b368e04abd44ee65d733e48f.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T21:09:49Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:10:01Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ad232268ec5bfbe28
+**Message**: 계속 진행해 줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:10:23Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: . (unit u5-payment-integrity)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:12:04Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.e9db1d19b368e04abd44ee65d733e48f.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u5-payment-integrity > 1de8f7fd3c65264b > 1.e9db1d19b368e04abd44ee65d733e48f.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T21:12:15Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:12:15Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a06570abd81219ffd
+**Review File Digest**: .aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.e9db1d19b368e04abd44ee65d733e48f.review.md=3d327ebb2f7bbc1760bf67b2e84c552cbb5ff90fb36b74b8db9140e099638730
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T21:12:56Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:522d94e16141d20fd0c08fec759ef5e364679d6fd7d4b334eb8a203c620149c7
+**Artifact Fingerprint**: sha256:522d94e16141d20fd0c08fec759ef5e364679d6fd7d4b334eb8a203c620149c7
+**Request Id**: review:e9db1d19b368e04abd44ee65d733e48f
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:12:57Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9fdd9be0
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:12:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9fdd9be0
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/traceability.json
+**Duration ms**: 84
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:13:05Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
+
+---
