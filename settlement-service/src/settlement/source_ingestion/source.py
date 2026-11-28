@@ -53,7 +53,8 @@ STATEMENTS: dict[str, str] = {
     ),
     "source_backfill_targets": (
         "SELECT COUNT(*) FROM {s}.`reservation` r JOIN {s}.`payment` p ON p.reservation_id = r.id "
-        "WHERE p.paid_at IS NOT NULL AND p.paid_at < :started_at AND r.check_out >= :first_day"
+        "WHERE p.status IN ('COMPLETED', 'CANCELED') AND p.paid_at IS NOT NULL "
+        "AND p.paid_at < :started_at AND r.check_out >= :first_day"
     ),
 }
 
