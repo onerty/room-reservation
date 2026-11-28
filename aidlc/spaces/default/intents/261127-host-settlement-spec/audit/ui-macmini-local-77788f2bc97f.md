@@ -17455,3 +17455,81 @@
 **Review Record Digest**: sha256:94c8dd8e90f04b1ec4b19b15de9d0dd8c5a9249f53708c72140ed631e20037a6
 
 ---
+
+## Unit Started
+**Timestamp**: 2026-11-28T23:06:58Z
+**Event**: UNIT_STARTED
+**Stage**: infrastructure-design
+**Unit**: u6-reservation-expiry
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T23:06:58Z
+**Event**: UNIT_COMPLETED
+**Stage**: infrastructure-design
+**Unit**: u6-reservation-expiry
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-28T23:07:07Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: P=aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md; grep -n "^#" $P; sed -n 1,
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: u6-reservation-expiry
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-28T23:07:15Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: aidlc engine testing-posture render 2>&1 | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('input_sha256'),d.get('contract_sha256'))" 2>&1 | head
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: u6-reservation-expiry
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T23:08:18Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-generation-plan.md
+**Context**: construction > u6-reservation-expiry > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T23:08:33Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/unit-test-instructions.md
+**Context**: construction > u6-reservation-expiry > code-generation > unit-test-instructions.md
+
+---
+
+## Question Asked
+**Timestamp**: 2026-11-28T23:08:40Z
+**Event**: QUESTION_ASKED
+**Question Id**: 2cb151cc
+**Question Type**: plan-approval
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:7c5a72dbbbdf2e25a60eca9ba034d514c0f123d67f122bb4a26d843848309b9d
+**Stage**: code-generation
+**Unit**: u6-reservation-expiry
+**Ask Id**: 3751127f6691883c97563840ff3bde37
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: 3d239d0fd354de73a602650f56e20ce5e206670a8261589f83fbe4f45b4c8217
+**Questions File**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation/code-generation-questions.md
+
+---
