@@ -130,6 +130,15 @@
 | `./scripts/verify.sh`(위 격리 값) | **종료 코드 0**. 신규 설치와 기존 DB 기준선 스키마 동등(V5 되돌림 포함), Flyway 이력 1·1.1·2·3·4·5. Java 테스트 129건 실패 0, `testKst` 14건 실패 0. 변경 Java 줄 커버리지 92.9%(171/184). Python 189건 통과, 커버리지 97.18% |
 | 기준선 키트(`BASELINE_PORT_OFFSET=10`, `BASELINE_REDIS_DB=1`: reset → start-apps → run-scenarios → run-batch → stop-apps) | 32 PASS · 3 FAIL(PY2·PY3·PY4, U5 범위). `compare.sh`(현재 `baseline-existing-features.md` 판정 대비): **RS2·RS3 FAIL→PASS, 회귀 0건** |
 
+PR 전에 최신 `origin/feature-try-ai-dlc`(`9cc83c2`, bugfix #47~#50 포함)를 병합했습니다(`501fe2d`, 충돌 없음). 병합한 상태에서 다시 실행한 결과는 다음과 같습니다.
+- `verify.sh` 종료 코드 0(Java 테스트 180건 실패 0, 변경 줄 커버리지 92.9%, Python 189건 통과)
+- 기준선 키트 32 PASS · 3 FAIL. 통합 브랜치 문서 판정 대비 RS2·RS3 FAIL→PASS, 회귀 0건
+
+단위 확인 검증(`bolt checkpoint --action verify`) 첫 실행은 `yeogi-admin` `TermServiceTest.updateTermContent_OptimisticLocking`이 `UnnecessaryStubbingException`으로 실패해 종료 코드 1이었습니다.
+- 이 테스트는 두 스레드가 같은 Mockito 대역을 동시에 설정하는 기존 테스트(#20)이고, 실행 순서에 따라 결과가 바뀝니다.
+- U4는 이 파일과 admin 코드를 바꾸지 않았습니다.
+- 다시 실행하니 통과했습니다(종료 코드 0). 흔들리는 기존 테스트로 Main에 보고합니다.
+
 커버리지에서 빠진 13줄은 `ReservationService`의 대기 설정 복원 실패 경로(연결 제거)입니다. 실제 DB에서 SET 실패를 만들 방법이 없어 테스트하지 않았습니다.
 
 ## 알려진 한계(범위 밖)
