@@ -28,7 +28,9 @@
 - PR 승인과 머지는 사람이 직접 합니다. AI는 PR을 머지하지 않습니다.
 - 앞 단위의 PR이 머지되기 전에는 다음 단위를 시작하지 않습니다. 의존 관계가 없는 단위도 같습니다. 진행 상태 파일과 감사 로그가 PR마다 바뀌어 충돌하기 때문입니다. 단위 확인 질문에 PR 링크를 함께 보여 주고, 사람이 머지한 뒤 승인하면 다음 단위로 넘어갑니다.
 - 이슈·브랜치·PR 링크와 상태는 진행 중인 기록의 `construction/github-tracking.md`에 남기고, 단위 진행이 바뀔 때마다 갱신합니다. 세션을 바꾸면 이 파일과 `aidlc-state.md`로 진행 상태를 복구합니다.
-- 정산 기능을 모두 마친 뒤 통합 브랜치를 `main`에 병합하는 일은 사람이 합니다.
+- 통합 브랜치 `feature-try-ai-dlc`는 `dev`에서 파생했습니다. 단위 브랜치는 앞 PR이 머지된 `origin/feature-try-ai-dlc`의 최신 상태에서 만들고, push는 `git push origin <단위 브랜치>`로만 합니다.
+- `main`, `dev`, upstream에는 직접 push하거나 병합하지 않습니다. 이 PC에서는 upstream push 주소를 막아 두었습니다(`git remote set-url --push upstream DISABLED`, `gh repo set-default onerty/room-reservation`). (사람이 지시, 2026-11-28)
+- 정산 기능을 모두 마친 뒤 `dev`에 병합할지는 사람이 따로 정합니다.
 
 ## Walking Skeleton
 
