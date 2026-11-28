@@ -15,6 +15,7 @@ import com.onerty.yeogi.customer.user.dto.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -37,12 +38,13 @@ public class UserService {
     private final NicknameRepository nicknameRepository;
     private final StringRedisTemplate redisTemplate;
     private final CertificationCodeLogger certificationCodeLogger;
+    private final PasswordEncoder passwordEncoder;
 
     public UserSignupResponse registerUser(UserSignupRequest signupDto) {
         validateDuplicateUserAttributes(signupDto.uid(), signupDto.nick());
         validateLatestAndRequiredTerms(signupDto.agreements());
 
-        User user = UserMapper.from(signupDto);
+        User user = UserMapper.from(signupDto, passwordEncoder);
         userRepository.save(user);
         saveAgreements(user, signupDto.agreements());
 

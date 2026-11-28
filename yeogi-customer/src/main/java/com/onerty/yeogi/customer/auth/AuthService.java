@@ -12,6 +12,7 @@ import com.onerty.yeogi.customer.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.concurrent.TimeUnit;
@@ -24,12 +25,13 @@ public class AuthService {
     private final UserRepository userRepository;
     private final JwtTokenProvider jwtTokenProvider;
     private final StringRedisTemplate redisTemplate;
+    private final PasswordEncoder passwordEncoder;
 
     public LoginResponse login(LoginRequest request) {
         User user = userRepository.findByUserIdentifier(request.email())
                 .orElseThrow(() -> new YeogiException(ErrorType.USER_NOT_FOUND));
 
-        if (!user.getUserPassword().equals(request.password())) {
+        if (request.password() == null || !passwordEncoder.matches(request.password(), user.getUserPassword())) {
             throw new YeogiException(ErrorType.INVALID_PASSWORD);
         }
 
