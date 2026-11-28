@@ -13076,3 +13076,486 @@
 **Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/rules.md
 
 ---
+
+## Unit Started
+**Timestamp**: 2026-11-28T21:13:08Z
+**Event**: UNIT_STARTED
+**Stage**: functional-design
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_STARTED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T21:13:08Z
+**Event**: UNIT_COMPLETED
+**Stage**: functional-design
+**Unit**: u5-payment-integrity
+**Run floor**: STAGE_STARTED:2026-11-28T07:06:36Z#2
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: bc217c6b
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: bc217c6b
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/traceability.json
+**Duration ms**: 84
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 141541c0
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 141541c0
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/performance-requirements.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 41ce45e1
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 41ce45e1
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/performance-requirements.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5919a0a8
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5919a0a8
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/security-requirements.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7c9ac678
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7c9ac678
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/security-requirements.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: fdb22e61
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: fdb22e61
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/scalability-requirements.md
+**Duration ms**: 80
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1a63f098
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1a63f098
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/scalability-requirements.md
+**Duration ms**: 77
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 2e84660c
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 2e84660c
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/reliability-requirements.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: d70702bf
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: d70702bf
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/reliability-requirements.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:26Z
+**Event**: SENSOR_FIRED
+**Fire id**: cf2a2fd9
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: cf2a2fd9
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/observability-requirements.md
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:14:26Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5977a7d9
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:14:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5977a7d9
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/observability-requirements.md
+**Duration ms**: 77
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T21:14:28Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:4270ba03b87e309aacf03cb08f0ba640b335fbae6c2024deceac3a2bf9430c9d
+**Request Id**: review:33fc48da5edfc40396055b807335255a
+**Review File**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/1.33fc48da5edfc40396055b807335255a.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T21:14:39Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:14:47Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/ (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:14:48Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/ (unit u5-payment-integrity)
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:14:51Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a556bd16be01641aa
+**Message**: 계속 진행해 줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:15:13Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:15:15Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u5-payment-integrity)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T21:15:53Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u5-payment-integrity)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:16:26Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/1.33fc48da5edfc40396055b807335255a.review.md
+**Context**: .aidlc-engine > reviews > nfr-requirements > units > u5-payment-integrity > 1de8f7fd3c65264b > 1.33fc48da5edfc40396055b807335255a.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T21:16:37Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:16:37Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: adc75137cfb664e01
+**Review File Digest**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/1.33fc48da5edfc40396055b807335255a.review.md=65320043e49e292daf5b7d63386ecd95da6fb932c32c3c90571e225cb6f8c9bb
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T21:17:11Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 1
+**Verdict**: NOT-READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:4270ba03b87e309aacf03cb08f0ba640b335fbae6c2024deceac3a2bf9430c9d
+**Artifact Fingerprint**: sha256:4270ba03b87e309aacf03cb08f0ba640b335fbae6c2024deceac3a2bf9430c9d
+**Request Id**: review:33fc48da5edfc40396055b807335255a
+**Review Record**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:0fcb56b8b6e0cc66f8753d115e90e04bb29a16b10481b98178fee258224a6038
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T21:17:11Z
+**Event**: SENSOR_FIRED
+**Fire id**: f158a926
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T21:17:12Z
+**Event**: SENSOR_PASSED
+**Fire id**: f158a926
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/nfr-requirements/traceability.json
+**Duration ms**: 81
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T21:17:20Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 2
+**Artifact Fingerprint**: sha256:da288e3267cf73e6a9f1265e2141ec588737e75405423bbbdad35bf5499af2b9
+**Request Id**: review:777a1c2a615eed4e42142ef2635ca105
+**Review File**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/2.777a1c2a615eed4e42142ef2635ca105.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T21:17:32Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:17:45Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a58f7d30167da9aaf
+**Message**: 계속 진행해줘
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T21:17:52Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/2.777a1c2a615eed4e42142ef2635ca105.review.md
+**Context**: .aidlc-engine > reviews > nfr-requirements > units > u5-payment-integrity > 1de8f7fd3c65264b > 2.777a1c2a615eed4e42142ef2635ca105.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T21:17:58Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T21:17:58Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: aa3087d6fdb95e9f6
+**Review File Digest**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/2.777a1c2a615eed4e42142ef2635ca105.review.md=eaa0f7e8bee1414ac007d5bcdc3dbe76f9d67eab7cc31d5ec381e9b4295ae946
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T21:18:05Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-payment-integrity
+**Iteration**: 2
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:da288e3267cf73e6a9f1265e2141ec588737e75405423bbbdad35bf5499af2b9
+**Artifact Fingerprint**: sha256:da288e3267cf73e6a9f1265e2141ec588737e75405423bbbdad35bf5499af2b9
+**Request Id**: review:777a1c2a615eed4e42142ef2635ca105
+**Review Record**: .aidlc-engine/reviews/nfr-requirements/units/u5-payment-integrity/1de8f7fd3c65264b/2.json
+**Review Record Digest**: sha256:76673b60c929a0081fbf9bfa617a39df2e6ed59be172012d23c69b06c5eeda1b
+
+---
