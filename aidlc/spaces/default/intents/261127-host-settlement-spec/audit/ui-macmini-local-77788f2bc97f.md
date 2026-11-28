@@ -15220,3 +15220,277 @@
 **Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:aee0c039c0d83a899d9b12142f5c3abaf2b81a5edec28cbccc34906bb15015a9","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:f977611a9eaf287bd5f2e50f9e986ab7bed872e97969512897317bba3778201d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:7f0736248befaf0e10dad74af9f4b7f76c9dbf499871713d00a6ec2e28b6824d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:f977611a9eaf287bd5f2e50f9e986ab7bed872e97969512897317bba3778201d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:7d12135a5a65b3c05706746626b6426dc41d04a96be546707c463b1b632de352","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:f977611a9eaf287bd5f2e50f9e986ab7bed872e97969512897317bba3778201d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:03321f1cb987221b61222c19193d8583154c099f6c2464adfb5eb777d866d7b5","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:f977611a9eaf287bd5f2e50f9e986ab7bed872e97969512897317bba3778201d"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:0051c88229b3931e29969a8b3bde1d000c5be015273ecc9c4df3300c55d3f44a","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:22f19c15e0da7324abfdd07f9f829dc8b5c1f8f071e4091d0993d28ed10fe43e","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:2e6a5b037d82a906a22f001fd2c01b1ad97d4ab5f55a368c54687936b42093d7","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:5bd759faf430cded3b7def688cb3dd54fcd6d6ff17cd90a57dcef5139733b789","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:11c3917ef4d22d3cc3a45d6085b1c92562639008f3454c324839c09bf36bd8e3","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-06","fingerprint":"sha256:08474cc2d353c5bdbd092e6bf2d4eea2f8f50995db3857209ed0b187f4a56466","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-07","fingerprint":"sha256:08dd4fd97f35702803189409fc3d5cce740ff22358f5de94b740e9fc0af771ad","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-08","fingerprint":"sha256:3f5ed23430808f360afb430cf1ae7488efd2d451302ca31fee73e6102cda1f3c","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/functional-design/functional-spec.md","id":"R-09","fingerprint":"sha256:88b6be6c56e692c1e37265f8285d0d8daeb0a2f1869e5afcdc96b63aeb27940e","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u5-payment-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:a966deb3308d935318d43d45c9eba70318d8634090bc30b85e168b5a7b4292e2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/infrastructure-design/cicd-pipeline.md","id":"R-07","fingerprint":"sha256:e608714d336b6fb7cb62e47c27ece1897a82989ce5706f62f4e1d42fa9ac9c5f","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u5-payment-integrity/1de8f7fd3c65264b/2.json","digest":"sha256:72b8b2731ae45fd6968a7dc9f9b5dcbf0542401e79f3a76fc5017582d2ba854d"}}]}
 
 ---
+
+## Workflow Parked
+**Timestamp**: 2026-11-28T22:42:12Z
+**Event**: WORKFLOW_PARKED
+**Stage**: functional-design
+**Person Reply**: 1
+**Message Id**: 0f2051c2
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T22:43:06Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 7576f492
+**Open Questions**: afb42fc9, 2e48b65b
+
+---
+
+## Workflow Unparked
+**Timestamp**: 2026-11-28T22:43:18Z
+**Event**: WORKFLOW_UNPARKED
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T22:44:47Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-design-questions.md
+**Context**: construction > u6-reservation-expiry > functional-design > functional-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-11-28T22:44:51Z
+**Event**: DECISION_RECORDED
+**Stage**: functional-design
+**Decision**: 만료되는 예약에 연결된 이전 PENDING 결제 행 처리(Q1)
+**Options**: A. PENDING 행은 그대로 두고 예약만 만료(권장) | B. PENDING 행을 FAILED로 | C. payment_cancel(UNPAID_EXPIRED) 생성
+**Unit**: u6-reservation-expiry
+**Question Id**: e7792707
+**Question Type**: stage-question
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:c28dc52f0ed0c5dd35f27e43d3de2fae7a5d795100ccd20312eb29413afb7708
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:45:11Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a4b8722155f6507c0
+**Message**: A로 진행해 주세요
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T22:45:14Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: ced32bce
+**Open Questions**: afb42fc9, 2e48b65b, e7792707
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-design-questions.md","entries":{"Q1":"fd67f2f5179e7131"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T22:45:23Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ad558bdc3876301be
+**Message**: A로 진행해 주세요
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T22:47:16Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: aa4f3967
+**Open Questions**: afb42fc9, 2e48b65b, e7792707
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-design-questions.md","entries":{"Q1":"fd67f2f5179e7131"}}
+
+---
+
+## Question Answered
+**Timestamp**: 2026-11-28T22:47:25Z
+**Event**: QUESTION_ANSWERED
+**Stage**: functional-design
+**Details**: Q1 A
+**Unit**: u6-reservation-expiry
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T22:48:17Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/entities.md
+**Context**: construction > u6-reservation-expiry > functional-design > entities.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T22:48:47Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/rules.md
+**Context**: construction > u6-reservation-expiry > functional-design > rules.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T22:49:13Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md
+**Context**: construction > u6-reservation-expiry > functional-design > functional-spec.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:49:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5b97d78f
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:49:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5b97d78f
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/traceability.json
+**Duration ms**: 92
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:49:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 165c9550
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:49:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 165c9550
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:49:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: af8ea20a
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:49:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: af8ea20a
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/functional-spec.md
+**Duration ms**: 79
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:49:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6b2e2aab
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:49:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6b2e2aab
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/entities.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:49:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4b1dcadb
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:49:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4b1dcadb
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/entities.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:49:26Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0ce8feeb
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:49:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0ce8feeb
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/rules.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:49:26Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3bc97f62
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:49:26Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3bc97f62
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/functional-design/rules.md
+**Duration ms**: 73
+
+---

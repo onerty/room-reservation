@@ -1,0 +1,50 @@
+{
+  "stage": "functional-design",
+  "unit": "u6-reservation-expiry",
+  "upstream_ids": [
+    "FR3.1",
+    "FR4.1",
+    "FR9.1",
+    "FR9.2",
+    "FR9.3"
+  ],
+  "coverage": [
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "BR2.1, BR2.4"
+    },
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "BR3.1, BR3.2"
+    },
+    {
+      "id": "FR9.1",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "FR9.2",
+      "status": "OK",
+      "target": "BR1.2, BR2.2, BR2.6"
+    },
+    {
+      "id": "FR9.3",
+      "status": "OK",
+      "target": "BR2.1, BR2.5"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR2.3",
+      "status": "N/A",
+      "target": "FR14.4(정산 대상 제외)에 따른 이전 데이터 보호, 기본값"
+    },
+    {
+      "id": "BR4.1",
+      "status": "N/A",
+      "target": "NFR8 회귀 안전망(비기능)"
+    }
+  ]
+}
