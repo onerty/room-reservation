@@ -53,6 +53,7 @@ public enum ErrorType {
     LOCK_ACQUISITION_FAILED("l0001", HttpStatus.CONFLICT, "락을 획득하지 못했습니다."),
     LOCK_INTERRUPTED("l0002", HttpStatus.INTERNAL_SERVER_ERROR, "락 대기 중 인터럽트가 발생했습니다."),
     CONCURRENT_RESERVATION_CONFLICT("l0003",  HttpStatus.CONFLICT, "이미 결제된 예약입니다"),
+    INVALID_REQUEST_FORMAT("c0001", HttpStatus.BAD_REQUEST, "요청 형식이 올바르지 않습니다"),
     INTERNAL_SERVER_ERROR("common", HttpStatus.INTERNAL_SERVER_ERROR, "서버 내부 오류");
 
     private String code;

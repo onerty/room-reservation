@@ -5,8 +5,12 @@ import com.onerty.yeogi.common.exception.YeogiException;
 import com.onerty.yeogi.customer.term.AgreementRepository;
 import com.onerty.yeogi.customer.term.TermRepository;
 import com.onerty.yeogi.customer.user.dto.VerifyCertificationRequest;
+import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
@@ -87,5 +91,42 @@ class UserServiceCertificationTest {
                 .isInstanceOfSatisfying(YeogiException.class,
                         e -> assertThat(e.getErrorType()).isEqualTo(ErrorType.SMS_AUTH_FAILED));
         verify(redisTemplate, never()).delete(anyString());
+    }
+
+    private static void assertMissingField(ThrowingCallable call) {
+        assertThatThrownBy(call).isInstanceOfSatisfying(YeogiException.class,
+                e -> assertThat(e.getErrorType()).isEqualTo(ErrorType.SMS_AUTH_MISSING_REQUIRED_FIELD));
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "\t\n"})
+    void sendCertificationWithoutPhoneNumberFailsWithoutStoringCode(String phone) {
+        assertMissingField(() -> userService.sendCertification(phone));
+        verifyNoInteractions(valueOps, codeLogger);
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "\t"})
+    void verifyCertificationWithoutCodeFailsWithoutTouchingRedis(String code) {
+        assertMissingField(() -> userService.verifyCertification(new VerifyCertificationRequest(PHONE, code)));
+        verifyNoInteractions(valueOps);
+        verify(redisTemplate, never()).delete(anyString());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" "})
+    void verifyCertificationWithoutPhoneNumberFailsWithoutTouchingRedis(String phone) {
+        assertMissingField(() -> userService.verifyCertification(new VerifyCertificationRequest(phone, "1234")));
+        verifyNoInteractions(valueOps);
+    }
+
+    @Test
+    void verifyCertificationWithoutBodyFails() {
+        assertMissingField(() -> userService.verifyCertification(null));
+        assertMissingField(() -> userService.verifyCertification(new VerifyCertificationRequest(null, null)));
+        verifyNoInteractions(valueOps);
     }
 }
