@@ -1,0 +1,602 @@
+{
+  "stage": "code-generation",
+  "unit": "u10-settlement-statement",
+  "upstream_ids": [
+    "FR11.1",
+    "FR11.3",
+    "FR14.1",
+    "FR14.2",
+    "FR14.3",
+    "FR14.5",
+    "FR15.1",
+    "FR15.2",
+    "FR15.3",
+    "FR16.1",
+    "FR16.2",
+    "FR16.3",
+    "FR16.4",
+    "FR17.1",
+    "FR17.2",
+    "FR17.3",
+    "FR17.4",
+    "FR18.1",
+    "FR18.2",
+    "FR18.3",
+    "FR18.4",
+    "FR18.5",
+    "FR19.1",
+    "FR19.2",
+    "FR19.3",
+    "FR19.4",
+    "FR19.5",
+    "FR20.1",
+    "FR20.2",
+    "FR20.3",
+    "FR21.3",
+    "FR22.1",
+    "FR22.2",
+    "FR23.1",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR1.6",
+    "NFR1.7",
+    "NFR2.2",
+    "NFR6.26",
+    "NFR6.27",
+    "NFR6.28",
+    "NFR6.29",
+    "NFR6.30",
+    "NFR5.4",
+    "NFR3.10",
+    "NFR3.11",
+    "NFR3.12",
+    "NFR3.13",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR7.39",
+    "NFR7.40",
+    "NFR7.41",
+    "NFR7.42",
+    "NFR7.43",
+    "NFR7.44",
+    "NFR7.45",
+    "NFR8.10",
+    "NFR8.11",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR3.4",
+    "BR3.5",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR5.1",
+    "BR5.2",
+    "BR5.3",
+    "BR5.4",
+    "BR5.5",
+    "BR5.6",
+    "BR6.1",
+    "BR6.2",
+    "BR6.3",
+    "BR6.4",
+    "BR6.5",
+    "BR7.1",
+    "BR7.2",
+    "BR7.3",
+    "BR7.4",
+    "BR7.5",
+    "BR8.1",
+    "BR8.2",
+    "BR8.3",
+    "BR9.1",
+    "BR10.1",
+    "BR10.2"
+  ],
+  "coverage": [
+    {
+      "id": "FR11.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "FR11.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "FR14.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "FR14.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "FR14.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "FR14.5",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "FR15.1",
+      "status": "OK",
+      "target": "settlement-service/tests/test_statement_unit.py"
+    },
+    {
+      "id": "FR15.2",
+      "status": "OK",
+      "target": "settlement-service/tests/test_statement_unit.py"
+    },
+    {
+      "id": "FR15.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "FR16.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_jobs.py"
+    },
+    {
+      "id": "FR16.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "FR16.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "FR16.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "FR17.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "id": "FR17.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "FR17.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "FR17.4",
+      "status": "OK",
+      "target": "settlement-service/tests/test_statement_unit.py"
+    },
+    {
+      "id": "FR18.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "FR18.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "FR18.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "FR18.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "FR18.5",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "id": "FR19.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "FR19.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "FR19.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "FR19.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "id": "FR19.5",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "FR20.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "FR20.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "FR20.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "FR21.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "FR22.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "FR22.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "FR23.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_performance.py"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_performance.py"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_performance.py"
+    },
+    {
+      "id": "NFR1.7",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_performance.py"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "settlement-service/tests/test_statement_unit.py"
+    },
+    {
+      "id": "NFR6.26",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "NFR6.27",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "NFR6.28",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "NFR6.29",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "NFR6.30",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "settlement-service/tests/test_statement_unit.py"
+    },
+    {
+      "id": "NFR3.10",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "NFR3.11",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "NFR3.12",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "NFR3.13",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "NFR7.39",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "id": "NFR7.40",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "NFR7.41",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "NFR7.42",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "NFR7.43",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "NFR7.44",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "NFR7.45",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "NFR8.10",
+      "status": "OK",
+      "target": "scripts/baseline/run-scenarios.sh"
+    },
+    {
+      "id": "NFR8.11",
+      "status": "OK",
+      "target": "scripts/verify-settlement.sh"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "settlement-service/tests/test_statement_unit.py"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "settlement-service/tests/test_statement_unit.py"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "settlement-service/tests/test_statement_unit.py"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "settlement-service/tests/test_statement_unit.py"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "BR3.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "BR3.5",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_generation.py"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "BR5.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "BR5.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "BR5.5",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "BR5.6",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "BR6.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "BR6.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "BR6.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "BR6.5",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "BR7.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "BR7.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "BR7.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "BR7.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "BR7.5",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_api.py"
+    },
+    {
+      "id": "BR8.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "id": "BR8.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "id": "BR8.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_confirm.py"
+    },
+    {
+      "id": "BR9.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_reflection.py"
+    },
+    {
+      "id": "BR10.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    },
+    {
+      "id": "BR10.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/test_payout_and_concurrency.py"
+    }
+  ]
+}
