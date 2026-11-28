@@ -23,4 +23,4 @@ Test instructions: aidlc/spaces/default/intents/261127-host-settlement-spec/cons
 - B. Request Changes
 - C. I'll edit the files
 
-[Answer]:
+[Answer]: A. Approve Plan

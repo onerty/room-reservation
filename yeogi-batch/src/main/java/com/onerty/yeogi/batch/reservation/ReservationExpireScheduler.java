@@ -37,6 +37,8 @@ public class ReservationExpireScheduler {
     private final Clock clock;
     private final AtomicLong sequence = new AtomicLong();
     private final ThreadPoolTaskScheduler scheduler = new ThreadPoolTaskScheduler();
+    /** 다시 시도하기 전 대기. 시험이 줄입니다. */
+    Duration retryDelay = RETRY_DELAY;
 
     public ReservationExpireScheduler(JobLauncher jobLauncher, @Qualifier("reservationExpireJob") Job job,
                                       ReservationExpiryProperties properties, Clock clock) {
@@ -59,7 +61,7 @@ public class ReservationExpireScheduler {
             return;
         }
         try {
-            Thread.sleep(RETRY_DELAY.toMillis());
+            Thread.sleep(retryDelay.toMillis());
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             return;
@@ -67,7 +69,7 @@ public class ReservationExpireScheduler {
         launch();
     }
 
-    private boolean launch() {
+    boolean launch() {
         try {
             jobLauncher.run(job, new JobParametersBuilder()
                     .addLong("runAt", clock.millis())
