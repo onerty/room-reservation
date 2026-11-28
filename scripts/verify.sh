@@ -134,7 +134,7 @@ stage_spring() (
 )
 
 stage_python() {
-  echo "Python 검증 단계 건너뜀"
+  bash scripts/verify-settlement.sh
 }
 
 stage_e2e() {

@@ -53,6 +53,16 @@ jobs:
         ./gradlew :yeogi-host:build -x test
         ./gradlew :yeogi-batch:build -x test
 
+    - name: Set up uv (settlement-service)
+      uses: astral-sh/setup-uv@v6
+      with:
+        enable-cache: true
+        cache-dependency-glob: settlement-service/uv.lock
+
+    - name: Install Python (settlement-service/.python-version)
+      working-directory: settlement-service
+      run: uv python install
+
     - name: Run Tests
       env:
         DB_URL: jdbc:mysql://127.0.0.1:3306/yeogi

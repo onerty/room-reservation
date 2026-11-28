@@ -46,7 +46,10 @@ def app(app_without_db: FastAPI) -> FastAPI:
 def test_framework_validation_error_becomes_400(app: FastAPI) -> None:
     response = TestClient(app).post("/test/validate", json={"value": "x", "extra": 1})
     assert response.status_code == 400
-    assert response.json() == {"code": "VALIDATION_ERROR", "message": "요청 형식이 올바르지 않습니다"}
+    assert response.json() == {
+        "code": "VALIDATION_ERROR",
+        "message": "요청 형식이 올바르지 않습니다",
+    }
 
 
 def test_unhandled_error_is_500_without_internals_and_logged_with_request_id(

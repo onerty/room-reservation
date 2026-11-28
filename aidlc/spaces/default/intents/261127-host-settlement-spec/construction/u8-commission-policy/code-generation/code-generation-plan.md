@@ -74,26 +74,26 @@
 - 추적: FR11.2, FR12.1, BR4.1~BR4.3, NFR3.5, NFR3.7, NFR3.8, NFR5.3, NFR6.1~NFR6.8
 
 ### Step 10: API·공통 골격 - 테스트 작성·실행
-- [ ] `tests/test_auth.py`(DB 없음): 정상 ADMIN·HOST 토큰, 토큰 없음, Bearer 형식 오류, alg none, HS256(공개 키를 비밀 키로 서명), kid 없음, 형식이 틀린 kid(`../x`), 모르는 kid, 만료 1초 경과, iat 미래 31초, iss 다름, sub·typ·iat·exp·jti 각각 누락, sub 65자, typ 목록 밖, HOST hostId 없음, 두 kid 키 모두 성공, 빈 키 디렉터리·형식 오류 파일·1,024비트 키로 적재 실패 (NFR6.2, NFR6.3, BR4.2)
-- [ ] `tests/test_errors_and_logging.py`(DB 없음, 테스트용 경로 사용): 422→400 변환, 500 응답 본문과 `X-Request-ID`가 ERROR 로그와 같음, 들어온 `X-Request-ID` 무시, 401 로그에 reason이 있고 토큰 문자열 없음 (NFR3.7, NFR6.7, NFR6.8)
-- [ ] `tests/db/test_api_commission_rates.py`(`db`): ADMIN 등록 201·목록 200(내림차순, rate "10.50", `Z` 표기), CUSTOMER·HOST 403, 토큰 없음 401, 모르는 필드·null·숫자 rate·시간대 없음 400, 409 두 종류, 같은 본문 재전송 409·저장 1건, PUT·PATCH·DELETE 405, 등록 로그 필드 (FR12.1~FR12.3, NFR3.2, NFR5.1, NFR5.3, NFR6.1, NFR6.6)
-- [ ] `tests/db/test_health_and_startup.py`(`db`): `/health` 200, 잘못된 DB URL에서 503, 시작 확인 실패(설정 누락, 키 없음, DB 접속 불가, 리비전 미적용) (NFR3.5, NFR3.8)
-- [ ] `tests/db/test_performance.py`(`db`, `perf`): 버전 1,000개 생성 후 무작위 시각 1,000회 조회 시간 측정(20초 초과 시 실패, 측정값 출력), 목록·등록 요청 시간 측정(3초 초과 시 실패) (NFR1.1, NFR1.2, performance-design 3절)
-- [ ] 실행: DB 없는 테스트 실행. `db` 테스트는 #13·#25 병합 후
+- [x] `tests/test_auth.py`(DB 없음): 정상 ADMIN·HOST 토큰, 토큰 없음, Bearer 형식 오류, alg none, HS256(공개 키를 비밀 키로 서명), kid 없음, 형식이 틀린 kid(`../x`), 모르는 kid, 만료 1초 경과, iat 미래 31초, iss 다름, sub·typ·iat·exp·jti 각각 누락, sub 65자, typ 목록 밖, HOST hostId 없음, 두 kid 키 모두 성공, 빈 키 디렉터리·형식 오류 파일·1,024비트 키로 적재 실패 (NFR6.2, NFR6.3, BR4.2)
+- [x] `tests/test_errors_and_logging.py`(DB 없음, 테스트용 경로 사용): 422→400 변환, 500 응답 본문과 `X-Request-ID`가 ERROR 로그와 같음, 들어온 `X-Request-ID` 무시, 401 로그에 reason이 있고 토큰 문자열 없음 (NFR3.7, NFR6.7, NFR6.8)
+- [x] `tests/db/test_api_commission_rates.py`(`db`): ADMIN 등록 201·목록 200(내림차순, rate "10.50", `Z` 표기), CUSTOMER·HOST 403, 토큰 없음 401, 모르는 필드·null·숫자 rate·시간대 없음 400, 409 두 종류, 같은 본문 재전송 409·저장 1건, PUT·PATCH·DELETE 405, 등록 로그 필드 (FR12.1~FR12.3, NFR3.2, NFR5.1, NFR5.3, NFR6.1, NFR6.6)
+- [x] `tests/db/test_health_and_startup.py`(`db`): `/health` 200, 잘못된 DB URL에서 503, 시작 확인 실패(설정 누락, 키 없음, DB 접속 불가, 리비전 미적용) (NFR3.5, NFR3.8)
+- [x] `tests/db/test_performance.py`(`db`, `perf`): 버전 1,000개 생성 후 무작위 시각 1,000회 조회 시간 측정(20초 초과 시 실패, 측정값 출력), 목록·등록 요청 시간 측정(3초 초과 시 실패) (NFR1.1, NFR1.2, performance-design 3절)
+- [x] 실행: DB 없는 테스트 실행. `db` 테스트는 #13·#25 병합 후
 
 ### Step 11: 프런트엔드
 - 해당 없음. 프런트엔드가 없습니다(unit-of-work U8, contract C7 관리자 클라이언트는 범위 밖).
 
 ### Step 12: 환경·빌드 구성
-- [ ] 새 스크립트 `scripts/verify-settlement.sh`: cicd-pipeline 1절 1~11단계(`pyproject.toml` 없으면 건너뜀 한 줄, `uv` 확인, `DB_URL` 해석, 정산 격리 스키마 `${VERIFY_DB_NAME:-yeogi_verify}_stl` 이름 검사·생성·`trap` 정리, `SETTLEMENT_DB_URL`·`SETTLEMENT_MIGRATION_DB_URL` 생성(URL 인코딩, 앱·마이그레이션 URL 모두 `MIGRATION_DB_*` 계정 우선·없으면 `DB_*`), `uv sync --locked`, `ruff check`, `ruff format --check`, `alembic upgrade head`, `pytest --cov=settlement --cov-fail-under=80`). `.env` 읽기는 `verify.sh`와 같은 방식. `mysql_cli`는 `scripts/migration/mysql-cli.sh`를 그대로 씀
-- [ ] `scripts/verify.sh`의 `stage_python` 본문만 `bash scripts/verify-settlement.sh` 호출로 바꿈. `stage_spring`, `stage_e2e`, 호출 순서는 그대로 (NFR8.1, TS-U8-12)
-- [ ] `.github/workflows/main.yml`: `Run Tests` 앞에 `astral-sh/setup-uv` 단계(캐시, `settlement-service/uv.lock` 기준)와 `uv python install`(작업 디렉터리 `settlement-service`) 추가. 트리거·비밀값은 그대로 (TS-U8-13)
+- [x] 새 스크립트 `scripts/verify-settlement.sh`: cicd-pipeline 1절 1~11단계(`pyproject.toml` 없으면 건너뜀 한 줄, `uv` 확인, `DB_URL` 해석, 정산 격리 스키마 `${VERIFY_DB_NAME:-yeogi_verify}_stl` 이름 검사·생성·`trap` 정리, `SETTLEMENT_DB_URL`·`SETTLEMENT_MIGRATION_DB_URL` 생성(URL 인코딩, 앱·마이그레이션 URL 모두 `MIGRATION_DB_*` 계정 우선·없으면 `DB_*`), `uv sync --locked`, `ruff check`, `ruff format --check`, `alembic upgrade head`, `pytest --cov=settlement --cov-fail-under=80`). `.env` 읽기는 `verify.sh`와 같은 방식. `mysql_cli`는 `scripts/migration/mysql-cli.sh`를 그대로 씀
+- [x] `scripts/verify.sh`의 `stage_python` 본문만 `bash scripts/verify-settlement.sh` 호출로 바꿈. `stage_spring`, `stage_e2e`, 호출 순서는 그대로 (NFR8.1, TS-U8-12)
+- [x] `.github/workflows/main.yml`: `Run Tests` 앞에 `astral-sh/setup-uv` 단계(캐시, `settlement-service/uv.lock` 기준)와 `uv python install`(작업 디렉터리 `settlement-service`) 추가. 트리거·비밀값은 그대로 (TS-U8-13)
 - 추적: TS-U8-12, TS-U8-13, NFR8.1, NFR6.4
 
 ### Step 13: 문서와 추적
-- [ ] 새 파일 `settlement-service/README.md`: 환경 변수 표, 로컬 실행(`alembic upgrade head` 후 `uvicorn`, 포트 8086), 시험용 키 만드는 법, 테스트 명령
-- [ ] `code-summary.md`, `source-manifest.json`, `traceability.json` 작성(Step 5 산출물). 실행하지 않은 `db` 테스트와 이유 기록
-- [ ] `construction/github-tracking.md`의 U8 행을 브랜치 `feature-2/u8-commission-policy`, 상태 "구현 중"으로 갱신
+- [x] 새 파일 `settlement-service/README.md`: 환경 변수 표, 로컬 실행(`alembic upgrade head` 후 `uvicorn`, 포트 8086), 시험용 키 만드는 법, 테스트 명령
+- [x] `code-summary.md`, `source-manifest.json`, `traceability.json` 작성(Step 5 산출물). 실행하지 않은 `db` 테스트와 이유 기록
+- [x] `construction/github-tracking.md`의 U8 행을 브랜치 `feature-2/u8-commission-policy`, 상태 "구현 중"으로 갱신
 
 ## 설계와 다른 점
 
