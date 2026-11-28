@@ -10585,3 +10585,469 @@
 **Message Id**: 52a831fc
 
 ---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T19:42:26Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: abfb7fc6a8dd8be0a
+**Message**: 한국어로 말해줘
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T19:42:48Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 0cefb09e
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u9-source-ingestion/code-generation/code-generation-questions.md","entries":{"Plan Approval":"84fd072cdee53de4"}}
+
+---
+
+## Workflow Unparked
+**Timestamp**: 2026-11-28T19:42:58Z
+**Event**: WORKFLOW_UNPARKED
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T19:45:01Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-design-questions.md
+**Context**: construction > u10-settlement-statement > functional-design > functional-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-11-28T19:45:10Z
+**Event**: DECISION_RECORDED
+**Stage**: functional-design
+**Decision**: U10 Functional Design 정책 4건(Q1 대사 경고 시 확정, Q2 늦게 발견된 거래, Q3 확정 기한 초과, Q4 초기 반영 합산 환불 표시)
+**Options**: Q1~Q4 각 A(권장)/B/C/X
+**Unit**: u10-settlement-statement
+**Question Id**: afb42fc9
+**Question Type**: stage-question
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:00e8798d64a5b106c6e5850dbc6787812f8f732dc2127c46aa3410d572665bc9
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T19:47:12Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: picker
+**Picked**: ["관련 경고만 사유로 해제 (Recommended)","조정 항목으로 반영 (Recommended)","자동 확정 없이 표시 (Recommended)","합계 포함+내역 표시 (Recommended)"]
+**Message Id**: ec4b1de3
+**Open Questions**: afb42fc9
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-design-questions.md","entries":{"Q1":"6596a26414656560","Q2":"3cce002b78fe6698","Q3":"65274f8574750180","Q4":"d4e3e794224d32d8"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T19:47:12Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: Q1. 대사 경고가 있을 때 정산서 확정은 어떻게 할까요? (관련 경고: 그 숙소·호스트의 격리·충돌·보류·귀속 확인 건. 전역 경고: 빈틈·건수 불일치처럼 숙소를 알 수 없는 건)
+**Reply**: 관련 경고만 사유로 해제 (Recommended)
+**Options**: ["관련 경고만 사유로 해제 (Recommended)","경고만 표시","경고 있으면 확정 불가"]
+**Recommended**: ["관련 경고만 사유로 해제"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T19:47:12Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: Q2. M월 정산서 확정 뒤 체크아웃이 M월인 거래가 늦게 발견되면 어떻게 반영할까요? (확정 항목은 바꿀 수 없음, FR17.2)
+**Reply**: 조정 항목으로 반영 (Recommended)
+**Options**: ["조정 항목으로 반영 (Recommended)","다음 달 정산 항목으로","관리자 수동 처리"]
+**Recommended**: ["조정 항목으로 반영"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T19:47:12Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: Q3. 지급 예정일(대상 월 다음 달 10일) 0시까지 초안이 확정되지 않으면 어떻게 할까요?
+**Reply**: 자동 확정 없이 표시 (Recommended)
+**Options**: ["자동 확정 없이 표시 (Recommended)","기한에 자동 확정","확정 시 예정일 미룸"]
+**Recommended**: ["자동 확정 없이 표시"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-11-28T19:47:12Z
+**Event**: QUESTION_REPLIED
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question**: Q4. 초기 반영 원천 거래의 운영 시작 전 환불 합산 금액은 정산 항목에 어떻게 보여 줄까요? (계산 결과는 모든 안이 같음)
+**Reply**: 합계 포함+내역 표시 (Recommended)
+**Options**: ["합계 포함+내역 표시 (Recommended)","합계 하나만","별도 조정 항목"]
+**Recommended**: ["합계 포함+내역 표시"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-11-28T19:47:20Z
+**Event**: QUESTION_ANSWERED
+**Stage**: functional-design
+**Details**: Q1 A, Q2 A, Q3 A, Q4 A (모두 권장안)
+**Unit**: u10-settlement-statement
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T19:50:05Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/entities.md
+**Context**: construction > u10-settlement-statement > functional-design > entities.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T19:50:12Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/entities.md
+**Context**: construction > u10-settlement-statement > functional-design > entities.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T19:50:16Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/entities.md
+**Context**: construction > u10-settlement-statement > functional-design > entities.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T19:52:11Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/rules.md
+**Context**: construction > u10-settlement-statement > functional-design > rules.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T19:52:23Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: a8c31a9a
+**Open Questions**: afb42fc9
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-design-questions.md","entries":{"Q1":"6596a26414656560","Q2":"3cce002b78fe6698","Q3":"65274f8574750180","Q4":"d4e3e794224d32d8","답변 기록":"4ae5d579d5f6a30c"}}
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T19:53:54Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md
+**Context**: construction > u10-settlement-statement > functional-design > functional-spec.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:54:10Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7611c983
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:54:10Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7611c983
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/traceability.json
+**Duration ms**: 78
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:54:11Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6720bd53
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:54:11Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6720bd53
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:54:11Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9ed256e5
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:54:11Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9ed256e5
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md
+**Duration ms**: 81
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:54:16Z
+**Event**: SENSOR_FIRED
+**Fire id**: a130394b
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:54:16Z
+**Event**: SENSOR_PASSED
+**Fire id**: a130394b
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/entities.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:54:16Z
+**Event**: SENSOR_FIRED
+**Fire id**: 02059ac6
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:54:16Z
+**Event**: SENSOR_PASSED
+**Fire id**: 02059ac6
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/entities.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:54:16Z
+**Event**: SENSOR_FIRED
+**Fire id**: e29619f0
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:54:16Z
+**Event**: SENSOR_PASSED
+**Fire id**: e29619f0
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/rules.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:54:16Z
+**Event**: SENSOR_FIRED
+**Fire id**: c3639645
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:54:17Z
+**Event**: SENSOR_PASSED
+**Fire id**: c3639645
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/rules.md
+**Duration ms**: 72
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T19:54:22Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u10-settlement-statement
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:6824fe1b7e36a85cfd6fe004447a346217ae9e5f23cac2d63f20ed5949b2ee13
+**Request Id**: review:b8d0f0831624dc7250cc72bace6fbcab
+**Review File**: .aidlc-engine/reviews/functional-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.b8d0f0831624dc7250cc72bace6fbcab.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T19:54:45Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T19:54:56Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a6dc458a930ca7b42
+**Message**: 계속 진행해 줘
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T19:55:27Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec (unit u10-settlement-statement)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T19:55:28Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec (unit u10-settlement-statement)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T19:55:54Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec (unit u10-settlement-statement)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T19:55:57Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec (unit u10-settlement-statement)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T19:57:04Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/functional-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.b8d0f0831624dc7250cc72bace6fbcab.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u10-settlement-statement > 1de8f7fd3c65264b > 1.b8d0f0831624dc7250cc72bace6fbcab.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T19:57:15Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T19:57:15Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: ade1afe93d4219695
+**Review File Digest**: .aidlc-engine/reviews/functional-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.b8d0f0831624dc7250cc72bace6fbcab.review.md=2f012edea79afff1daef7adac9ec4d19757306556bca17f7d53b26d1bf1223dc
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T19:57:28Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u10-settlement-statement
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:6824fe1b7e36a85cfd6fe004447a346217ae9e5f23cac2d63f20ed5949b2ee13
+**Artifact Fingerprint**: sha256:6824fe1b7e36a85cfd6fe004447a346217ae9e5f23cac2d63f20ed5949b2ee13
+**Request Id**: review:b8d0f0831624dc7250cc72bace6fbcab
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:802b8d26f7f0b68c4c393f51942b172ac1d14263222f00e78fc7afd5079b77a8
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:58:00Z
+**Event**: SENSOR_FIRED
+**Fire id**: f0d906ca
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:58:00Z
+**Event**: SENSOR_PASSED
+**Fire id**: f0d906ca
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/traceability.json
+**Duration ms**: 87
+
+---
