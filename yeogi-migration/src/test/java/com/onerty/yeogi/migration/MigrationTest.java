@@ -26,6 +26,8 @@ class MigrationTest {
     private static final String V3 = "V3__settlement_event.sql";
     private static final String V4 = "V4__identity_accounts.sql";
     private static final String V5 = "V5__reservation_attribution_cancel_type.sql";
+    private static final String V6 = "V6__terms_unique_title_version.sql";
+    private static final String V6_GUARD = "terms_has_duplicate_title_version_rows_resolve_before_V6";
     private String schema;
     private String url;
     private String username;
@@ -59,11 +61,11 @@ class MigrationTest {
 
     @Test
     void createsBusinessTablesAndBatchMetadataOnEmptySchema() throws SQLException {
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(6);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(7);
         assertThat(read("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() "
                 + "AND table_name <> 'flyway_schema_history'")).isEqualTo("25");
-        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IN ('1','1.1','2','3','4','5')"))
-                .isEqualTo("6");
+        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IN ('1','1.1','2','3','4','5','6')"))
+                .isEqualTo("7");
     }
 
     @Test
@@ -171,6 +173,72 @@ class MigrationTest {
     }
 
     @Test
+    void addsUniqueTitleVersionConstraintToTerms() throws SQLException {
+        flyway().migrate();
+        assertThat(read("SELECT GROUP_CONCAT(CONCAT(INDEX_NAME, ':', NON_UNIQUE, ':', SEQ_IN_INDEX, ':', COLUMN_NAME) "
+                + "ORDER BY SEQ_IN_INDEX) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() "
+                + "AND TABLE_NAME = 'terms' AND INDEX_NAME = 'uk_terms_title_version'"))
+                .isEqualTo("uk_terms_title_version:0:1:title,uk_terms_title_version:0:2:version");
+        assertThat(read("SELECT CONSTRAINT_TYPE FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() "
+                + "AND TABLE_NAME = 'terms' AND CONSTRAINT_NAME = 'uk_terms_title_version'")).isEqualTo("UNIQUE");
+        assertThat(read("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() "
+                + "AND TABLE_NAME = 'v6_terms_duplicate_guard'")).isEqualTo("0"); // 검사 표는 임시 표라 남지 않음
+    }
+
+    @Test
+    void termsRejectSameTitleAndVersionButAllowOtherVersionsAndNulls() throws SQLException {
+        flyway().migrate();
+        execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, 'PRIVACY_POLICY', 1)");
+        execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, 'PRIVACY_POLICY', 2)");
+        execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, 'MARKETING_CONSENT', 1)");
+        execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, NULL, NULL)");
+        execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, NULL, NULL)");
+        assertThatThrownBy(() -> execute(url, "INSERT INTO terms (is_required, title, version) VALUES (0, 'PRIVACY_POLICY', 2)"))
+                .isInstanceOf(SQLException.class).hasMessageContaining("uk_terms_title_version");
+        assertThat(read("SELECT COUNT(*) FROM terms")).isEqualTo("5");
+    }
+
+    @Test
+    void existingDuplicateTermsStopV6WithClearMessageAndKeepRows() throws Exception {
+        existingSchema();
+        execute(url, "INSERT INTO terms (term_id, is_required, title, version, content) VALUES (11, 1, 'PRIVACY_POLICY', 2, 'a')");
+        execute(url, "INSERT INTO terms (term_id, is_required, title, version, content) VALUES (12, 1, 'PRIVACY_POLICY', 2, 'b')");
+        execute(url, "INSERT INTO terms (term_id, is_required, title, version, content) VALUES (13, 1, NULL, NULL, 'n')");
+        execute(url, "INSERT INTO terms (term_id, is_required, title, version, content) VALUES (14, 1, NULL, NULL, 'n')");
+
+        assertThatThrownBy(() -> flyway().migrate()).isInstanceOf(FlywayException.class).hasMessageContaining(V6_GUARD);
+
+        // 자동 삭제 없음, 제약도 생기지 않음, V5까지는 적용됨
+        assertThat(read("SELECT GROUP_CONCAT(term_id ORDER BY term_id) FROM terms")).isEqualTo("11,12,13,14");
+        assertThat(read("SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() "
+                + "AND TABLE_NAME = 'terms' AND INDEX_NAME = 'uk_terms_title_version'")).isEqualTo("0");
+        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE version = '5' AND success")).isEqualTo("1");
+        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE version = '6' AND success")).isEqualTo("0");
+
+        // MySQL DDL은 트랜잭션으로 되돌릴 수 없어 Flyway가 실패 기록(success=0)을 남깁니다. 검사가 첫 문장이라 바뀐 구조는 없습니다.
+        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE version = '6' AND NOT success")).isEqualTo("1");
+        assertThatThrownBy(() -> flyway().migrate()).isInstanceOf(FlywayException.class); // 실패 기록이 있으면 다시 막힘
+
+        // 사람이 중복을 정리하고(시험에서는 직접 정리) 실패 기록을 repair로 지우면 같은 마이그레이션이 이어서 적용됩니다.
+        execute(url, "UPDATE terms SET version = 3 WHERE term_id = 12");
+        Flyway retry = flyway();
+        retry.repair();
+        assertThat(retry.migrate().migrationsExecuted).isEqualTo(1);
+        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE version = '6' AND success")).isEqualTo("1");
+        assertThat(read("SELECT COUNT(*) FROM terms")).isEqualTo("4");
+    }
+
+    @Test
+    void existingDistinctTermsPassV6() throws Exception {
+        existingSchema();
+        execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, 'PRIVACY_POLICY', 1)");
+        execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, 'PRIVACY_POLICY', 2)");
+        execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, 'TERMS_OF_SERVICE', 1)");
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(6);
+        assertThat(read("SELECT COUNT(*) FROM terms")).isEqualTo("3");
+    }
+
+    @Test
     void rerunMakesNoChanges() {
         flyway().migrate();
         assertThat(flyway().migrate().migrationsExecuted).isZero();
@@ -179,7 +247,7 @@ class MigrationTest {
     @Test
     void baselinesExistingSchemaAndPreservesBusinessData() throws Exception {
         existingSchema();
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(5);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(6);
         assertThat(read("SELECT type FROM flyway_schema_history WHERE version='1'")).isEqualTo("BASELINE");
         assertThat(read("SELECT nickname FROM users WHERE user_id=73")).isEqualTo("fixture");
         assertThat(read("SELECT COUNT(*) FROM users")).isEqualTo("1");
@@ -270,7 +338,7 @@ class MigrationTest {
     }
 
     private void copyMigrations(Path directory) throws Exception {
-        for (String name : new String[]{V1, V1_1, V2, V3, V4, V5}) {
+        for (String name : new String[]{V1, V1_1, V2, V3, V4, V5, V6}) {
             try (var input = getClass().getResourceAsStream("/db/migration/" + name)) {
                 Files.copy(input, directory.resolve(name));
             }

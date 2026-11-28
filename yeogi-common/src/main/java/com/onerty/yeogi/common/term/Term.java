@@ -7,7 +7,8 @@ import lombok.*;
 
 
 @Entity
-@Table(name = "terms")
+// (title, version) 고유 제약(#72, V6). 이름은 마이그레이션과 같아야 verify.sh의 Hibernate 기준 스키마 비교가 통과합니다.
+@Table(name = "terms", uniqueConstraints = @UniqueConstraint(name = "uk_terms_title_version", columnNames = {"title", "version"}))
 @Getter
 @Setter
 @NoArgsConstructor

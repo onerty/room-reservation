@@ -33,3 +33,11 @@ Hibernate 6.6.8의 `create` 경로에서는 표준 정렬 전략이 추정 저�
    Flyway 자동 baseline은 이력이 없는 기존 스키마를 버전 1로 기록한 뒤 1.1과 2를 적용합니다.
 4. 성공 이력 `1 BASELINE`, `1.1 SQL`, `2 SQL`을 확인하고 동일 명령으로 재실행해 추가 적용이 0건인지 확인합니다. 최종 테이블은 업무 13개, 이력 1개, Batch 메타 9개입니다. 업무 구조와 행 수를 백업 복원본과 비교하고, 앱 기동 시 Hibernate 검증과 Batch 초기화 설정을 확인합니다. Batch의 사용자 정의 기동 runner는 실제 Job을 호출하므로 DB 변경 없는 기동 점검에서는 runner를 제외합니다.
 5. 실패하면 앱 재개와 반복 적용을 중단하고 이력, 로그, 실패 시점 DB를 보존합니다. 적용 전 덤프를 별도 스키마에 복원해 검증한 뒤 해당 복원본을 복구 기준으로 사용합니다. MySQL DDL은 부분 적용될 수 있으므로 DB 구조와 데이터를 먼저 복구합니다. `flyway repair`는 필요할 때 이후에 이력을 정리하는 데 사용합니다.
+
+## V6 약관 (title, version) 고유 제약(#72)
+
+- `V6__terms_unique_title_version.sql`은 `terms`에 `uk_terms_title_version`(title, version) 고유 제약을 더합니다. 적용 전에 개발·운영 스키마에서 중복을 `SELECT`로 확인합니다:
+  `SELECT title, version, COUNT(*) FROM terms WHERE title IS NOT NULL AND version IS NOT NULL GROUP BY title, version HAVING COUNT(*) > 1;`
+- 중복 행이 있으면 V6은 행을 지우지 않고 첫 문장에서 `Check constraint 'terms_has_duplicate_title_version_rows_resolve_before_V6' is violated.`로 멈춥니다. 바뀐 구조는 없지만 MySQL DDL은 되돌릴 수 없어 Flyway가 V6 실패 기록(success=0)을 남깁니다.
+- 중복 정리 방법은 사람이 정합니다. 정리한 뒤 `flyway repair`로 V6 실패 기록을 지우고 다시 적용합니다.
+

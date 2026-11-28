@@ -7,3 +7,6 @@
 ALTER TABLE `reservation` DROP FOREIGN KEY `fk_reservation_accommodation`, DROP FOREIGN KEY `fk_reservation_host`;
 ALTER TABLE `reservation` DROP INDEX `fk_reservation_accommodation`, DROP INDEX `fk_reservation_host`;
 ALTER TABLE `reservation` DROP COLUMN `cancel_type`, DROP COLUMN `accommodation_id`, DROP COLUMN `host_id`;
+
+-- V6__terms_unique_title_version.sql (#72)
+ALTER TABLE `terms` DROP INDEX `uk_terms_title_version`;
