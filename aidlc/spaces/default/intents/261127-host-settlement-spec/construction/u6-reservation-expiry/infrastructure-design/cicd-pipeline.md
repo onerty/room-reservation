@@ -10,7 +10,7 @@
 |---|---|
 | yeogi-common `reservation/` | `ReservationExpiry`, `ExpiryOutcome`, `ReservationExpiredPayload`, `LockWaitScope` 신규 |
 | yeogi-batch `reservation/` | `ReservationExpireJobConfig` 다시 씀(Tasklet), `ReservationExpireTasklet`·`ExpiryTargetQuery`·`ReservationExpireScheduler`·`ReservationExpiryProperties` 신규, `ReservationExpireJobRunner` 지움, `ReservationRepository`의 쓰지 않는 조회 지움 |
-| yeogi-batch `src/test/resources/application.yaml` | 신규: `yeogi.batch.reservation-expiry.enabled: false` |
+| `yeogi-batch/build.gradle` | `test` 작업에 `systemProperty 'yeogi.batch.reservation-expiry.enabled', 'false'`(시험 자원 `application.yaml`은 만들지 않음: infrastructure-specification 2절) |
 | yeogi-batch 시험 | `room/RoomGenerationJobTest`(지운 러너의 `@MockitoBean` 제거), 새 `reservation/` 시험: `ReservationExpireCharacterizationTest`(NFR8.19, 커밋 A), `ReservationExpiryFlowTest`(만료·건너뜀·이전 데이터·경계·시간대·로그·실행 기록: NFR7.61·7.65·7.67~7.71), `ReservationExpiryConcurrencyTest`(두 실행, 결제 두 방향, 결제 진행 중, 잠금 범위: NFR3.19·3.20·8.18), `ReservationExpiryKeysetTest`(NFR3.21), `ReservationExpiryFailureInjectionTest`(NFR7.63·7.64), `ReservationExpireSchedulerTest`(NFR8.21), `ReservationExpiryPerformanceTest`(NFR8.17) |
 | yeogi-common 시험 | `ReservationExpiredPayloadTest`(NFR7.62) |
 | yeogi-customer 시험 | `PaymentFlowTest`에 1건: 만료 뒤 결제 409 r0002(NFR7.67). `SettlementE2eProducerTest`에 R6 만료(reliability-design 4절) |
@@ -33,9 +33,17 @@
 - 변경 전 실행은 U4·U5와 같은 방식입니다.
   1. `yeogi_verify_u6_pre`를 만듭니다.
   2. `./gradlew :yeogi-migration:bootRun`을 실행합니다.
-  3. `./gradlew :yeogi-batch:test --tests '*ReservationExpireCharacterizationTest'`를 실행합니다. `DB_URL`과 `P6SPY_DB_URL`은 같은 스키마입니다.
+  3. 다음 환경 변수를 주고 `./gradlew :yeogi-batch:test --tests '*ReservationExpireCharacterizationTest'`를 실행합니다. `verify.sh`는 이 값들을 `stage_spring` 안에서만 만들므로 직접 줍니다.
+     - `DB_URL=jdbc:mysql://<호스트>/yeogi_verify_u6_pre<원래 질의 문자열>`
+     - `P6SPY_DB_URL=jdbc:p6spy:mysql://<같은 값>`
+     - `DB_USERNAME`·`DB_PASSWORD`(.env의 앱 계정)
+     - `SPRING_DATA_REDIS_DATABASE=1`, `SPRING_DOCKER_COMPOSE_ENABLED=false`
+     - 마이그레이션 단계에만 `MIGRATION_DB_USERNAME`·`MIGRATION_DB_PASSWORD`
+     - U4·U5의 실행 스크립트와 같고, 값은 출력하지 않습니다.
   4. 스키마를 지웁니다.
-- 특성 시험은 기존 작업을 `JobLauncherTestUtils`로 직접 실행합니다. 변경 전에는 기동 러너가 `@MockitoBean`이라 자동 실행되지 않고, 변경 뒤에는 시험 설정으로 스케줄러가 꺼져 있습니다.
+- 특성 시험은 기존 작업을 `JobLauncherTestUtils`로 직접 실행합니다.
+  - 커밋 A(변경 전)의 특성 시험과 `RoomGenerationJobTest`는 기동 러너 두 개(`ReservationExpireJobRunner`, `RoomGenerationJobRunner`)를 `@MockitoBean`으로 막습니다. 지금 `RoomGenerationJobTest`와 같은 방식입니다.
+  - 러너를 지우는 구현 커밋에서 두 시험의 `ReservationExpireJobRunner` `@MockitoBean` 줄을 함께 지웁니다. 그래서 컴파일이 깨지는 중간 커밋이 없습니다. 그 뒤에는 `build.gradle`의 시험 속성으로 스케줄러가 꺼져 있습니다.
 - 기준선 판정이 바뀌면 PR 본문에 적고 Main에 반영을 요청합니다. 예상은 변화 없음입니다(BA1 PASS 유지).
 
 ## 3. 병합

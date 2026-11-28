@@ -18,7 +18,7 @@
 | `ReservationExpireJobRunner` | yeogi-batch | 지움(기동 시 실행은 스케줄러의 첫 실행이 맡음) | NFR8.21 |
 | 작업 스케줄러 | yeogi-batch 스케줄러 설정 | `ThreadPoolTaskScheduler` 스레드 1개(이름 `reservation-expire-`). `@EnableScheduling`은 쓰지 않습니다 | NFR8.21, NFR3.22 |
 | 기존 시험 수정 | yeogi-batch `room/RoomGenerationJobTest` | 지운 `ReservationExpireJobRunner`의 `@MockitoBean`을 빼고 `yeogi.batch.reservation-expiry.enabled=false`를 줍니다 | F-2 |
-| 시험 설정 | yeogi-batch `src/test/resources/application.yaml`(새로 만듦) | 배치 시험은 기본으로 `yeogi.batch.reservation-expiry.enabled=false`입니다. 주기 시험(NFR8.21)만 `@SpringBootTest(properties = …enabled=true, fixed-delay 짧게)`로 켭니다 | F-2 |
+| 시험 설정 | `yeogi-batch/build.gradle` `test` 작업 `systemProperty` | 배치 시험은 기본으로 `yeogi.batch.reservation-expiry.enabled=false`입니다(같은 이름의 시험 자원 `application.yaml`은 main 설정을 가리므로 쓰지 않음, 인프라 리뷰 1차). 주기 시험(NFR8.21)만 `@SpringBootTest(properties = …enabled=true, fixed-delay 짧게)`로 켭니다 | F-2 |
 | 끝단 간 확장 | `yeogi-customer` 시험 `SettlementE2eProducerTest` + `settlement-service/tests/e2e` | R6 예약을 만들고 생성 시각을 당긴 뒤 `ReservationExpiry.expireOne`으로 만료. Python이 만료 기록·원천 거래 0건 확인 | NFR7.66 |
 
 ## 2. 의존 방향

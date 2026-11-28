@@ -11,13 +11,19 @@
 
 | 설정 키 | 기본값 | 뜻 |
 |---|---|---|
-| `yeogi.batch.reservation-expiry.enabled` | `true` | 주기 실행을 켬. 배치 시험 기본값은 `false`(`src/test/resources/application.yaml`) |
+| `yeogi.batch.reservation-expiry.enabled` | `true` | 주기 실행을 켬. 배치 시험은 `yeogi-batch/build.gradle`의 `test` 작업 `systemProperty`로 `false`를 줍니다(아래) |
 | `yeogi.batch.reservation-expiry.initial-delay` | `PT0S` | 기동 러너가 끝난 뒤 첫 실행까지 |
 | `yeogi.batch.reservation-expiry.fixed-delay` | `PT5M` | 직전 실행이 끝난 뒤 다음 실행까지(FR9.1) |
 | `yeogi.batch.reservation-expiry.grace` | `PT15M` | 생성 후 만료까지(FR9.2) |
 | `yeogi.batch.reservation-expiry.page-size` | `200` | 키셋 한 페이지 |
 | `yeogi.batch.reservation-expiry.max-per-run` | `10000` | 한 실행의 전체 상한(NFR8.17의 1,000 이상) |
 
+- **시험에서 끄는 방법**(인프라 리뷰 1차 Critical): `yeogi-batch/src/test/resources/application.yaml`은 만들지 않습니다. 같은 이름의 시험 자원은 main의 `application.yaml`을 합치지 않고 가려, 데이터 소스와 `spring.batch.job.enabled: false`가 사라지기 때문입니다.
+  - 대신 `yeogi-batch/build.gradle`에 `tasks.named('test') { systemProperty 'yeogi.batch.reservation-expiry.enabled', 'false' }`를 더합니다. 루트 `build.gradle`이 고객 모듈에 쓰는 것과 같은 방식입니다.
+  - 주기 시험(`ReservationExpireSchedulerTest`)만 `@SpringBootTest(properties = {"yeogi.batch.reservation-expiry.enabled=true", "…fixed-delay=PT1S"})`로 켭니다. `@SpringBootTest` 속성이 시스템 속성보다 우선합니다.
+- **기준선 키트 BA1**: `bootJar`로 실행하므로 시험 설정을 쓰지 않고 기본값으로 돕니다(enabled=true, initial-delay 0초).
+  - BA1은 작업 이름 `ReservationExpireJob`과 Spring Batch의 `Job: [SimpleJob: [name=ReservationExpireJob]] completed` 로그에 기댑니다. 그래서 작업 이름과 `JobLauncher`(TaskExecutorJobLauncher) 실행 방식을 유지합니다.
+  - 기준선 대상 예약은 `created_at`을 20분 당기므로 15분 기준에서도 만료됩니다.
 - 비밀값은 없습니다. 기존 DB·Redis 환경 변수를 그대로 씁니다. 새 환경 변수가 없으므로 `.env.sample`(사람의 파일)을 바꾸지 않습니다.
 - 운영에서 배치 앱은 지금처럼 하나만 띄웁니다. 둘을 띄워도 결과는 같습니다(scalability-design 1절).
 
