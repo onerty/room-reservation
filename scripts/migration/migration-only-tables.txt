@@ -1,0 +1,1 @@
+# Add migration-owned tables here when they are absent from Hibernate's schema.

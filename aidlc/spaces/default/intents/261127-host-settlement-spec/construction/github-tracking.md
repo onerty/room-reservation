@@ -14,7 +14,7 @@
 
 | 순서 | 단위 | Bolt | 선행 단위 | 이슈 | 브랜치 | PR | 상태 |
 |---|---|---|---|---|---|---|---|
-| 1 | U1 u1-schema-migration | B1 | - | [#1](https://github.com/onerty/room-reservation/issues/1) | - | - | 이슈 생성 |
+| 1 | U1 u1-schema-migration | B1 | - (선행: #23) | [#1](https://github.com/onerty/room-reservation/issues/1) | `feature-1/u1-schema-migration-pr` | [#26](https://github.com/onerty/room-reservation/pull/26) | PR 열림 |
 | 2 | U8 u8-commission-policy | B2 | - | [#2](https://github.com/onerty/room-reservation/issues/2) | - | - | 이슈 생성 |
 | 3 | U2 u2-settlement-outbox | B1 | U1 (#1) | [#3](https://github.com/onerty/room-reservation/issues/3) | - | - | 이슈 생성 |
 | 4 | U3 u3-identity-access | B3 | U1 (#1) | [#4](https://github.com/onerty/room-reservation/issues/4) | - | - | 이슈 생성 |
@@ -65,6 +65,8 @@ bolt-plan이 Bolt에만 배정하고 단위를 정하지 않았던 5건(U9 끝�
 
 ### 단위별 검증과 승인
 
+- 각 단위는 공통 검증 명령 `./scripts/verify.sh`와 해당 단위의 요구사항별 개별 테스트를 모두 실행합니다. 개별 테스트 명령과 결과는 단위 기록에 남깁니다(사람 승인, 메시지 6e9fac3e).
+
 - 모든 단위는 Code Generation을 거칩니다. Build and Test와 CI Pipeline은 도구가 전체 단위가 끝난 뒤 한 번 실행합니다. 그래서 단위별 검증(`./scripts/verify.sh`, 기준선 키트)은 project.md 규칙에 따라 각 단위의 Code Generation 뒤, PR을 열기 전에 합니다. 구현 단계 검증 명령을 물으면 `./scripts/verify.sh`로 답합니다.
 - `verify.sh`는 단위가 진행될수록 검증 범위를 넓힐 수 있게 만듭니다. U1에서 단계 1(Spring)만 있는 골격으로 만들고, 이후 단위는 기존 단계를 고치지 않고 자기 검증 단계를 추가합니다. 예: U8의 Python 단계, U9의 끝단 간 단계. 아직 만들지 않은 단위의 단계는 건너뛴다는 한 줄을 출력합니다. 만든 단위의 단계는 실행 환경이 없으면 실패합니다. 테스트를 건너뛰어 통과로 처리하지 않습니다(bolt-plan "검증 스크립트").
 - 단위마다 사람이 확인하고 승인합니다(Review each checkpoint). 앞 단위 PR이 머지되기 전에는 다음 단위를 시작하지 않습니다.
@@ -94,5 +96,18 @@ bolt-plan이 Bolt에만 배정하고 단위를 정하지 않았던 5건(U9 끝�
 | [#19](https://github.com/onerty/room-reservation/issues/19) | 토큰 없는 /me 500 | CA2 | U3, U5 | U3 후·U5 전 | 이슈 생성 |
 | [#20](https://github.com/onerty/room-reservation/issues/20) | 객실 유형 조회 500 | RO3 | 없음 | 아무 때나 | 이슈 생성 |
 | [#21](https://github.com/onerty/room-reservation/issues/21) | 객실 생성 배치 실패 | BA2 | U6, U7, U1(설정 파일) | U6 전 | 이슈 생성 |
+| [#23](https://github.com/onerty/room-reservation/issues/23) | JDK 17에서 yeogi-batch 컴파일 실패(하위 모듈 toolchain 미적용, `removeFirst`) | 빌드 | U1(검증 선행 조건), #21(같은 파일) | U1 검증 전, #21 전 | [PR #24](https://github.com/onerty/room-reservation/pull/24) 열림 |
+| [#25](https://github.com/onerty/room-reservation/issues/25) | 배치 검증이 만료 Job 완료 전에 앱 종료(BA1 간헐 실패, 키트 경쟁 조건) | BA1 | 없음(#13과 같은 키트 파일) | #13과 함께 | 이슈 생성 |
 - 2026-11-28: 기준선 커밋 2개 push. 범위 밖 bugfix 이슈 #13~#21 등록, 병합 순서와 PR 검증 규칙을 #12와 project.md에 기록. 시각 기준 결정(ADR-015)을 설계 문서와 #3·#6에 반영.
 - 2026-11-28: `0321fdd` push. 시각 기준(ADR-015) 섹션을 단위 이슈 #1·#2·#5·#7·#8·#9·#10·#11에 추가(#3·#6은 앞서 반영). U3(#4)는 영향 없음(JWT 만료는 epoch 기준).
+- 2026-11-28: U1 Code Generation 계획 승인(변경 요청 1회 반영). 구현 중 JDK 17 컴파일 실패를 발견해 #23 등록, `bugfix-23/java17-build` PR #24. U1 검증(계획 Step 15)과 `yeogi-v2` 적용(Step 14)은 #24 머지 후.
+- 2026-11-28: U1 Flyway 모듈, 앱의 스키마 검증 및 UTC 설정, 검증 스크립트와 CI 변경을 구현함. MySQL 8.4 격리 검증에서 마이그레이션 9건, common·admin·customer·host 테스트, UTC·KST 저장값 테스트, Hibernate 기준선 구조 비교가 통과함. 변경 Java 라인 커버리지는 81.8%(9/11). 배치 테스트 및 전체 검증은 #24 머지 뒤 진행함.
+- 2026-11-28: #24 병합을 확인하고 U1 브랜치에 반영함. MySQL 8.4 전체 검증에서 `ddl-auto=create`로 생성한 V1과 `ddl-auto=update`로 만든 기준 스키마의 컬럼 순서 및 `agreement` 복합 기본 키 순서 차이를 확인함. V1은 `(version, user_id, title)`이며, Hibernate `update` 결과와 개발 DB는 `(title, user_id, version)`임. 개발 DB에는 읽기 확인만 수행했고 마이그레이션은 적용하지 않음.
+- 2026-11-28: 사람 승인(메시지 656871fd)에 따라 기존 `yeogi-v2`를 읽기 전용으로 추출해 V1을 재작성함. 기존 PK·인덱스 순서를 보존하며, MySQL 8.0·8.4에서 신규 설치와 기존 DB baseline 경로를 대조함. 개발 DB 적용은 검증 결과를 사람이 확인할 때까지 보류함.
+- 2026-11-28: `yeogi-v2`와 MySQL 8.4의 신규 설치를 비교해 업무 테이블 13개, 컬럼 75개, 인덱스 24개, PK 13개, FK 11개, UNIQUE 제약 1개의 구조가 일치함을 확인함. MySQL 8.0.41·8.4.13 각각에서 신규 설치와 기존 DB baseline 이후 전체 23개 테이블의 구조가 일치하고, Gradle 테스트 27건과 변경 Java 라인 커버리지 81.8%가 통과함. 기존 기능 기준선의 세부 시나리오 22 PASS·12 FAIL은 이전 판정과 같음(회귀 0건). `yeogi-v2`에는 Flyway 이력이 없으며 적용을 보류함.
+- 2026-11-28: 사람 확인(메시지 d24ba74c) 후 `yeogi-v2`에 V2 적용 완료. 백업 `build/backup/yeogi-v2-20261128T093156Z.sql`을 별도 스키마에 복원해 구조와 행 수를 검증함. Flyway 이력 1 BASELINE, 1.1 SQL, 2 SQL 모두 성공. 재실행 0건, 최종 스키마 23개 테이블과 업무 테이블 구조·행 수를 확인함. admin·customer·host 기동 성공, Batch는 사용자 정의 Job runner를 제외하고 Hibernate 검증과 UTC 세션을 확인함.
+- 2026-11-28: 사람 요청(메시지 6e9fac3e)에 따라 Docker 공개 포트 및 CLI·JDBC 서버 UUID 검사를 선행하도록 수정함. MySQL 8.4.13에서 호스트 CLI와 Docker 경로 각각 전체 검증 통과(테스트 27건, 변경 Java 라인 커버리지 81.8%). 포트와 UUID 불일치 시험은 스키마 변경 전 종료 코드 2 확인.
+- 2026-11-28: U1 단위 확인 승인(메시지 9b4506f0, `verify.sh` 종료 코드 0). PR용 브랜치 `feature-1/u1-schema-migration-pr`은 Codex 연동 커밋(`f0868c1`)을 뺀 것이고, 나머지 내용은 `feature-1/u1-schema-migration`과 같음. PR은 아직 열지 않음.
+- 2026-11-28: 승인 뒤 기준선을 다시 실행했을 때 21 PASS·13 FAIL이 나왔고, BA1(만료 배치)이 STARTED로 남음. 원인은 검증 키트의 경쟁 조건임. batch 앱은 기동할 때 두 Job을 실행하는데 순서가 실행마다 바뀜(격리 스키마에서 5회 실행: `RoomGenerationJob2`가 먼저 3회, `ReservationExpireJob`이 먼저 2회. 두 runner에 `@Order`가 없음). 그런데 `run-batch.sh`는 `RoomGenerationJob2 completed`를 보면 1초 안에 앱을 종료함. 그래서 Room이 먼저 끝나면 실행 중인 만료 Job이 끊길 수 있음. U1은 runner, Spring Boot 버전(3.4.3), `run-batch.sh`를 바꾸지 않았으므로 U1의 회귀가 아님. 19:03 재실행은 22 PASS·12 FAIL로 이전과 같음(회귀 0건). 키트 수정은 U1 범위 밖이라 별도 bugfix 이슈 [#25](https://github.com/onerty/room-reservation/issues/25)로 등록함(사람 결정 A, 메시지 ea0fe71c).
+- 2026-11-28: 사람이 HEAD(`7aaea85`)에서 `./scripts/verify.sh`를 실행함(MySQL 8.4.13, 격리 스키마). 스키마 비교 2건 통과, Gradle 테스트 27건(실패 0건), 변경 Java 라인 커버리지 81.8%(9/11, 기준 80%). PR 생성 승인(메시지 ea0fe71c).
+- 2026-11-28: U1 PR [#26](https://github.com/onerty/room-reservation/pull/26) 열림(`feature-1/u1-schema-migration-pr` → `feature-try-ai-dlc`). 사람이 머지한 뒤 다음 단위 U8(#2)을 시작함.

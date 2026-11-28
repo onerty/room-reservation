@@ -1,0 +1,22 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-schema-migration",
+  "upstream_ids": [
+    "NFR8.1",
+    "NFR8.2",
+    "NFR5.1",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR8.3"
+  ],
+  "coverage": [
+    { "id": "NFR8.1", "status": "OK", "target": "security-design 3절 기준선 동등성 검증(information_schema 비교, MySQL 8.0·8.4), 1절 validate 기동 순서" },
+    { "id": "NFR8.2", "status": "OK", "target": "security-design 1절 baseline-on-migrate, 2절 V2 IF NOT EXISTS, 3절 기존 DB 보존 확인" },
+    { "id": "NFR5.1", "status": "OK", "target": "security-design 2절 덤프 옵션, 4절 파괴적 구문 검사, 1절 clean-disabled·validate-on-migrate" },
+    { "id": "NFR6.1", "status": "OK", "target": "security-design 1절 접속 정보 환경 변수와 MIGRATION_DB_* 분리, 7절 값 비출력" },
+    { "id": "NFR6.2", "status": "OK", "target": "security-design 1절 yeogi-migration 단독 실행, 다른 앱 Flyway 없음·validate" },
+    { "id": "NFR6.3", "status": "OK", "target": "security-design 7절 격리 스키마 이름 검사와 권한" },
+    { "id": "NFR8.3", "status": "OK", "target": "security-design 5절 UTC 연결 속성·hibernate.jdbc.time_zone, JVM 시간대 2종 원시 값 테스트, batch P6Spy 확인" }
+  ]
+}

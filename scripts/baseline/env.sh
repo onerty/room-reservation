@@ -32,7 +32,7 @@ esac
 BASE_DB_URL="$(printf '%s' "$DB_URL" | sed -E "s#(jdbc:mysql://[^/]+/)[^?]*#\1${BASELINE_DB}#")"
 export DB_URL="$BASE_DB_URL"
 export P6SPY_DB_URL="${BASE_DB_URL/jdbc:mysql:/jdbc:p6spy:mysql:}"
-export SPRING_BATCH_JDBC_INITIALIZE_SCHEMA=always
+export SPRING_BATCH_JDBC_INITIALIZE_SCHEMA=never
 
 CUSTOMER=http://localhost:8083
 HOST_API=http://localhost:8084

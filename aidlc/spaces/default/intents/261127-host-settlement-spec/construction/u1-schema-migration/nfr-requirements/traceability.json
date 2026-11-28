@@ -1,0 +1,24 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u1-schema-migration",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8"
+  ],
+  "coverage": [
+    { "id": "NFR1", "status": "N/A", "target": "정산서 초안 생성 성능은 U10 범위이고, U1에는 처리 경로가 없음" },
+    { "id": "NFR2", "status": "N/A", "target": "정산 금액 계산이 없음 (U8, U10)" },
+    { "id": "NFR3", "status": "N/A", "target": "초안·조정·상태 기록이 없음 (U9, U10)" },
+    { "id": "NFR4", "status": "N/A", "target": "정산서 정합성 검증 대상이 없음 (U10)" },
+    { "id": "NFR5", "status": "OK", "target": "NFR5.1" },
+    { "id": "NFR6", "status": "OK", "target": "NFR6.1, NFR6.2, NFR6.3" },
+    { "id": "NFR7", "status": "N/A", "target": "원천 사건 연동이 없음. 아웃박스 테이블은 U2, 수집은 U9" },
+    { "id": "NFR8", "status": "OK", "target": "NFR8.1, NFR8.2, NFR8.3" }
+  ]
+}

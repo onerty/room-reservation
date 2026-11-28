@@ -1,0 +1,112 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-schema-migration",
+  "version": 1,
+  "writes": [
+    {
+      "path": ".github/workflows/main.yml"
+    },
+    {
+      "path": "build.gradle"
+    },
+    {
+      "path": "scripts/baseline/README.md"
+    },
+    {
+      "path": "scripts/baseline/env.sh"
+    },
+    {
+      "path": "scripts/baseline/start-apps.sh"
+    },
+    {
+      "path": "scripts/coverage/diff-coverage.py"
+    },
+    {
+      "path": "scripts/coverage/test-diff-coverage.sh"
+    },
+    {
+      "path": "scripts/migration/JdbcServerIdentity.java"
+    },
+    {
+      "path": "scripts/migration/README.md"
+    },
+    {
+      "path": "scripts/migration/check-destructive.sh"
+    },
+    {
+      "path": "scripts/migration/compare-schema.sh"
+    },
+    {
+      "path": "scripts/migration/migration-only-tables.txt"
+    },
+    {
+      "path": "scripts/migration/mysql-cli.sh"
+    },
+    {
+      "path": "scripts/migration/test-check-destructive.sh"
+    },
+    {
+      "path": "scripts/verify.sh"
+    },
+    {
+      "path": "settings.gradle"
+    },
+    {
+      "path": "yeogi-admin/src/main/resources/application.yaml"
+    },
+    {
+      "path": "yeogi-admin/src/test/java/com/onerty/yeogi/admin/YeogiAdminApplicationTests.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/resources/application.yaml"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/BatchTimeZoneTest.java"
+    },
+    {
+      "path": "yeogi-common/build.gradle"
+    },
+    {
+      "path": "yeogi-common/src/main/resources/application.yaml"
+    },
+    {
+      "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/UtcStorageTest.java"
+    },
+    {
+      "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/YeogiCommonApplicationTests.java"
+    },
+    {
+      "path": "yeogi-customer/src/main/resources/application.yaml"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/YeogiCustomerApplicationTests.java"
+    },
+    {
+      "path": "yeogi-host/src/main/resources/application.yaml"
+    },
+    {
+      "path": "yeogi-host/src/test/java/com/onerty/yeogi/host/YeogiHostApplicationTests.java"
+    },
+    {
+      "path": "yeogi-migration/build.gradle"
+    },
+    {
+      "path": "yeogi-migration/src/main/java/com/onerty/yeogi/migration/MigrationApplication.java"
+    },
+    {
+      "path": "yeogi-migration/src/main/resources/application.yaml"
+    },
+    {
+      "path": "yeogi-migration/src/main/resources/db/migration/V1_1__convert_kst_to_utc.sql"
+    },
+    {
+      "path": "yeogi-migration/src/main/resources/db/migration/V1__baseline.sql"
+    },
+    {
+      "path": "yeogi-migration/src/main/resources/db/migration/V2__spring_batch_metadata.sql"
+    },
+    {
+      "path": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    }
+  ]
+}
