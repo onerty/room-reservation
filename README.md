@@ -7,12 +7,12 @@
 - 상세 환경, 재현 절차, 기대·실제 결과: [`verification/baseline-existing-features.md`](aidlc/spaces/default/intents/261127-host-settlement-spec/verification/baseline-existing-features.md)
 - 재검증 스크립트와 테스트 데이터: [`scripts/baseline/`](scripts/baseline/README.md)
 
-**집계: 검증 대상 23개 — PASS 17 · FAIL 4 · BLOCKED 1 · NOT TESTED 1**
+**집계: 검증 대상 23개 — PASS 18 · FAIL 3 · BLOCKED 1 · NOT TESTED 1**
 
 | 모듈 | 대상 | PASS | FAIL | BLOCKED | NOT TESTED |
 |---|---|---|---|---|---|
 | yeogi-admin | 2 | 2 | 0 | 0 | 0 |
-| yeogi-customer | 17 | 12 | 4 | 1 | 0 |
+| yeogi-customer | 17 | 13 | 3 | 1 | 0 |
 | yeogi-host | 1 | 1 | 0 | 0 | 0 |
 | yeogi-batch | 3 | 2 | 0 | 0 | 1 |
 
@@ -38,7 +38,7 @@
 | 토큰 갱신 | `PATCH /api/users/v1/auth/token` | PASS | 새 access 토큰이 `refreshToken` 필드에 담기는 이름 문제 있음 | - |
 | 로그아웃 | `DELETE /api/users/v1/auth/token` | PASS | 기준선에서는 블랙리스트를 확인하는 곳이 없어 로그아웃한 토큰과 refresh 토큰이 계속 동작했음. #18에서 인증 필터가 블랙리스트에 있는 접근 토큰을 401로 거부하고, 로그아웃 시 그 회원이 로그아웃 시각까지 발급받은 refresh 토큰을 모두 무효로 함(Redis 저장 유지, CA4). 다른 회원의 토큰은 영향 없음 | [#18](https://github.com/onerty/room-reservation/issues/18) |
 | Redis 연결 설정 | (설정) `spring.data.redis.*` | PASS | 기준선에서는 `.env`를 무시하고 `localhost:6379`를 고정해 썼음. #14에서 수정 후 지정한 Redis·DB 사용 확인(RD1) | [#14](https://github.com/onerty/room-reservation/issues/14) |
-| 내 정보 | `GET /api/users/v1/auth/me` | FAIL | 토큰 없이 호출하면 401이 아니라 500 | 범위 밖 |
+| 내 정보 | `GET /api/users/v1/auth/me` | PASS | 기준선에서는 모든 `/api/**`가 인증 없이 허용돼, 토큰 없이 호출하면 401이 아니라 500이었음. #19에서 현재 인증 주체를 읽는 이 경로만 인증을 요구하고, 토큰이 없거나 잘못됐거나 만료됐으면 401로 응답(CA2). 다른 공개 흐름은 그대로 | [#19](https://github.com/onerty/room-reservation/issues/19) |
 | 숙소 검색(페이지) | `GET /api/rooms/page` | PASS | | - |
 | 숙소 검색(스크롤) | `GET /api/rooms/scroll` | PASS | | - |
 | 숙소의 예약 가능 객실 유형 | `GET /api/rooms/{accommodationId}/rooms` | PASS | 기준선에서는 500(요청 필드 `AccommodationId`(대문자)가 경로 변수와 바인딩되지 않음). #20에서 필드 이름을 고치고, 조건이 잘못되면(값 누락, 0박 이하, 인원 1 미만) 400으로 응답(RO3) | [#20](https://github.com/onerty/room-reservation/issues/20) |
