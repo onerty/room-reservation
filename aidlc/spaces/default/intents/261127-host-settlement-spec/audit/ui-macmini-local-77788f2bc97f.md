@@ -14763,3 +14763,110 @@
 **Source**: template
 
 ---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:29:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6433116a
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:29:48Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6433116a
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:29:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: 52c5b8b2
+**Sensor ID**: upstream-coverage
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-28T22:29:48Z
+**Event**: SENSOR_FAILED
+**Fire id**: 52c5b8b2
+**Sensor ID**: upstream-coverage
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/code-generation/upstream-coverage-52c5b8b2.md
+**Findings count**: 1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:29:53Z
+**Event**: SENSOR_FIRED
+**Fire id**: ef50187b
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/traceability.json
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-28T22:29:53Z
+**Event**: SENSOR_FAILED
+**Fire id**: ef50187b
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/traceability.json
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/code-generation/traceability-ef50187b.md
+**Findings count**: 53
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:30:18Z
+**Event**: SENSOR_FIRED
+**Fire id**: 23b5ec25
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:30:18Z
+**Event**: SENSOR_PASSED
+**Fire id**: 23b5ec25
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/traceability.json
+**Duration ms**: 83
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T22:30:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7cb92e8e
+**Sensor ID**: upstream-coverage
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T22:30:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7cb92e8e
+**Sensor ID**: upstream-coverage
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u5-payment-integrity/code-generation/code-summary.md
+**Duration ms**: 76
+
+---
