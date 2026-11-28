@@ -1,7 +1,7 @@
 # 정산 서비스 (settlement-service)
 
 숙소 운영자 정산 기능의 Python 서비스입니다. 지금은 공통 골격(설정, DB, 인증, 오류 형식, 상태 확인, Alembic)과
-플랫폼 수수료율 버전 관리(U8)만 들어 있습니다.
+플랫폼 수수료율 버전 관리(U8), 원천 거래 수집과 대사(U9)가 들어 있습니다.
 
 - Python 3.14(`.python-version`), 의존성 도구 [uv](https://docs.astral.sh/uv/)
 - FastAPI, SQLAlchemy 2, PyMySQL, Alembic, PyJWT
@@ -9,6 +9,11 @@
   - `POST /api/v1/admin/commission-rates`: 수수료율 버전 등록(관리자 토큰 필요)
   - `GET /api/v1/admin/commission-rates`: 수수료율 버전 목록(적용 시작 시각 내림차순, 관리자 토큰 필요)
   - `GET /health`: 상태 확인(인증 없음, DB 연결되면 200, 아니면 503)
+  - U9 관리자 API(모두 관리자 토큰 필요, 수집 설정이 없으면 503)
+    - `GET /api/v1/admin/quarantined-events`, `POST /api/v1/admin/quarantined-events/{eventId}/resolution`: 격리 사건 목록과 재처리·제외
+    - `GET /api/v1/admin/attribution-reviews`, `POST /api/v1/admin/attribution-reviews/{id}/resolve`: 귀속 확인 건 목록과 귀속 지정·제외
+    - `GET /api/v1/admin/reconciliation?from=&to=`: 수집 위치와 대사 결과(KST 날짜)
+    - `POST /api/v1/admin/reconciliation/gaps/{sequence}/confirm-rollback`: 만료 빈틈을 롤백으로 확인
 
 ## 환경 변수
 
@@ -18,10 +23,18 @@
 | `SETTLEMENT_MIGRATION_DB_URL` | 아니요 | 없으면 `SETTLEMENT_DB_URL` | Alembic 실행 계정 |
 | `SETTLEMENT_JWT_PUBLIC_KEYS_DIR` | 예(앱 실행 시) | `./local-keys` | JWT 검증용 공개 키 디렉터리(`<kid>.pem`) |
 | `SETTLEMENT_PORT` | 아니요 | `8086` | 로컬 실행 포트(아래 명령에서 씀) |
+| `SETTLEMENT_SOURCE_SCHEMA` | 아니요 | `yeogi-v2` | 기존 서비스 스키마 이름(아웃박스·결제·환불·예약을 읽기만 함). 없으면 수집·대사 기능이 꺼짐 |
+| `SETTLEMENT_INGESTION_ENABLED` | 아니요 | `false` | `true`이면 앱 안에서 주기 수집을 실행 |
+| `SETTLEMENT_INGESTION_INTERVAL_SECONDS` | 아니요 | `60` (10~3600) | 수집 주기 |
+| `SETTLEMENT_GAP_WAIT_SECONDS` | 아니요 | `600` (1~86400) | 순번 빈틈을 늦은 커밋으로 기다리는 시간. 운영 값은 측정 최대 지연×10과 10분 중 큰 값 |
+| `SETTLEMENT_INGESTION_BATCH_SIZE` | 아니요 | `500` (1~5000) | 한 번에 읽는 아웃박스 행 수 |
+| `SETTLEMENT_OPERATION_STARTED_AT` | 아니요 | `2026-12-01T00:00:00+09:00` | 운영 시작 시각(시간대 필수). 그 전 환불은 충돌로 격리하고, 대사 원천 쪽은 그 뒤만 셈 |
 
 - 비밀번호에 특수 문자가 있으면 URL 인코딩해서 넣습니다(`python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe=""))' '<비밀번호>'`).
 - 실제 값은 저장소에 올리지 않습니다. 셸에서 내보내거나 `.gitignore`된 저장소 루트 `.env`에 둡니다.
 - 기존 앱이 8081~8085를 쓰므로 기본 포트는 8086입니다.
+- 앱 계정은 기존 스키마에 SELECT만 하면 됩니다. 앱은 기존 스키마로 가는 문장이 잠금 없는 SELECT인지 실행 전에 확인합니다.
+- 수집을 한 번만 돌리려면 `uv run python -m settlement.source_ingestion`를 씁니다(같은 환경 변수 사용).
 
 ## 로컬 실행
 
@@ -81,3 +94,6 @@ VERIFY_DB_NAME=yeogi_verify_<브랜치 요약> ./scripts/verify-settlement.sh
 - MySQL 클라이언트(`mysql`)가 PATH에 없으면 `scripts/migration/mysql-cli.sh`가 Docker 컨테이너의 클라이언트를 씁니다.
 - 성능 테스트(`perf`)는 측정값을 `[perf]` 줄로 출력합니다. 실패 조건은 목표의 10배(조회 1,000회 20초, 요청 1건 3초)입니다.
 - 시험용 RSA 키는 테스트가 실행 중에 만들고 지웁니다.
+- U9 DB 테스트는 정산 격리 스키마 이름 뒤에 `_src`를 붙인 기존 스키마 대역을 만들고 지웁니다.
+- 끝단 간 시험(`tests/e2e`, 표시 `e2e`)은 평소 실행에서 빠지고 `scripts/e2e/run-e2e.sh`(검증 단계 3)가 실행합니다.
+  Spring 생산자 시험과 함께 `${VERIFY_DB_NAME}_e2e`, `${VERIFY_DB_NAME}_e2e_stl` 스키마를 만들고 지웁니다.
