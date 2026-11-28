@@ -10,3 +10,7 @@ ALTER TABLE `reservation` DROP COLUMN `cancel_type`, DROP COLUMN `accommodation_
 
 -- V6__terms_unique_title_version.sql (#72)
 ALTER TABLE `terms` DROP INDEX `uk_terms_title_version`;
+
+-- V7__payment_attempt.sql (U5). payment_attempt 표는 post-baseline-entity-tables.txt에서 먼저 지웁니다.
+ALTER TABLE `payment` DROP COLUMN `created_at`, DROP COLUMN `updated_at`;
+ALTER TABLE `payment_cancel` DROP COLUMN `cancel_type`, DROP COLUMN `created_at`;

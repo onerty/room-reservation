@@ -27,6 +27,7 @@ class MigrationTest {
     private static final String V4 = "V4__identity_accounts.sql";
     private static final String V5 = "V5__reservation_attribution_cancel_type.sql";
     private static final String V6 = "V6__terms_unique_title_version.sql";
+    private static final String V7 = "V7__payment_attempt.sql";
     private static final String V6_GUARD = "terms_has_duplicate_title_version_rows_resolve_before_V6";
     private String schema;
     private String url;
@@ -61,11 +62,11 @@ class MigrationTest {
 
     @Test
     void createsBusinessTablesAndBatchMetadataOnEmptySchema() throws SQLException {
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(7);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(8);
         assertThat(read("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() "
-                + "AND table_name <> 'flyway_schema_history'")).isEqualTo("25");
-        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IN ('1','1.1','2','3','4','5','6')"))
-                .isEqualTo("7");
+                + "AND table_name <> 'flyway_schema_history'")).isEqualTo("26");
+        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IN ('1','1.1','2','3','4','5','6','7')"))
+                .isEqualTo("8");
     }
 
     @Test
@@ -223,7 +224,7 @@ class MigrationTest {
         execute(url, "UPDATE terms SET version = 3 WHERE term_id = 12");
         Flyway retry = flyway();
         retry.repair();
-        assertThat(retry.migrate().migrationsExecuted).isEqualTo(1);
+        assertThat(retry.migrate().migrationsExecuted).isEqualTo(2); // V6과 V7
         assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE version = '6' AND success")).isEqualTo("1");
         assertThat(read("SELECT COUNT(*) FROM terms")).isEqualTo("4");
     }
@@ -234,8 +235,106 @@ class MigrationTest {
         execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, 'PRIVACY_POLICY', 1)");
         execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, 'PRIVACY_POLICY', 2)");
         execute(url, "INSERT INTO terms (is_required, title, version) VALUES (1, 'TERMS_OF_SERVICE', 1)");
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(6);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(7);
         assertThat(read("SELECT COUNT(*) FROM terms")).isEqualTo("3");
+    }
+
+    // ---------- V7 (U5, 사람 결정 Q1, NFR7.55) ----------
+
+    private Flyway flywayUpTo(String target) {
+        return Flyway.configure().dataSource(url, username, password).locations("classpath:db/migration")
+                .baselineOnMigrate(true).baselineVersion("1").cleanDisabled(true).target(target).load();
+    }
+
+    /** V6까지 적용한 뒤 결제 상태별 행과 paid_at NULL 행, 환불 행을 넣습니다. 예약 1~6을 씁니다. */
+    private void legacyPayments() throws SQLException {
+        flywayUpTo("6").migrate();
+        execute(url, "INSERT INTO users (user_id, nickname) VALUES (1, 'u')");
+        execute(url, "INSERT INTO accommodation (id, name, location) VALUES (1, 'a', 'seoul')");
+        execute(url, "INSERT INTO room_type (id, name, capacity, price_per_night, accommodation_id) VALUES (1, 's', 2, 100, 1)");
+        for (int id = 1; id <= 6; id++) {
+            execute(url, "INSERT INTO reservation (id, check_in, check_out, guest_count, total_price, status, user_id, room_type_id) "
+                    + "VALUES (" + id + ", '2030-01-01', '2030-01-02', 2, 100, 'PENDING', 1, 1)");
+        }
+        execute(url, "INSERT INTO payment (id, amount, paid_at, status, reservation_id) VALUES "
+                + "(11, 1, '2026-01-01 00:00:00', 'FAILED', 1), (12, 100, NULL, 'PENDING', 2), "
+                + "(13, 100, '2026-01-02 00:00:00', 'COMPLETED', 3), (14, 100, '2026-01-03 00:00:00', 'CANCELED', 4), "
+                + "(15, 2, NULL, 'FAILED', 5)");
+        execute(url, "INSERT INTO payment_cancel (id, canceled_at, reason, refund_amount, payment_id) "
+                + "VALUES (21, '2026-01-04 00:00:00', 'r', 100, 14)");
+    }
+
+    @Test
+    void v7CopiesLegacyAttemptsAndDetachesOnlyFailedRows() throws Exception {
+        legacyPayments();
+
+        flyway().migrate();
+
+        // (1) payment 행 수 불변 (2) FAILED·PENDING 복사, 원래 값 그대로
+        assertThat(read("SELECT COUNT(*) FROM payment")).isEqualTo("5");
+        assertThat(read("SELECT GROUP_CONCAT(CONCAT(payment_id, ':', result, ':', legacy_status, ':', requested_amount, ':', "
+                + "IFNULL(reservation_id, '-'), ':', IFNULL(DATE_FORMAT(attempted_at, '%Y-%m-%d'), '-')) ORDER BY payment_id) "
+                + "FROM payment_attempt")).isEqualTo(
+                "11:LEGACY_FAILED:FAILED:1:1:2026-01-01,12:LEGACY_PENDING:PENDING:100:2:-,15:LEGACY_FAILED:FAILED:2:5:-");
+        // (4) FAILED만 예약 연결 해제
+        assertThat(read("SELECT GROUP_CONCAT(CONCAT(id, ':', IFNULL(reservation_id, '-')) ORDER BY id) FROM payment"))
+                .isEqualTo("11:-,12:2,13:3,14:4,15:-");
+        // (5) 새 열: created_at·updated_at = paid_at(NULL이면 NULL), 환불 created_at = canceled_at, cancel_type NULL
+        assertThat(read("SELECT GROUP_CONCAT(CONCAT(id, ':', IFNULL(DATE_FORMAT(created_at, '%m-%d'), '-'), ':', "
+                + "IFNULL(DATE_FORMAT(updated_at, '%m-%d'), '-')) ORDER BY id) FROM payment"))
+                .isEqualTo("11:01-01:01-01,12:-:-,13:01-02:01-02,14:01-03:01-03,15:-:-");
+        assertThat(read("SELECT CONCAT(DATE_FORMAT(created_at, '%m-%d'), ':', IFNULL(cancel_type, '-')) FROM payment_cancel"))
+                .isEqualTo("01-04:-");
+        // (8) 연결된 PENDING 1건
+        try (Connection connection = connect(url)) {
+            assertThat(LegacyPaymentCheck.check(connection)).isEqualTo(1);
+        }
+    }
+
+    @Test
+    void v7CopySectionIsIdempotent() throws Exception {
+        legacyPayments();
+        flyway().migrate();
+        String copy;
+        try (var resource = getClass().getResourceAsStream("/db/migration/" + V7)) {
+            String sql = new String(resource.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            copy = sql.substring(sql.indexOf("-- legacy-copy:begin") + "-- legacy-copy:begin".length(), sql.indexOf("-- legacy-copy:end"));
+        }
+
+        execute(url, copy.replace(";", ""));
+
+        // (3) 다시 실행해도 시도 행이 늘지 않음
+        assertThat(read("SELECT COUNT(*) FROM payment_attempt")).isEqualTo("3");
+    }
+
+    @Test
+    void v7CreatesPaymentAttemptWithNamedKeysAndColumnOrder() throws Exception {
+        flyway().migrate();
+        assertThat(read("SELECT GROUP_CONCAT(CONCAT(ORDINAL_POSITION, ':', COLUMN_NAME) ORDER BY ORDINAL_POSITION) "
+                + "FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'payment'"))
+                .isEqualTo("1:id,2:amount,3:created_at,4:paid_at,5:status,6:updated_at,7:reservation_id");
+        assertThat(read("SELECT GROUP_CONCAT(CONCAT(ORDINAL_POSITION, ':', COLUMN_NAME) ORDER BY ORDINAL_POSITION) "
+                + "FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'payment_cancel'"))
+                .isEqualTo("1:id,2:cancel_type,3:canceled_at,4:created_at,5:reason,6:refund_amount,7:payment_id");
+        assertThat(read("SELECT GROUP_CONCAT(CONCAT(CONSTRAINT_NAME, '>', REFERENCED_TABLE_NAME) ORDER BY CONSTRAINT_NAME) "
+                + "FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = 'payment_attempt'"))
+                .isEqualTo("fk_payment_attempt_payment>payment,fk_payment_attempt_reservation>reservation");
+        assertThat(read("SELECT GROUP_CONCAT(DISTINCT INDEX_NAME ORDER BY INDEX_NAME) FROM information_schema.STATISTICS "
+                + "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'payment_attempt'"))
+                .isEqualTo("fk_payment_attempt_payment,ix_payment_attempt_reservation,PRIMARY"); // 대소문자 무시 정렬
+    }
+
+    @Test
+    @org.junit.jupiter.api.extension.ExtendWith(org.springframework.boot.test.system.OutputCaptureExtension.class)
+    void migrationRunLogsRemainingPendingPayments(org.springframework.boot.test.system.CapturedOutput output) throws Exception {
+        legacyPayments();
+        String[] args = {"--spring.datasource.url=" + url, "--spring.datasource.username=" + username,
+                "--spring.datasource.password=" + password};
+
+        assertThat(MigrationApplication.run(args)).isZero();
+
+        // 콜백이 마이그레이션 실행기에 등록되어, 연결된 PENDING 1건을 WARN으로 남깁니다(Spring Boot가 로그 설정을 다시 하므로 출력으로 확인).
+        assertThat(output.getOut()).containsPattern("WARN.*LegacyPaymentCheck.*migration\\.legacy_pending_payments count=1");
     }
 
     @Test
@@ -247,7 +346,7 @@ class MigrationTest {
     @Test
     void baselinesExistingSchemaAndPreservesBusinessData() throws Exception {
         existingSchema();
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(6);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(7);
         assertThat(read("SELECT type FROM flyway_schema_history WHERE version='1'")).isEqualTo("BASELINE");
         assertThat(read("SELECT nickname FROM users WHERE user_id=73")).isEqualTo("fixture");
         assertThat(read("SELECT COUNT(*) FROM users")).isEqualTo("1");
@@ -338,7 +437,7 @@ class MigrationTest {
     }
 
     private void copyMigrations(Path directory) throws Exception {
-        for (String name : new String[]{V1, V1_1, V2, V3, V4, V5, V6}) {
+        for (String name : new String[]{V1, V1_1, V2, V3, V4, V5, V6, V7}) {
             try (var input = getClass().getResourceAsStream("/db/migration/" + name)) {
                 Files.copy(input, directory.resolve(name));
             }
