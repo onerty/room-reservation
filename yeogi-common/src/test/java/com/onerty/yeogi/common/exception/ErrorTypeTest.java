@@ -15,4 +15,13 @@ class ErrorTypeTest {
         assertThat(type.getCode()).isEqualTo("r0005");
         assertThat(type.getMessage()).isNotBlank();
     }
+
+    @Test
+    void invalidRequestFormatIsBadRequestWithUniqueCode() {
+        ErrorType type = ErrorType.INVALID_REQUEST_FORMAT;
+
+        assertThat(type.getHttpStatus()).isEqualTo(HttpStatus.BAD_REQUEST);
+        assertThat(type.getCode()).isEqualTo("c0001");
+        assertThat(java.util.Arrays.stream(ErrorType.values()).filter(t -> t.getCode().equals("c0001"))).hasSize(1);
+    }
 }
