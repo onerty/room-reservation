@@ -18,4 +18,6 @@ check 1 $'DROP\nTABLE example;'
 check 1 'ALTER TABLE example /* comment */ DROP COLUMN id;'
 check 1 '/*!80000 TRUNCATE example */;'
 check 0 $'-- DROP TABLE example;\nSELECT "DELETE FROM example";'
-echo "Destructive SQL check: six fixtures passed"
+check 1 'DELETE LOW_PRIORITY example FROM example WHERE id = 1;'
+check 1 'REPLACE LOW_PRIORITY INTO example VALUES (1);'
+echo "Destructive SQL check: eight fixtures passed"

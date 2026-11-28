@@ -1,0 +1,56 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-schema-migration",
+  "upstream_ids": [
+    "FR10.1",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR5.1",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR8.3"
+  ],
+  "coverage": [
+    {
+      "id": "FR10.1",
+      "status": "OK",
+      "target": "yeogi-migration/src/main/resources/db/migration/V1__baseline.sql"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "scripts/verify.sh"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "scripts/migration/check-destructive.sh"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "yeogi-migration/src/main/resources/application.yaml"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "yeogi-migration/src/main/java/com/onerty/yeogi/migration/MigrationApplication.java"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "scripts/verify.sh"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/UtcStorageTest.java"
+    }
+  ]
+}

@@ -11,8 +11,9 @@ if len(sys.argv) < 2:
 
 tokens = re.compile(r"""/\*![0-9]*\s*(?P<executable>.*?)\*/|/\*.*?\*/|--(?=\s).*?$|\#.*?$|'(?:''|\\.|[^'])*'|"(?:\x22\x22|\\.|[^"])*"|\x60(?:\x60\x60|[^\x60])*\x60""", re.S | re.M)
 forbidden = re.compile(
-    r"\b(?:DROP\s+(?:TABLE|DATABASE|SCHEMA|INDEX|COLUMN)|TRUNCATE|DELETE\s+FROM|"
-    r"REPLACE\s+INTO|RENAME\s+TABLE|ALTER\s+TABLE\b[^;]*\b(?:DROP|RENAME|MODIFY|CHANGE))\b",
+    r"(?:^\s*|(?<=\))\s*)(?:DELETE|REPLACE)\b|"
+    r"\b(?:DROP\s+(?:TABLE|DATABASE|SCHEMA|INDEX|COLUMN)|TRUNCATE|"
+    r"RENAME\s+TABLE|ALTER\s+TABLE\b[^;]*\b(?:DROP|RENAME|MODIFY|CHANGE))\b",
     re.I,
 )
 failed = False

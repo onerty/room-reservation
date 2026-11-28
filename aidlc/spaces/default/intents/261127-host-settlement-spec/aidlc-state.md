@@ -47,11 +47,28 @@
 
 - **Construction Checkpoints**: enabled
 
-- **Parked**: 2026-11-28T07:11:58Z
 
-- **Parked At Stage**: functional-design
 
-- **Parked By**: person
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+- **Construction Verification Command**: ./scripts/verify.sh
 
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
@@ -113,7 +130,7 @@
 - **Current Stage**: functional-design
 - **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-11-28T07:19:52Z
+- **Last Updated**: 2026-11-28T09:37:39Z
 
 - **Construction Autonomy Mode**: gated
 

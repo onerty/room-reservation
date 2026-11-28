@@ -47,6 +47,33 @@ stage_spring() (
   export SPRING_DOCKER_COMPOSE_ENABLED=false
   source scripts/migration/mysql-cli.sh
 
+  # Prove both connection paths reach the same server before installing cleanup
+  # traps or sending any schema-changing statements.
+  cli_server="$(mysql_cli --batch --skip-column-names --execute 'SELECT @@server_uuid')"
+  ./gradlew :yeogi-migration:bootJar
+  migration_jar=yeogi-migration/build/libs/yeogi-migration-0.0.1-SNAPSHOT.jar
+  mkdir -p build/verify
+  probe_dir="$(mktemp -d build/verify/jdbc.XXXXXX)"
+  trap 'rm -f "$probe_dir/mysql-connector.jar"; rmdir "$probe_dir"' EXIT
+  unzip -p "$migration_jar" 'BOOT-INF/lib/mysql-connector-j-*.jar' >"$probe_dir/mysql-connector.jar"
+  jdbc_server="$(
+    VERIFY_JDBC_URL="$endpoint$query" \
+      VERIFY_JDBC_USERNAME="${MIGRATION_DB_USERNAME:-$DB_USERNAME}" \
+      VERIFY_JDBC_PASSWORD="${MIGRATION_DB_PASSWORD-$DB_PASSWORD}" \
+      java --class-path "$probe_dir/mysql-connector.jar" scripts/migration/JdbcServerIdentity.java
+  )"
+  app_jdbc_server="$(
+    VERIFY_JDBC_URL="$endpoint$query" VERIFY_JDBC_USERNAME="$DB_USERNAME" VERIFY_JDBC_PASSWORD="$DB_PASSWORD" \
+      java --class-path "$probe_dir/mysql-connector.jar" scripts/migration/JdbcServerIdentity.java
+  )"
+  if [[ -z $cli_server || $cli_server != "$jdbc_server" || $cli_server != "$app_jdbc_server" ]]; then
+    echo "MySQL CLI and JDBC reached different servers; verification stopped before changing schemas" >&2
+    exit 2
+  fi
+  rm -f "$probe_dir/mysql-connector.jar"
+  rmdir "$probe_dir"
+  trap - EXIT
+
   hibernate_pid=
   drop_schemas() {
     mysql_cli --execute "DROP DATABASE IF EXISTS \`$VERIFY_DB_NAME\`; DROP DATABASE IF EXISTS \`$hibernate_schema\`;"
@@ -71,7 +98,6 @@ stage_spring() (
   bash scripts/migration/test-check-destructive.sh
   ./gradlew :yeogi-migration:bootRun
   ./gradlew :yeogi-customer:bootJar
-  mkdir -p build/verify
   log=build/verify/hibernate.log
   DB_URL="$endpoint$hibernate_schema$query" java -jar yeogi-customer/build/libs/yeogi-customer-0.0.1-SNAPSHOT.jar \
     --server.port=0 --spring.jpa.hibernate.ddl-auto=update >"$log" 2>&1 &
@@ -89,7 +115,20 @@ stage_spring() (
   wait "$hibernate_pid" 2>/dev/null || true
   hibernate_pid=
   bash scripts/migration/compare-schema.sh "$VERIFY_DB_NAME" "$hibernate_schema"
-  ./gradlew test jacocoTestReport :yeogi-common:testKst
+  echo "Fresh Flyway schema matches the existing business schema"
+  DB_URL="$endpoint$hibernate_schema$query" ./gradlew :yeogi-migration:bootRun
+  bash scripts/migration/compare-schema.sh --all-tables "$VERIFY_DB_NAME" "$hibernate_schema"
+  fresh_history="$(mysql_cli --batch --skip-column-names "$VERIFY_DB_NAME" --execute \
+    "SELECT CONCAT_WS(':', version, type, success) FROM flyway_schema_history ORDER BY installed_rank")"
+  existing_history="$(mysql_cli --batch --skip-column-names "$hibernate_schema" --execute \
+    "SELECT CONCAT_WS(':', version, type, success) FROM flyway_schema_history ORDER BY installed_rank")"
+  if [[ $fresh_history != $'1:SQL:1\n1.1:SQL:1\n2:SQL:1' ||
+        $existing_history != $'1:BASELINE:1\n1.1:SQL:1\n2:SQL:1' ]]; then
+    echo "Unexpected Flyway migration history" >&2
+    exit 1
+  fi
+  echo "Fresh installation and existing database baseline produce equivalent schemas"
+  ./gradlew test --rerun jacocoTestReport :yeogi-common:testKst --rerun
   bash scripts/coverage/test-diff-coverage.sh
   python3 scripts/coverage/diff-coverage.py --base "${COVERAGE_BASE:-origin/feature-try-ai-dlc}" --threshold 80
 )
