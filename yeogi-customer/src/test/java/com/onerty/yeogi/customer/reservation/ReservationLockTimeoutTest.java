@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zaxxer.hikari.HikariDataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import com.onerty.yeogi.common.identity.token.TokenIssuer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -37,6 +38,8 @@ class ReservationLockTimeoutTest {
     @Autowired
     private MockMvc mvc;
     @Autowired
+    private TokenIssuer issuer;
+    @Autowired
     private JdbcTemplate jdbc;
     @Autowired
     private HikariDataSource dataSource;
@@ -55,8 +58,7 @@ class ReservationLockTimeoutTest {
     }
 
     private MvcResult reserve(LocalDate in, int nights) throws Exception {
-        return mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON)
-                .content(fx.body(fx.userId, in, in.plusDays(nights)))).andReturn();
+        return mvc.perform(ReservationTestFixture.reservation(issuer, fx.body(fx.userId, in, in.plusDays(nights)))).andReturn();
     }
 
     private String code(MvcResult result) throws Exception {

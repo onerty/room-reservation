@@ -41,6 +41,9 @@ public enum ErrorType {
     ACCOMMODATION_HOST_NOT_FOUND("r0006", HttpStatus.CONFLICT, "숙소의 호스트 정보가 없어 예약할 수 없습니다"),
     ROOM_STOCK_EMPTY("r0003", HttpStatus.CONFLICT, "재고가 부족합니다."),
     ROOM_SEARCH_INVALID_CONDITION("r0005", HttpStatus.BAD_REQUEST, "객실 조회 조건이 올바르지 않습니다."),
+    RESERVATION_USER_MISMATCH("r0007", HttpStatus.FORBIDDEN, "다른 회원의 예약은 만들 수 없습니다"),
+    RESERVATION_INVALID_CONDITION("r0008", HttpStatus.BAD_REQUEST, "예약 조건이 올바르지 않습니다."),
+    ROOM_CAPACITY_EXCEEDED("r0009", HttpStatus.BAD_REQUEST, "예약 인원이 객실 정원을 넘습니다."),
 
     RESERVATION_NOT_FOUND("r0001", HttpStatus.NOT_FOUND, "존재하지 않는 예약입니다."),
     RESERVATION_ALREADY_PAID("r0002", HttpStatus.CONFLICT, "이미 결제 처리된 예약입니다."),
@@ -54,6 +57,9 @@ public enum ErrorType {
     LOCK_INTERRUPTED("l0002", HttpStatus.INTERNAL_SERVER_ERROR, "락 대기 중 인터럽트가 발생했습니다."),
     CONCURRENT_RESERVATION_CONFLICT("l0003",  HttpStatus.CONFLICT, "이미 결제된 예약입니다"),
     INVALID_REQUEST_FORMAT("c0001", HttpStatus.BAD_REQUEST, "요청 형식이 올바르지 않습니다"),
+    METHOD_NOT_ALLOWED("c0002", HttpStatus.METHOD_NOT_ALLOWED, "지원하지 않는 요청 메서드입니다"),
+    UNSUPPORTED_MEDIA_TYPE("c0003", HttpStatus.UNSUPPORTED_MEDIA_TYPE, "지원하지 않는 콘텐츠 형식입니다"),
+    RESOURCE_NOT_FOUND("c0004", HttpStatus.NOT_FOUND, "요청한 경로를 찾을 수 없습니다"),
     INTERNAL_SERVER_ERROR("common", HttpStatus.INTERNAL_SERVER_ERROR, "서버 내부 오류");
 
     private String code;

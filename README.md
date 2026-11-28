@@ -7,12 +7,12 @@
 - 상세 환경, 재현 절차, 기대·실제 결과: [`verification/baseline-existing-features.md`](aidlc/spaces/default/intents/261127-host-settlement-spec/verification/baseline-existing-features.md)
 - 재검증 스크립트와 테스트 데이터: [`scripts/baseline/`](scripts/baseline/README.md)
 
-**집계: 검증 대상 23개 — PASS 18 · FAIL 3 · BLOCKED 1 · NOT TESTED 1**
+**집계: 검증 대상 23개 — PASS 19 · FAIL 2 · BLOCKED 1 · NOT TESTED 1**
 
 | 모듈 | 대상 | PASS | FAIL | BLOCKED | NOT TESTED |
 |---|---|---|---|---|---|
 | yeogi-admin | 2 | 2 | 0 | 0 | 0 |
-| yeogi-customer | 17 | 13 | 3 | 1 | 0 |
+| yeogi-customer | 17 | 14 | 2 | 1 | 0 |
 | yeogi-host | 1 | 1 | 0 | 0 | 0 |
 | yeogi-batch | 3 | 2 | 0 | 0 | 1 |
 
@@ -42,7 +42,7 @@
 | 숙소 검색(페이지) | `GET /api/rooms/page` | PASS | | - |
 | 숙소 검색(스크롤) | `GET /api/rooms/scroll` | PASS | | - |
 | 숙소의 예약 가능 객실 유형 | `GET /api/rooms/{accommodationId}/rooms` | PASS | 기준선에서는 500(요청 필드 `AccommodationId`(대문자)가 경로 변수와 바인딩되지 않음). #20에서 필드 이름을 고치고, 조건이 잘못되면(값 누락, 0박 이하, 인원 1 미만) 400으로 응답(RO3) | [#20](https://github.com/onerty/room-reservation/issues/20) |
-| 예약 생성 | `POST /api/reservation` | FAIL | 동시 예약 시 객실 2개에 예약 3~4건 생성, 재고 차감 유실 | [#5](https://github.com/onerty/room-reservation/issues/5) (U4) |
+| 예약 생성 | `POST /api/reservation` | PASS | 동시 예약 시 객실 수만큼만 성공, 재고 0 미만 없음(U4). #63에서 인증을 요구하고 예약자를 토큰의 회원으로 정함: 토큰 없음 401, 본문에 다른 회원 id 403(RS5) | [#5](https://github.com/onerty/room-reservation/issues/5) (U4), [#63](https://github.com/onerty/room-reservation/issues/63) |
 | 결제 | `POST /api/payment` | FAIL | 실패 결제 뒤 재결제 500, 확정 결제 없는 RESERVED 예약 발생, 인증 없이 결제 가능 | [#8](https://github.com/onerty/room-reservation/issues/8) (U5), [#4](https://github.com/onerty/room-reservation/issues/4) (U3) |
 | 결제 취소 | `DELETE /api/payment` | FAIL | 성공 응답이지만 DB에 반영 안 됨, 환불 기록 없음, 재취소도 성공, 인증 없이 취소 가능 | [#8](https://github.com/onerty/room-reservation/issues/8) (U5), [#4](https://github.com/onerty/room-reservation/issues/4) (U3) |
 | 취소 뒤 재고 반환·재예약 (흐름) | `DELETE /api/payment` → `POST /api/reservation` | BLOCKED | 결제 취소가 저장되지 않아 확인 불가. 데이터를 꾸미면 취소 기능을 검증할 수 없어 독립 검증 불가. 재고 반환 로직은 만료 배치에서 PASS | [#8](https://github.com/onerty/room-reservation/issues/8) (U5) |
