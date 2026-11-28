@@ -25,8 +25,8 @@
 - `bolt-plan.md`를 기반으로 단위(Unit)마다 GitHub 이슈를 하나씩 만들고, 전체를 묶는 추적 이슈를 하나 둡니다. 이슈 본문에는 구현 범위, 선행 의존성(이슈 번호), 관련 명세(경로), 완료 조건을 간단히 적습니다.
 - 단위마다 통합 브랜치의 최신 상태에서 `feature-<이슈번호>/<단위 이름>` 브랜치를 만들어 구현합니다. 통합 브랜치에 직접 커밋하지 않습니다.
 - 구현과 검증(`./scripts/verify.sh`)이 끝나면 단위 브랜치를 push하고, 통합 브랜치를 대상으로 PR을 만듭니다. PR 본문에는 관련 이슈(`Closes #n`), 변경 사항, 주요 기술적 결정과 근거, 테스트 결과, AI-DLC 기록 경로를 넣습니다.
-- PR 승인과 머지는 사람이 직접 합니다. AI는 PR을 머지하지 않습니다.
-- 앞 단위의 PR이 머지되기 전에는 다음 단위를 시작하지 않습니다. 의존 관계가 없는 단위도 같습니다. 진행 상태 파일과 감사 로그가 PR마다 바뀌어 충돌하기 때문입니다. 단위 확인 질문에 PR 링크를 함께 보여 주고, 사람이 머지한 뒤 승인하면 다음 단위로 넘어갑니다.
+- PR 머지는 2026-11-29부터 Main이 아래 "자율 실행과 병합"의 조건을 확인한 뒤 통합 브랜치 `feature-try-ai-dlc`에 한해 합니다(사람이 지시, 2026-11-29). 그 전에는 사람이 직접 머지했습니다. Feature·Bugfix Worker는 머지하지 않습니다.
+- 앞 단위의 PR이 머지되기 전에는 다음 단위를 시작하지 않습니다. 의존 관계가 없는 단위도 같습니다. 진행 상태 파일과 감사 로그가 PR마다 바뀌어 충돌하기 때문입니다. Worker는 PR 링크를 Main에 보고하고, Main이 머지한 뒤 다음 단위를 배정합니다.
 - 이슈·브랜치·PR 링크와 상태는 진행 중인 기록의 `construction/github-tracking.md`에 남기고, 단위 진행이 바뀔 때마다 갱신합니다. 세션을 바꾸면 이 파일과 `aidlc-state.md`로 진행 상태를 복구합니다.
 - 통합 브랜치 `feature-try-ai-dlc`는 `dev`에서 파생했습니다. 단위 브랜치는 앞 PR이 머지된 `origin/feature-try-ai-dlc`의 최신 상태에서 만들고, push는 `git push origin <단위 브랜치>`로만 합니다.
 - `main`, `dev`, upstream에는 직접 push하거나 병합하지 않습니다. 이 PC에서는 upstream push 주소를 막아 두었습니다(`git remote set-url --push upstream DISABLED`, `gh repo set-default onerty/room-reservation`). (사람이 지시, 2026-11-28)
@@ -51,10 +51,20 @@
 - Herdr에서 세 세션을 씁니다. Main(저장소 루트, `feature-try-ai-dlc`)은 오케스트레이터로 작업을 배정하고 확인하며, 정산 Unit을 직접 구현하거나 정산 기록의 AI-DLC 단계를 진행하지 않습니다. Feature(`build/worktrees/feature`)는 정산 Unit을 AI-DLC 절차로 진행하고, Bugfix(`build/worktrees/bugfix`)는 범위 밖 bugfix와 회귀 테스트를 맡습니다.
 - Main은 `hc send --if idle <터미널> "<지시>"`로 작업을 보냅니다. 지시에는 범위, 선행 조건, 완료 조건, 검증 방법, 검증 격리 값을 넣습니다. 일하고 있는 Worker에게는 지시를 보내지 않습니다. 터미널 번호는 이 PC에서만 의미가 있으므로 세션마다 `hc ls`로 다시 확인합니다.
 - Worker는 PR을 열었을 때, 사람의 승인을 기다릴 때, 차단되거나 오류가 났을 때 `hc send <Main 터미널> "[Feature|Bugfix] ..."`로 보고합니다. Main은 짧은 주기로 조회하지 않고 이 보고와 `hc wait`로 완료를 확인합니다.
-- Main은 보고를 실제 PR, 브랜치, 검증 결과와 대조합니다. 단계 승인과 PR 머지는 사람이 합니다(앞의 규칙 유지). 머지를 확인한 뒤에만 선행 조건이 풀린 다음 작업을 배정합니다.
+- Main은 보고를 실제 PR, 브랜치, 검증 결과와 대조합니다. 머지는 아래 "자율 실행과 병합"을 따릅니다. 머지가 끝난 뒤에만 선행 조건이 풀린 다음 작업을 배정합니다.
 - 대기열, Worker 배정, 차단 상태는 추적 이슈 #12의 "작업자 배정 현황" 댓글(`<!-- orchestration-board -->`) 하나에 Main이 갱신합니다. Unit·PR 진행은 지금처럼 각 단위 브랜치의 `construction/github-tracking.md`에 남깁니다.
 - 동시에 검증할 때는 Worker마다 `VERIFY_DB_NAME`, `BASELINE_PORT_OFFSET`, `BASELINE_REDIS_DB`를 다르게 줍니다(Feature: `yeogi_verify_u<n>`, 10, 0 / Bugfix: `yeogi_verify_b<n>`, 20, 2).
 - bugfix PR이 바꾼 기준선 결과 중 정산 기록 안의 `verification/baseline-existing-features.md` 반영은, 머지 뒤 Main이 `docs-12/...` 문서 PR로 합니다.
+
+자율 실행과 병합(사람이 지시, 2026-11-29)
+
+- Main은 승인된 명세와 Unit 의존성(#12 병합 순서)에 따라 Feature와 Bugfix에 작업을 계속 배정합니다. 한 Worker가 차단돼도 다른 Worker의 독립 작업은 계속합니다. 할 수 있는 작업이 모두 끝나거나 차단되면 멈추고 결과를 보고합니다.
+- Feature의 AI-DLC 구현 단계는 `Construction Autonomy Mode: autonomous`로 진행합니다. 승인된 명세와 Unit 범위 안의 상세 설계, 구현, 테스트, 리뷰, 수정의 단계별 승인은 사전 승인으로 처리합니다. AI-DLC 단계와 산출물, 필수 검증과 리뷰는 생략하지 않습니다. U8부터 적용합니다.
+- 사람의 승인을 기다리는 경우: 명세 변경, 새 비즈니스 정책, 중대한 데이터 정합성 결정, 아키텍처 변경, 작업 범위 확대, 권한 변경, 파괴적 작업, U9 워킹 스켈레톤 승인, B7 운영 시작 월. 도구가 사람에게만 맡기는 확인(코드 생성 계획 승인 등)도 그대로 둡니다.
+- 병합 조건(Main이 확인): 대상이 `feature-try-ai-dlc`이고 충돌이 없음. 정산 Unit은 `./scripts/verify.sh` 종료 코드 0, 요구사항별 개별 테스트 결과 기록, 리뷰어 READY, 기준선 키트 회귀 0건, 단위 기록과 `github-tracking.md` 갱신. bugfix는 단위 테스트와 `verify.sh` 통과, 기준선 대상 항목 FAIL→PASS, 회귀 0건, 정산 기록 변경 없음. 문서 PR은 변경이 문서에 한정됨. 공통으로 PR 본문에 관련 이슈, 변경 사항, 결정과 근거, 테스트 결과가 있어야 합니다. Main은 Worker 보고를 결과 파일과 diff로 대조하고, 같은 검증을 다시 돌리지 않습니다.
+- 머지는 기존 방식대로 merge commit(`gh pr merge --merge`)으로 하고, 기준이 기본 브랜치가 아니라 이슈가 자동으로 닫히지 않으므로 Main이 닫습니다. `main`, `dev`, upstream에는 머지하지 않습니다.
+- 일시적인 오류는 두 번까지 다시 시도합니다. 같은 오류가 반복되면 그 작업을 #12 배정 현황에 차단으로 기록하고 다른 작업을 계속합니다.
+- 진행 상태와 주요 결정은 #12 배정 현황 댓글과 `github-tracking.md`에 남깁니다.
 
 ## Walking Skeleton
 
