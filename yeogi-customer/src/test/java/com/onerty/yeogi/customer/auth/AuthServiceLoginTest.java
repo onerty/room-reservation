@@ -11,6 +11,8 @@ import com.onerty.yeogi.customer.user.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +28,9 @@ class AuthServiceLoginTest {
     private static final String EMAIL = "guest@example.com";
     private static final String PASSWORD = "Passw0rd!";
 
+    private static final PasswordEncoder ENCODER = new BCryptPasswordEncoder();
+    private static final String HASH = ENCODER.encode(PASSWORD);
+
     private UserRepository userRepository;
     private JwtTokenProvider tokenProvider;
     private AuthService authService;
@@ -36,12 +41,12 @@ class AuthServiceLoginTest {
         tokenProvider = mock(JwtTokenProvider.class);
         when(tokenProvider.generateAccessToken(any())).thenReturn("access-token");
         when(tokenProvider.generateRefreshToken(any())).thenReturn("refresh-token");
-        authService = new AuthService(userRepository, tokenProvider, mock(StringRedisTemplate.class));
+        authService = new AuthService(userRepository, tokenProvider, mock(StringRedisTemplate.class), ENCODER);
     }
 
     private static User user() {
         return User.builder().userId(42L).userType(0).nickname("행복한여우").phoneNumber("01012345678")
-                .gender("M").birthDate("19900101").userIdentifier(EMAIL).userPassword(PASSWORD).build();
+                .gender("M").birthDate("19900101").userIdentifier(EMAIL).userPassword(HASH).build();
     }
 
     @Test
@@ -57,7 +62,7 @@ class AuthServiceLoginTest {
         JsonNode json = new ObjectMapper().valueToTree(response);
         assertThat(fieldNames(json)).containsExactly("accessToken", "refreshToken", "user");
         assertThat(fieldNames(json.get("user"))).containsExactly("userId", "userIdentifier", "nickname", "userType");
-        assertThat(json.toString()).doesNotContain(PASSWORD, "01012345678", "19900101");
+        assertThat(json.toString()).doesNotContain(PASSWORD, HASH, "01012345678", "19900101");
     }
 
     @Test
@@ -82,13 +87,45 @@ class AuthServiceLoginTest {
 
     @Test
     void userWithoutOptionalProfileFieldsStillMaps() {
-        User minimal = User.builder().userId(7L).userIdentifier(EMAIL).userPassword(PASSWORD).build();
+        User minimal = User.builder().userId(7L).userIdentifier(EMAIL).userPassword(HASH).build();
         when(userRepository.findByUserIdentifier(EMAIL)).thenReturn(Optional.of(minimal));
 
         LoginResponse response = authService.login(new LoginRequest(EMAIL, PASSWORD));
 
         assertThat(response.user()).isEqualTo(new LoginResponse.LoginUser(7L, EMAIL, null, 0));
         assertThat(new ObjectMapper().valueToTree(response).toString()).doesNotContain(PASSWORD);
+    }
+
+    @Test
+    void plaintextStoredPasswordNoLongerMatches() {
+        User legacy = User.builder().userId(1L).userIdentifier(EMAIL).userPassword(PASSWORD).build();
+        when(userRepository.findByUserIdentifier(EMAIL)).thenReturn(Optional.of(legacy));
+
+        assertThatThrownBy(() -> authService.login(new LoginRequest(EMAIL, PASSWORD)))
+                .isInstanceOfSatisfying(YeogiException.class,
+                        e -> assertThat(e.getErrorType()).isEqualTo(ErrorType.INVALID_PASSWORD));
+        verifyNoInteractions(tokenProvider);
+    }
+
+    @Test
+    void submittingTheStoredHashItselfIsRejected() {
+        when(userRepository.findByUserIdentifier(EMAIL)).thenReturn(Optional.of(user()));
+
+        assertThatThrownBy(() -> authService.login(new LoginRequest(EMAIL, HASH)))
+                .isInstanceOfSatisfying(YeogiException.class,
+                        e -> assertThat(e.getErrorType()).isEqualTo(ErrorType.INVALID_PASSWORD));
+    }
+
+    @Test
+    void missingPasswordIsRejectedWithoutError() {
+        when(userRepository.findByUserIdentifier(EMAIL)).thenReturn(Optional.of(user()));
+
+        assertThatThrownBy(() -> authService.login(new LoginRequest(EMAIL, null)))
+                .isInstanceOfSatisfying(YeogiException.class,
+                        e -> assertThat(e.getErrorType()).isEqualTo(ErrorType.INVALID_PASSWORD));
+        assertThatThrownBy(() -> authService.login(new LoginRequest(EMAIL, "")))
+                .isInstanceOfSatisfying(YeogiException.class,
+                        e -> assertThat(e.getErrorType()).isEqualTo(ErrorType.INVALID_PASSWORD));
     }
 
     private static List<String> fieldNames(JsonNode node) {

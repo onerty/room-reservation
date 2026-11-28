@@ -36,7 +36,8 @@ class UserServiceCertificationTest {
         when(redisTemplate.opsForValue()).thenReturn(valueOps);
         codeLogger = mock(CertificationCodeLogger.class);
         userService = new UserService(mock(UserRepository.class), mock(AgreementRepository.class),
-                mock(TermRepository.class), mock(NicknameRepository.class), redisTemplate, codeLogger);
+                mock(TermRepository.class), mock(NicknameRepository.class), redisTemplate, codeLogger,
+                mock(org.springframework.security.crypto.password.PasswordEncoder.class));
     }
 
     @Test
