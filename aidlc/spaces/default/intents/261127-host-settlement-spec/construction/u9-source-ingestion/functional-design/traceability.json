@@ -1,0 +1,119 @@
+{
+  "stage": "functional-design",
+  "unit": "u9-source-ingestion",
+  "upstream_ids": [
+    "FR13.1",
+    "FR14.4",
+    "FR22.1",
+    "FR23.3"
+  ],
+  "coverage": [
+    {
+      "id": "FR13.1",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "FR14.4",
+      "status": "OK",
+      "target": "BR6.1, BR10.1"
+    },
+    {
+      "id": "FR22.1",
+      "status": "OK",
+      "target": "BR4.1, BR4.3, BR5.1, BR5.3, BR5.4, BR6.2, BR7.1, BR10.1"
+    },
+    {
+      "id": "FR23.3",
+      "status": "OK",
+      "target": "BR7.1, BR7.2, BR7.3, BR8.1, BR8.2"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR1.1",
+      "status": "N/A",
+      "target": "NFR7 ingestion consistency (contract 1.1), traced in NFR Requirements"
+    },
+    {
+      "id": "BR1.2",
+      "status": "N/A",
+      "target": "NFR7 gap detection (contract 1.1)"
+    },
+    {
+      "id": "BR1.3",
+      "status": "N/A",
+      "target": "NFR7 committed position (contract 1.1)"
+    },
+    {
+      "id": "BR1.4",
+      "status": "N/A",
+      "target": "NFR7 gap expiry (contract 1.1)"
+    },
+    {
+      "id": "BR1.5",
+      "status": "N/A",
+      "target": "NFR7 late commit recheck (contract 1.1)"
+    },
+    {
+      "id": "BR1.6",
+      "status": "N/A",
+      "target": "NFR7 rollback gap confirmation (contract 1.1, C7)"
+    },
+    {
+      "id": "BR2.1",
+      "status": "N/A",
+      "target": "NFR3 idempotency by eventId (C2)"
+    },
+    {
+      "id": "BR2.2",
+      "status": "N/A",
+      "target": "NFR7 unknown event types (C2 rule 1)"
+    },
+    {
+      "id": "BR2.3",
+      "status": "N/A",
+      "target": "NFR7 unsupported schema version (contract 4)"
+    },
+    {
+      "id": "BR3.1",
+      "status": "N/A",
+      "target": "NFR7 malformed quarantine (contract 1.4)"
+    },
+    {
+      "id": "BR3.2",
+      "status": "N/A",
+      "target": "NFR7 hold later events (contract 1.4)"
+    },
+    {
+      "id": "BR3.3",
+      "status": "N/A",
+      "target": "NFR7 retry or exclude (contract 1.4, C7)"
+    },
+    {
+      "id": "BR3.4",
+      "status": "N/A",
+      "target": "NFR7 automatic retry of held events"
+    },
+    {
+      "id": "BR5.2",
+      "status": "N/A",
+      "target": "NFR7 refund before payment ingested (contract 1.1)"
+    },
+    {
+      "id": "BR9.1",
+      "status": "N/A",
+      "target": "NFR7 reconciliation categories (contract 1.1)"
+    },
+    {
+      "id": "BR9.2",
+      "status": "N/A",
+      "target": "NFR7 KST date grouping (ADR-015)"
+    },
+    {
+      "id": "BR3.5",
+      "status": "N/A",
+      "target": "NFR7 poison event isolation (review iteration 1)"
+    }
+  ]
+}
