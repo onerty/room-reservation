@@ -132,7 +132,7 @@
 - **Status**: Running
 - **Last Updated**: 2026-11-28T09:37:39Z
 
-- **Construction Autonomy Mode**: autonomous
+- **Construction Autonomy Mode**: gated
 
 ## Session Resume Point
 - **Last Completed Stage**: delivery-planning
