@@ -52,6 +52,8 @@ public enum ErrorType {
     RESERVATION_NOT_PAYABLE("r0004", HttpStatus.BAD_REQUEST, "결제 완료된 예약만 취소할 수 있습니다."),
 
     PAYMENT_NOT_FOUND_OR_ALREADY_CANCELED("p0001", HttpStatus.BAD_REQUEST, "결제 정보가 없거나 이미 취소된 결제입니다."),
+    PAYMENT_RESERVATION_FORBIDDEN("p0002", HttpStatus.FORBIDDEN, "다른 회원의 예약은 결제하거나 취소할 수 없습니다"),
+    PAYMENT_PENDING_REVIEW("p0003", HttpStatus.CONFLICT, "확인 중인 이전 결제가 있어 결제할 수 없습니다"),
     STOCK_NOT_FOUND("s0001", HttpStatus.NOT_FOUND, "재고 정보가 없습니다."),
 
     LOCK_ACQUISITION_FAILED("l0001", HttpStatus.CONFLICT, "락을 획득하지 못했습니다."),
