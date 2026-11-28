@@ -6,11 +6,10 @@
 #   · DB: 브랜치별 격리 스키마 BASELINE_DB (기본 yeogi_baseline_<브랜치 요약>)
 #   · 앱 포트: BASELINE_PORT_OFFSET 만큼 네 앱(8082·8083·8084·8085)의 포트를 함께 옮김 (SERVER_PORT로 전달)
 #   · 테스트 전화번호·이메일: 실행마다 새로 만듦(run-scenarios.sh)
-#   · Redis DB 번호: BASELINE_REDIS_DB (Redis 설정 bugfix #14 병합 후에만 0이 아닌 값 사용 가능)
-# - Redis: #14 전까지 앱은 .env의 REDIS_HOST/REDIS_PORT를 쓰지 않습니다. RedissonConfig가 redis://localhost:6379를
-#   고정하고, Redisson 스타터가 Spring Data Redis 연결까지 대신하므로 토큰 블랙리스트·SMS 인증번호·예약 잠금이
-#   모두 localhost:6379 DB 0에 저장됩니다. 그래서 이 키트는 실행마다 다른 테스트 키(전화번호, 테스트 중 발급한
-#   토큰)만 만들고, 기록해 둔 키만 reset.sh에서 지웁니다. 다른 키는 건드리지 않습니다.
+#   · Redis DB 번호: BASELINE_REDIS_DB (기본값은 스키마 이름에서 정한 1~15. 개발용 DB 0은 쓰지 않음)
+# - Redis: 앱(customer)은 .env의 REDIS_HOST/REDIS_PORT와 SPRING_DATA_REDIS_DATABASE를 씁니다(#14).
+#   토큰 블랙리스트·SMS 인증번호·예약 잠금이 모두 그 DB에 저장됩니다. 키트는 기록해 둔 테스트 키만
+#   reset.sh에서 지우고, 다른 키는 건드리지 않습니다.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -37,8 +36,10 @@ BRANCH_SLUG="${BRANCH_SLUG%_}"
 
 BASELINE_DB="${BASELINE_DB:-yeogi_baseline_${BRANCH_SLUG:-local}}"
 MYSQL_CONTAINER="${MYSQL_CONTAINER:-room-reservation-fork-mysql-1}"
-APP_REDIS_PORT="${APP_REDIS_PORT:-6379}"   # 앱이 실제로 쓰는 Redis (#14 전까지 코드에 고정)
-BASELINE_REDIS_DB="${BASELINE_REDIS_DB:-0}"
+APP_REDIS_HOST="${REDIS_HOST:-127.0.0.1}"  # 앱이 쓰는 Redis (.env의 REDIS_HOST/REDIS_PORT)
+APP_REDIS_PORT="${REDIS_PORT:-6379}"
+# 브랜치(스키마)마다 다른 DB 번호 1~15. 두 브랜치가 같은 번호를 받으면 BASELINE_REDIS_DB로 직접 지정합니다.
+BASELINE_REDIS_DB="${BASELINE_REDIS_DB:-$(( $(printf '%s' "$BASELINE_DB" | cksum | cut -d' ' -f1) % 15 + 1 ))}"
 BASELINE_PORT_OFFSET="${BASELINE_PORT_OFFSET:-0}"
 REDIS_KEYS="$OUT/redis-keys"               # 이 키트가 만든 Redis 키 목록
 
@@ -54,18 +55,13 @@ esac
 case "$BASELINE_REDIS_DB" in
   ''|*[!0-9]*) echo "BASELINE_REDIS_DB는 0 이상의 정수여야 합니다." >&2; exit 1 ;;
 esac
-if [ "$BASELINE_REDIS_DB" != 0 ] && grep -q 'redis://localhost:6379' \
-    "$ROOT/yeogi-customer/src/main/java/com/onerty/yeogi/customer/config/RedissonConfig.java" 2>/dev/null; then
-  echo "앱이 아직 Redis DB 0을 고정해 씁니다(#14 미병합). BASELINE_REDIS_DB는 0만 쓸 수 있습니다." >&2
-  exit 1
-fi
 
 # DB_URL의 스키마 이름만 격리 스키마로 바꿉니다.
 BASE_DB_URL="$(printf '%s' "$DB_URL" | sed -E "s#(jdbc:mysql://[^/]+/)[^?]*#\1${BASELINE_DB}#")"
 export DB_URL="$BASE_DB_URL"
 export P6SPY_DB_URL="${BASE_DB_URL/jdbc:mysql:/jdbc:p6spy:mysql:}"
 export SPRING_BATCH_JDBC_INITIALIZE_SCHEMA=never
-export SPRING_DATA_REDIS_DATABASE="$BASELINE_REDIS_DB"   # #14 이후 앱이 읽는 Redis DB 번호
+export SPRING_DATA_REDIS_DATABASE="$BASELINE_REDIS_DB"   # 앱(customer)이 읽는 Redis DB 번호
 
 ADMIN_PORT=$((8082 + BASELINE_PORT_OFFSET))
 CUSTOMER_PORT=$((8083 + BASELINE_PORT_OFFSET))
@@ -88,7 +84,7 @@ sql_root() {
   docker exec -e MYSQL_PWD="$DB_ROOT_PASSWORD" "$MYSQL_CONTAINER" \
     mysql --default-character-set=utf8mb4 -uroot -N -B -e "$1" 2>&1 | grep -v "Using a password" || true
 }
-redis() {  # redis <args...>  앱이 쓰는 Redis(localhost:$APP_REDIS_PORT, DB $BASELINE_REDIS_DB)에 실행
-  redis-cli -h 127.0.0.1 -p "$APP_REDIS_PORT" -n "$BASELINE_REDIS_DB" "$@"
+redis() {  # redis <args...>  앱이 쓰는 Redis($APP_REDIS_HOST:$APP_REDIS_PORT, DB $BASELINE_REDIS_DB)에 실행
+  redis-cli -h "$APP_REDIS_HOST" -p "$APP_REDIS_PORT" -n "$BASELINE_REDIS_DB" "$@"
 }
 track_key() { printf '%s\n' "$1" >>"$REDIS_KEYS"; }  # 정리 대상 키 기록

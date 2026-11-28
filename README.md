@@ -7,12 +7,12 @@
 - 상세 환경, 재현 절차, 기대·실제 결과: [`verification/baseline-existing-features.md`](aidlc/spaces/default/intents/261127-host-settlement-spec/verification/baseline-existing-features.md)
 - 재검증 스크립트와 테스트 데이터: [`scripts/baseline/`](scripts/baseline/README.md)
 
-**집계: 검증 대상 22개 — PASS 10 · FAIL 10 · BLOCKED 1 · NOT TESTED 1**
+**집계: 검증 대상 23개 — PASS 11 · FAIL 10 · BLOCKED 1 · NOT TESTED 1**
 
 | 모듈 | 대상 | PASS | FAIL | BLOCKED | NOT TESTED |
 |---|---|---|---|---|---|
 | yeogi-admin | 2 | 2 | 0 | 0 | 0 |
-| yeogi-customer | 16 | 6 | 9 | 1 | 0 |
+| yeogi-customer | 17 | 7 | 9 | 1 | 0 |
 | yeogi-host | 1 | 1 | 0 | 0 | 0 |
 | yeogi-batch | 3 | 1 | 1 | 0 | 1 |
 
@@ -37,6 +37,7 @@
 | 로그인 | `POST /api/users/v1/auth/token` | FAIL | 응답의 `user` 객체에 비밀번호 포함 (토큰 발급은 정상) | 범위 밖 |
 | 토큰 갱신 | `PATCH /api/users/v1/auth/token` | PASS | 새 access 토큰이 `refreshToken` 필드에 담기는 이름 문제 있음 | - |
 | 로그아웃 | `DELETE /api/users/v1/auth/token` | FAIL | 블랙리스트를 확인하는 곳이 없어 로그아웃한 토큰과 refresh 토큰이 계속 동작 | 범위 밖 |
+| Redis 연결 설정 | (설정) `spring.data.redis.*` | PASS | 기준선에서는 `.env`를 무시하고 `localhost:6379`를 고정해 썼음. #14에서 수정 후 지정한 Redis·DB 사용 확인(RD1) | [#14](https://github.com/onerty/room-reservation/issues/14) |
 | 내 정보 | `GET /api/users/v1/auth/me` | FAIL | 토큰 없이 호출하면 401이 아니라 500 | 범위 밖 |
 | 숙소 검색(페이지) | `GET /api/rooms/page` | PASS | | - |
 | 숙소 검색(스크롤) | `GET /api/rooms/scroll` | PASS | | - |
