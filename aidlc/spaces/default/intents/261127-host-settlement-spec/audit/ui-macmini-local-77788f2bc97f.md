@@ -11051,3 +11051,351 @@
 **Duration ms**: 87
 
 ---
+
+## Unit Started
+**Timestamp**: 2026-11-28T19:58:14Z
+**Event**: UNIT_STARTED
+**Stage**: functional-design
+**Unit**: u10-settlement-statement
+**Run floor**: STAGE_STARTED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T19:58:15Z
+**Event**: UNIT_COMPLETED
+**Stage**: functional-design
+**Unit**: u10-settlement-statement
+**Run floor**: STAGE_STARTED:2026-11-28T07:06:36Z#2
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: 97eaa011
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: 97eaa011
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/traceability.json
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: 777cd365
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: 777cd365
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/performance-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: dd945324
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: dd945324
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/performance-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: 2f57a1f1
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: 2f57a1f1
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/security-requirements.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: 30725a26
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: 30725a26
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/security-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: 16e9308b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 16e9308b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/scalability-requirements.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 012c8a8b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 012c8a8b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/scalability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 494d3723
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 494d3723
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/reliability-requirements.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3e9297e5
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3e9297e5
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/reliability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: bb04fb7a
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: bb04fb7a
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/observability-requirements.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: bc79e5a6
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T19:59:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: bc79e5a6
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/observability-requirements.md
+**Duration ms**: 71
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T19:59:31Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u10-settlement-statement
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:9ac8ed94b8ec47efd8fb56d86f133e6972d6dd4c098c2e7c6b7c8e966c1c50f7
+**Request Id**: review:8bc5147ae92dbe6f1eee2ca8ec76110a
+**Review File**: .aidlc-engine/reviews/nfr-requirements/units/u10-settlement-statement/1de8f7fd3c65264b/1.8bc5147ae92dbe6f1eee2ca8ec76110a.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T19:59:41Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T19:59:50Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/ (unit u10-settlement-statement)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T20:00:41Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-requirements/units/u10-settlement-statement/1de8f7fd3c65264b/1.8bc5147ae92dbe6f1eee2ca8ec76110a.review.md
+**Context**: .aidlc-engine > reviews > nfr-requirements > units > u10-settlement-statement > 1de8f7fd3c65264b > 1.8bc5147ae92dbe6f1eee2ca8ec76110a.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T20:00:52Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T20:00:52Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: adc0f6ceb6180ee81
+**Review File Digest**: .aidlc-engine/reviews/nfr-requirements/units/u10-settlement-statement/1de8f7fd3c65264b/1.8bc5147ae92dbe6f1eee2ca8ec76110a.review.md=519870ffce625ad0b85463fb84593a39d75296af44968ab91bbd094699acd138
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T20:01:16Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u10-settlement-statement
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:9ac8ed94b8ec47efd8fb56d86f133e6972d6dd4c098c2e7c6b7c8e966c1c50f7
+**Artifact Fingerprint**: sha256:9ac8ed94b8ec47efd8fb56d86f133e6972d6dd4c098c2e7c6b7c8e966c1c50f7
+**Request Id**: review:8bc5147ae92dbe6f1eee2ca8ec76110a
+**Review Record**: .aidlc-engine/reviews/nfr-requirements/units/u10-settlement-statement/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:d12c2bf0f991634d64f3d8a5b99a3a6d31df33ec55091332ad385abfc81fbcc6
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T20:01:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 85aa9b9d
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T20:01:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 85aa9b9d
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/traceability.json
+**Duration ms**: 85
+
+---
