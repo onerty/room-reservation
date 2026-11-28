@@ -1,0 +1,260 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-reservation-integrity",
+  "upstream_ids": [
+    "FR3.1",
+    "FR3.2",
+    "FR4.1",
+    "FR5.1",
+    "FR8.1",
+    "FR8.2",
+    "NFR7.10",
+    "NFR7.11",
+    "NFR7.12",
+    "NFR7.13",
+    "NFR7.14",
+    "NFR7.15",
+    "NFR7.16",
+    "NFR7.17",
+    "NFR7.18",
+    "NFR7.19",
+    "NFR7.20",
+    "NFR7.21",
+    "NFR7.22",
+    "NFR7.23",
+    "NFR7.24",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR8.5",
+    "NFR8.6",
+    "NFR8.7",
+    "NFR8.8",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR2.1",
+    "BR2.2",
+    "BR3.1",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR4.4",
+    "BR5.1",
+    "BR5.2",
+    "BR5.3",
+    "BR5.4",
+    "BR5.5"
+  ],
+  "coverage": [
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationStatusChangeTest.java"
+    },
+    {
+      "id": "FR3.2",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/StayCompletionRuleTest.java"
+    },
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLifecycleIntegrationTest.java"
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java"
+    },
+    {
+      "id": "FR8.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java"
+    },
+    {
+      "id": "FR8.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java"
+    },
+    {
+      "id": "NFR7.10",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java"
+    },
+    {
+      "id": "NFR7.11",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java"
+    },
+    {
+      "id": "NFR7.12",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationStatusChangeTest.java"
+    },
+    {
+      "id": "NFR7.13",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java"
+    },
+    {
+      "id": "NFR7.14",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCharacterizationTest.java"
+    },
+    {
+      "id": "NFR7.15",
+      "status": "OK",
+      "target": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/SecurityConfig.java"
+    },
+    {
+      "id": "NFR7.16",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java"
+    },
+    {
+      "id": "NFR7.17",
+      "status": "OK",
+      "target": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/reservation/ReservationService.java"
+    },
+    {
+      "id": "NFR7.18",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java"
+    },
+    {
+      "id": "NFR7.19",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java"
+    },
+    {
+      "id": "NFR7.20",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLifecycleIntegrationTest.java"
+    },
+    {
+      "id": "NFR7.21",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLifecycleIntegrationTest.java"
+    },
+    {
+      "id": "NFR7.22",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLifecycleIntegrationTest.java"
+    },
+    {
+      "id": "NFR7.23",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java"
+    },
+    {
+      "id": "NFR7.24",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLifecycleIntegrationTest.java"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLockTimeoutTest.java"
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCharacterizationTest.java"
+    },
+    {
+      "id": "NFR8.6",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java"
+    },
+    {
+      "id": "NFR8.7",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCharacterizationTest.java"
+    },
+    {
+      "id": "NFR8.8",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLockTimeoutTest.java"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLifecycleIntegrationTest.java"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/StayCompletionRuleTest.java"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationStatusChangeTest.java"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java"
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationInventoryIntegrationTest.java"
+    },
+    {
+      "id": "BR4.4",
+      "status": "OK",
+      "target": "yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/ReservationLifecycle.java"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationInventoryIntegrationTest.java"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationInventoryIntegrationTest.java"
+    },
+    {
+      "id": "BR5.3",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationInventoryIntegrationTest.java"
+    },
+    {
+      "id": "BR5.4",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLockTimeoutTest.java"
+    },
+    {
+      "id": "BR5.5",
+      "status": "OK",
+      "target": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/reservation/ReservationService.java"
+    }
+  ]
+}

@@ -22,6 +22,7 @@ tasks.register('testKst', Test) {
     filter {
         includeTestsMatching 'com.onerty.yeogi.common.UtcStorageTest'
         includeTestsMatching 'com.onerty.yeogi.common.settlement.outbox.SettlementEventTimeZoneTest'
+        includeTestsMatching 'com.onerty.yeogi.common.reservation.StayCompletionRuleTest'
     }
     systemProperty 'user.timezone', 'Asia/Seoul'
     mustRunAfter tasks.named('test')

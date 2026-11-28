@@ -7944,3 +7944,548 @@
 **Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
 
 ---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-28T17:47:09Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: P=aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u3-identity-access/code-generation; sed -n 1,24p $P/code-generation-plan.md; grep -n "^#
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: u4-reservation-integrity
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T17:48:12Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-plan.md
+**Context**: construction > u4-reservation-integrity > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T17:48:32Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/unit-test-instructions.md
+**Context**: construction > u4-reservation-integrity > code-generation > unit-test-instructions.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T17:48:50Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-plan.md
+**Context**: construction > u4-reservation-integrity > code-generation > code-generation-plan.md
+
+---
+
+## Question Asked
+**Timestamp**: 2026-11-28T17:48:53Z
+**Event**: QUESTION_ASKED
+**Question Id**: fe2c310d
+**Question Type**: plan-approval
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:a97784cbe8b5cd18c6e291f7bbc6407430d9290f8314bb49fcc7fe943dfe90b4
+**Stage**: code-generation
+**Unit**: u4-reservation-integrity
+**Ask Id**: 9f14326ce3a09b031a0d2bee279c9b52
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: ef8e3a88fc927d3b2955081054375c73447d6ed4813e25abdcc41cbf1d9e4484
+**Questions File**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-questions.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T17:49:06Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: af6d3befcdf9136aa
+**Message**: Approve Plan
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T17:54:00Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 017c943e
+**Open Questions**: fe2c310d
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-questions.md","entries":{"Plan Approval":"8425b72461d6e495"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T17:54:15Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a8fd0d57a563ccb58
+**Message**: Approve Plan
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-28T17:54:36Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: e95413b8
+**Open Questions**: fe2c310d
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-questions.md","entries":{"Plan Approval":"8425b72461d6e495"}}
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-11-28T17:54:41Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: Approve Plan
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u4-reservation-integrity
+**Intent**: 01a21caf-6457-72ea-bf7c-73990ad4e95c
+**Directive Epoch**: sha256:db59f1ca0a2a4c46415410a0acdc44390a5f27ef628ae97ce98f7bb86020eaf4
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+**Approval Fingerprint**: sha256:v3:ad3ca889719597aa75b4b4847c8ba5c65d9dc11f6f3b7b751a23daaa92f9ae93
+**Questions File**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-questions.md
+**Questions SHA-256**: 9412ddd1c2eddce9fe142c41507562bc8b32ebb84a4e871f85b7963c63c901ea
+**Prompt SHA-256**: 3f13d582ec6686679422c3ad0d91ab932562cf716f4230447f1d7971be51c358
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Asked By**: engine
+**Person Reply**: 한국어로 먼저 말해줘\n1
+**Message Id**: e95413b8
+**Unit**: u4-reservation-integrity
+**Git Name**: hceel
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-28T17:55:00Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u4-reservation-integrity
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:12:33Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/source-manifest.json
+**Context**: construction > u4-reservation-integrity > code-generation > source-manifest.json
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:13:21Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-summary.md
+**Context**: construction > u4-reservation-integrity > code-generation > code-summary.md
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T18:14:01Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u4-reservation-integrity
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:14:02Z
+**Event**: SENSOR_FIRED
+**Fire id**: 360264ed
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-reservation-integrity
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-plan.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:14:02Z
+**Event**: SENSOR_PASSED
+**Fire id**: 360264ed
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-reservation-integrity
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-plan.md
+**Duration ms**: 86
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:14:02Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4cdaec81
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-reservation-integrity
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/unit-test-instructions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:14:02Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4cdaec81
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-reservation-integrity
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/unit-test-instructions.md
+**Duration ms**: 101
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:14:02Z
+**Event**: SENSOR_FIRED
+**Fire id**: d3073623
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-reservation-integrity
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:14:02Z
+**Event**: SENSOR_PASSED
+**Fire id**: d3073623
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-reservation-integrity
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-summary.md
+**Duration ms**: 88
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:14:03Z
+**Event**: SENSOR_FIRED
+**Fire id**: c78a38f0
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-reservation-integrity
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:14:03Z
+**Event**: SENSOR_PASSED
+**Fire id**: c78a38f0
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-reservation-integrity
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/traceability.json
+**Duration ms**: 91
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-28T18:14:03Z
+**Event**: SENSOR_FIRED
+**Fire id**: 25e23da9
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u4-reservation-integrity
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-28T18:14:03Z
+**Event**: SENSOR_PASSED
+**Fire id**: 25e23da9
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u4-reservation-integrity
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/traceability.json
+**Duration ms**: 113
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T18:14:03Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u3-identity-access
+**Checkpoint**: review-receipt
+**Changed**: scripts/verify.sh, yeogi-common/build.gradle, yeogi-common/src/main/java/com/onerty/yeogi/common/exception/ErrorType.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/auth/AuthService.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/JwtAuthenticationFilter.java, yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java
+**Recorded**: sha256:91c7ee69abee2ea6af00bdf75bf98b87907fb16c359938420e801dc067bfc9a1
+**Current**: sha256:8629e05ae56c88a98dbd8defe4cb85f30a7177e38b1d6a248e2675eec508049e
+**Details**: scripts/verify.sh, yeogi-common/build.gradle, yeogi-common/src/main/java/com/onerty/yeogi/common/exception/ErrorType.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/auth/AuthService.java, yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/JwtAuthenticationFilter.java, yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java changed after the identity access Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T18:14:03Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u8-commission-policy
+**Checkpoint**: review-receipt
+**Changed**: scripts/verify-settlement.sh, scripts/verify.sh, settlement-service/.gitignore, settlement-service/.python-version, settlement-service/alembic.ini
+**Recorded**: sha256:90dbce56b563acff1c96198ba66373103899edeec6e56463a6499a655cb6a3f8
+**Current**: sha256:d2e3eade445b3a498ed338f7947dfcc18899fe7ddb707815ff4bd5e5c57857b7
+**Details**: The commission policy Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Error Logged
+**Timestamp**: 2026-11-28T18:14:04Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-log
+**Command**: aidlc-log engine log review --stage code-generation --reviewer aidlc-architecture-reviewer-agent --unit u4-reservation-integrity --iteration 1 --project-dir <project-dir>
+**Error**: Cannot record REVIEW_REQUESTED for "code-generation": unit "u4-reservation-integrity" has no valid source manifest at aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/source-manifest.json (writes[27].path is inside the framework record/shell exclusions). Write the manifest listing every application-source path the reviewer will inspect, then dispatch the review.
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T18:14:09Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/source-manifest.json
+**Context**: construction > u4-reservation-integrity > code-generation > source-manifest.json
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-28T18:14:12Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u4-reservation-integrity
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:b52b21e6d5d2db5bd0b08a8218a8fbd8c758de5fe8091e830da6e3af3d521dc0
+**Request Id**: review:c45d61c6cd8c83ce27781effc879a947
+**Source Fingerprint**: fc7e0cb0073e81c98cafc230e7520cf3af7cdea2f0b70f99bd8768afd7bcacea
+**Unit Source Fingerprint**: sha256:2b3a4de2ce14ec3c335de69d14bde95a2333e4263758d8f9da6bc4ce0c4cda32
+**Review File**: .aidlc-engine/reviews/code-generation/units/u4-reservation-integrity/1de8f7fd3c65264b/1.c45d61c6cd8c83ce27781effc879a947.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:14:18Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-28T18:14:32Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:14:43Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a37727102065d9b35
+**Message**: 한국어로 요약해줘
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-28T18:16:07Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/code-generation/units/u4-reservation-integrity/1de8f7fd3c65264b/1.c45d61c6cd8c83ce27781effc879a947.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u4-reservation-integrity > 1de8f7fd3c65264b > 1.c45d61c6cd8c83ce27781effc879a947.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-28T18:16:14Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-28T18:16:15Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a54ea5ce11f4c5385
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u4-reservation-integrity/1de8f7fd3c65264b/1.c45d61c6cd8c83ce27781effc879a947.review.md=dde07350ee03e1795f67685de79dc9f9b008ce5416e42e02ff46877ca8ea0e6e
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-28T18:16:20Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u4-reservation-integrity
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:b52b21e6d5d2db5bd0b08a8218a8fbd8c758de5fe8091e830da6e3af3d521dc0
+**Artifact Fingerprint**: sha256:b52b21e6d5d2db5bd0b08a8218a8fbd8c758de5fe8091e830da6e3af3d521dc0
+**Request Id**: review:c45d61c6cd8c83ce27781effc879a947
+**Request Source Fingerprint**: fc7e0cb0073e81c98cafc230e7520cf3af7cdea2f0b70f99bd8768afd7bcacea
+**Source Fingerprint**: fc7e0cb0073e81c98cafc230e7520cf3af7cdea2f0b70f99bd8768afd7bcacea
+**Source Listing**: sha256:104f544c493550bc3eb4ff8c1163f8c40c29091144ec1fcd3268b1c2ecefe704
+**Unit Source Fingerprint**: sha256:2b3a4de2ce14ec3c335de69d14bde95a2333e4263758d8f9da6bc4ce0c4cda32
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:85086e15c0939007e3ea286db1e1a478863f7d5e0da614de2eff688d1a95703b
+**Testing Contract**: sha256:66787a58114c62b511e9c2dbcb406550f7e2b1015922959e7cc7e93e3abdde1e
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-28T18:16:26Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: code-generation
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-28T18:16:26Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-summary.md
+**Context**: construction > u4-reservation-integrity > code-generation > code-summary.md
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T18:16:43Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: functional-design
+**Unit**: u4-reservation-integrity
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/rules.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/functional-spec.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/entities.md
+**Recorded**: sha256:ee047a49d62d66602e47b24cb89da0e6e0ce58c2906ac7b6f666650896a23acb
+**Current**: sha256:bf04125976338f31614d5efd99c2498bb14e4dc8c65b3075c0c09d15698de282
+**Details**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/rules.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/functional-spec.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/entities.md changed after the reservation integrity Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T18:16:43Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: nfr-requirements
+**Unit**: u4-reservation-integrity
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/performance-requirements.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/scalability-requirements.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/security-requirements.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/traceability.json, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/tech-stack-decisions.md
+**Recorded**: sha256:a6a61c607399f395fbc2092650685318521a9eee57188fce1079addfc6178da1
+**Current**: sha256:494fabca825e4f1973bbfdf438d5ae9b2a7ec24d51c494a2e5c49afd0ab5d8d0
+**Details**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/performance-requirements.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/scalability-requirements.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/security-requirements.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/traceability.json, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/tech-stack-decisions.md changed after the reservation integrity Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T18:16:43Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: nfr-design
+**Unit**: u4-reservation-integrity
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/performance-design.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/security-design.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/logical-components.md
+**Recorded**: sha256:93588e646f454af29caee717d77941f9ffe5fba38ece02d706c3f77a2e3e740f
+**Current**: sha256:049274de60de099c8e9cf965ddbb9ff95021c5f31008425b3c57b81db4baeace
+**Details**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/performance-design.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/security-design.md, aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/logical-components.md changed after the reservation integrity Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T18:16:43Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: infrastructure-design
+**Unit**: u4-reservation-integrity
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:43654efefd6b3e898d9a47b42f84fd791a4b526594b9c323baba40078f18e442
+**Current**: sha256:330199f6cf3e1848a582be0191b446636ae44bb756658d533078fa5ad3eba860
+**Details**: The reservation integrity Unit's Infrastructure Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T18:16:43Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u4-reservation-integrity
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-summary.md
+**Recorded**: sha256:b52b21e6d5d2db5bd0b08a8218a8fbd8c758de5fe8091e830da6e3af3d521dc0
+**Current**: sha256:5e38f8d5e4338029d9aa783580e952a863e65e37e6489735ae2b8733ed2a84c3
+**Details**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-summary.md changed after the reservation integrity Unit was reviewed; carrying on.
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-11-28T18:17:04Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u4-reservation-integrity
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Verification Id**: ccf8330a-b3fa-4c36-af30-9a1027e82e67
+**Fingerprint**: sha256:ea38cb50d5a5d84be9ac7584e54172be2847b74251d1e2adbb5f3d2625fb6ceb
+**Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Exit Code**: 1
+**Verified**: false
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-11-28T18:19:10Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u4-reservation-integrity
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Verification Id**: 06c7a446-2bda-461b-8e0d-1011628e7eb1
+**Fingerprint**: sha256:ea38cb50d5a5d84be9ac7584e54172be2847b74251d1e2adbb5f3d2625fb6ceb
+**Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-11-28T18:19:17Z
+**Event**: GATE_APPROVED
+**Unit**: u4-reservation-integrity
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:ea38cb50d5a5d84be9ac7584e54172be2847b74251d1e2adbb5f3d2625fb6ceb
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+**Run floors**: {"functional-design":"STAGE_STARTED:2026-11-28T07:06:36Z#2","nfr-requirements":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","nfr-design":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","infrastructure-design":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","code-generation":"STAGE_JUMPED:2026-11-28T07:06:36Z#2"}
+**Verification Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Verification Id**: 06c7a446-2bda-461b-8e0d-1011628e7eb1
+**Approved Evidence**: {"functional-design":["sha256:ee047a49d62d66602e47b24cb89da0e6e0ce58c2906ac7b6f666650896a23acb",null],"nfr-requirements":["sha256:a6a61c607399f395fbc2092650685318521a9eee57188fce1079addfc6178da1",null],"nfr-design":["sha256:93588e646f454af29caee717d77941f9ffe5fba38ece02d706c3f77a2e3e740f",null],"infrastructure-design":["sha256:43654efefd6b3e898d9a47b42f84fd791a4b526594b9c323baba40078f18e442",null],"code-generation":["sha256:b52b21e6d5d2db5bd0b08a8218a8fbd8c758de5fe8091e830da6e3af3d521dc0","sha256:2b3a4de2ce14ec3c335de69d14bde95a2333e4263758d8f9da6bc4ce0c4cda32",{"\u0000scripts/migration/README.md":"100644 ec997ab8d3416e5f8f413bacd25ee442ad18dbf194a753d22f29890475d959b9","\u0000scripts/migration/post-baseline-entity-revert.sql":"100644 cdf977b1d551c9ef99393975e440eff506ad16d97d90fcd3d3f6943e0db85b22","\u0000scripts/verify.sh":"100755 845e3e51361da4496409a7e9825e982a248e59d0e80e736e0a66b7222450e0e8","\u0000yeogi-common/build.gradle":"100644 d5d03555d1fdd2620d2b13c08708feb85c98535fe2be7330a4aba39b5bcb5faa","\u0000yeogi-common/src/main/java/com/onerty/yeogi/common/exception/ErrorType.java":"100644 3c0a27a4fca619e48f7d50c3bd00201bc4fe86fdc25364437fb69f95a7d80533","\u0000yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/IllegalReservationTransitionException.java":"100644 0451bc8323e0aba24f971bddc2a32d16eb628a127687fffada3483f1c7b3c185","\u0000yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/LockFailures.java":"100644 ab3bfd6d5891e76a91dd2a9b1f33b4a2904477a43752c9da828877a976e966ac","\u0000yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/ReservationInventory.java":"100644 23e2dabfadc80cb65511b49b68e0b5b6c5ac80eb32d67eb2e5bb5e280d30fcf8","\u0000yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/ReservationLifecycle.java":"100644 30f6fcd1340e3ccece488ae8036d73b5287dc9e73335873adf4cbf49972f7865","\u0000yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/ReservationStatusChangedPayload.java":"100644 bde9935e0c24aa74471ccb5acb97f2f21337b3689a1afaecf0ccc86d84e3e352","\u0000yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/StayCompletionRule.java":"100644 6cf0df598a5e47f90717e5435b9dd3da9328021798290fa8fadfab7c13acfd37","\u0000yeogi-common/src/main/java/com/onerty/yeogi/common/room/Reservation.java":"100644 47146d2dff022915036600458db6ebeedce7ef724c8f042163be21a22764358a","\u0000yeogi-common/src/main/java/com/onerty/yeogi/common/room/enums/CancelType.java":"100644 d769d9915923afce9879122c1a55e81ce61ceaecad5d13461b2daefc80957be7","\u0000yeogi-common/src/main/java/com/onerty/yeogi/common/room/enums/ReservationStatusCause.java":"100644 fe30ce17ed9298b54c92dde8acfec9aff5ca0c15328cabc37aaf425091af67fb","\u0000yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/LockFailuresTest.java":"100644 33f842561cb971562fdb9260852e34b1c78fbc79673db4dce8e0aa15d3075fc0","\u0000yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationInventoryIntegrationTest.java":"100644 511b5d669cef1a6917a43779fc393681141c9ef1e2d413e298845981a2e22978","\u0000yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationStatusChangeTest.java":"100644 fa00f7da4a93a225f71718b4b1d7b9c6f863709990754a05301658e6d771fa45","\u0000yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/StayCompletionRuleTest.java":"100644 aed045aaee4e0d41632cfdfb8206af445482cfe782bdfed20c6b3c6b3227fcc9","\u0000yeogi-customer/src/main/java/com/onerty/yeogi/customer/reservation/ReservationService.java":"100644 ecefa836fca2ec072c692ba199be98d6736d50b3d2f24ce869fd1c68cdd5e116","\u0000yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCharacterizationTest.java":"100644 83f0d80333e1d40dfe6db54368de8061491b0c6b89c86685942bef85cb7db276","\u0000yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationConcurrencyTest.java":"100644 7c7ba7f1a3f12460df8d2ad4d56a1fa0a40ca7867f898fc5391490bf03273340","\u0000yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationCreateFlowTest.java":"100644 b39fc6f3f43b0ca76a7f1db643b4cbb3e47e83c046709463348bed23db7706cd","\u0000yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLifecycleIntegrationTest.java":"100644 12e48fa5766b8206361d127c09c1887ccb5ab1012fc881c16498c5b527366196","\u0000yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationLockTimeoutTest.java":"100644 1b5576bf1fb2cfec0bfa2a3eddfdbde46b439bc8a28aee8b6bce66aa95925d18","\u0000yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationTestFixture.java":"100644 0b180bf3444fd1ef59258f4eda73818554c2b1f25cf6aa2c00604b1486f4d405","\u0000yeogi-migration/src/main/resources/db/migration/V5__reservation_attribution_cancel_type.sql":"100644 def9b25e0b1a5a34b60e8aa2c8108ca8f50d9e1c0f40f2772782c42b6c5ca9f4","\u0000yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java":"100644 f7772c8855dc653a628585ed44fb28b5fe89bc0294f34b7123b2f0c89d8619f4"}]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:8377cee63146c000d0653560c84d7b19379c40e618b427f895749dd1ddc9b7e1","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:85086e15c0939007e3ea286db1e1a478863f7d5e0da614de2eff688d1a95703b"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:4732b6f2998815c0af3243f84e45b75e1e60b0f4ba2d5f59c44844efd1cd64c4","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:85086e15c0939007e3ea286db1e1a478863f7d5e0da614de2eff688d1a95703b"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:6c1f06cc8cbbe462190487eaefa218d06ddce08a4aec895ea1ff6ae74f50bc63","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:85086e15c0939007e3ea286db1e1a478863f7d5e0da614de2eff688d1a95703b"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:8b30011436a013f1241bdd69c0d990deed9061939213ad16abbee824bfba4a3d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:85086e15c0939007e3ea286db1e1a478863f7d5e0da614de2eff688d1a95703b"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/code-generation/code-generation-plan.md","id":"R-05","fingerprint":"sha256:903852321df90c8175736cfa5d34f2d1eda27369d5342f6219a083b2b0c98dc7","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:85086e15c0939007e3ea286db1e1a478863f7d5e0da614de2eff688d1a95703b"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:80dbcff6fee18c4bd3a8cae21f44860f63df8ff00da9c33ba6436d3333b8f9cb","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:457628ee1071290dd3a210e83c56f75e441c5912239ec93db61c82d607709b3f"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:e2975a7aab6fcfef5d1812f7b545a296e49be49702cd683802f3ae0907cb9dd8","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:457628ee1071290dd3a210e83c56f75e441c5912239ec93db61c82d607709b3f"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:180d7caeb4e7051e6bc015103b7f44f82068764809b81eb4f9277d4c0ebfb578","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:457628ee1071290dd3a210e83c56f75e441c5912239ec93db61c82d607709b3f"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:893019591efec3cfb5941509fe1885f91ebea53fdb09c7d83d237a49e26143c3","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:457628ee1071290dd3a210e83c56f75e441c5912239ec93db61c82d607709b3f"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:3d69194c1df1ffc4e099ae2717058b9774574f41d64fd81e1baf3010526dc505","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:457628ee1071290dd3a210e83c56f75e441c5912239ec93db61c82d607709b3f"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/functional-design/functional-spec.md","id":"R-06","fingerprint":"sha256:a85a699b2130ccc6b293c1e97fa237fc3b971ad128af0f70cf98ac1d5a6fbc0e","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:457628ee1071290dd3a210e83c56f75e441c5912239ec93db61c82d607709b3f"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/infrastructure-design/cicd-pipeline.md","id":"R-01","fingerprint":"sha256:40659f6b192059bbdb7bfda599a302aa90a376dadc9a4f2df7eca1d3de5f16dd","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:cd891415b8f68d31fcd881e3ffb447feec80595f74345909c54a38048186edd9"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/infrastructure-design/cicd-pipeline.md","id":"R-02","fingerprint":"sha256:0b3cec001a079163bf7af0e7d23926e1617d5222fbc835ee3983bf316eada496","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:cd891415b8f68d31fcd881e3ffb447feec80595f74345909c54a38048186edd9"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/infrastructure-design/cicd-pipeline.md","id":"R-03","fingerprint":"sha256:fa8a26e2a6ec39b6f28c1bda05dcb01bf037f05ca86172e965905de8e78ee8a4","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:cd891415b8f68d31fcd881e3ffb447feec80595f74345909c54a38048186edd9"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/infrastructure-design/cicd-pipeline.md","id":"R-04","fingerprint":"sha256:bbf3d4435e741ee7aac79897e6d8c6615270ea5d3dd8b824055ea6b5a4f5a9f3","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:cd891415b8f68d31fcd881e3ffb447feec80595f74345909c54a38048186edd9"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/infrastructure-design/cicd-pipeline.md","id":"R-05","fingerprint":"sha256:cb08488277a8e6620aa6780eb0c4e91cb43f86b1964b22aa2b1d9ab4b5f4d6c0","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:cd891415b8f68d31fcd881e3ffb447feec80595f74345909c54a38048186edd9"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/infrastructure-design/cicd-pipeline.md","id":"R-06","fingerprint":"sha256:c46fc68a751800f15f40c89d7ff93ced8f8f622dce6ccfd366a04446e9276619","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:cd891415b8f68d31fcd881e3ffb447feec80595f74345909c54a38048186edd9"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/security-design.md","id":"R-01","fingerprint":"sha256:03f5247d537caf4544dfb5150b7571dd8a6654dd242a2f892b725a1eb4a02394","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:899feef8239df626f604ec84c408955718983fe25ff4314eee789f08df1b09cc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/security-design.md","id":"R-02","fingerprint":"sha256:7bd87576dabb49da857ebd450a8abd051b7a9f9d6d7b2bb05833082f6bf3a0c5","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:899feef8239df626f604ec84c408955718983fe25ff4314eee789f08df1b09cc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/security-design.md","id":"R-03","fingerprint":"sha256:42c64a1518ffb5e832ad36ec342d41c4ac1c50856aca0e51dec53b0a82b41e03","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:899feef8239df626f604ec84c408955718983fe25ff4314eee789f08df1b09cc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/security-design.md","id":"R-04","fingerprint":"sha256:b39849dd4efd3ef4a6879577a990073ae557b18018850026843b859c2d792d6b","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:899feef8239df626f604ec84c408955718983fe25ff4314eee789f08df1b09cc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-design/security-design.md","id":"R-05","fingerprint":"sha256:2f8bb9b902954f8ca24e8c37c0b847bb4ceafcce156d08a0edc772626beb62d7","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:899feef8239df626f604ec84c408955718983fe25ff4314eee789f08df1b09cc"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/security-requirements.md","id":"R-01","fingerprint":"sha256:d25ca96628fca531d3b14454db8dacbf38559cfcc9d7ef9d675796551873a398","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:0073ed80026e46f63c34bce692839a34fc9f03a01d385146b4c21afd66b650bd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/security-requirements.md","id":"R-02","fingerprint":"sha256:e34b42b3786e7f7962a7fa8d6c5d352ec76ff7a9429c2565f8927435ac3065c2","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:0073ed80026e46f63c34bce692839a34fc9f03a01d385146b4c21afd66b650bd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/security-requirements.md","id":"R-03","fingerprint":"sha256:2a22ac9face489e1ba526c4c71ab717726ba5101c8d87708fcf581bf385e6d41","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:0073ed80026e46f63c34bce692839a34fc9f03a01d385146b4c21afd66b650bd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/security-requirements.md","id":"R-04","fingerprint":"sha256:06bfbe4dc0d72676c5e7294f4250d76a6b3f8cac3d0d8131748a0bb99689f8bf","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:0073ed80026e46f63c34bce692839a34fc9f03a01d385146b4c21afd66b650bd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/security-requirements.md","id":"R-05","fingerprint":"sha256:990365f96c42acfbd45cc83b90a802fe4d9e5eae3bbe7e3080339a7f0e2958a0","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:0073ed80026e46f63c34bce692839a34fc9f03a01d385146b4c21afd66b650bd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/security-requirements.md","id":"R-06","fingerprint":"sha256:e8e015c0f5de3c20426b00b90ea929ef2991911a6d819926b287faa7b915dd71","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:0073ed80026e46f63c34bce692839a34fc9f03a01d385146b4c21afd66b650bd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u4-reservation-integrity/nfr-requirements/security-requirements.md","id":"R-07","fingerprint":"sha256:caa375fa2487b2ac8e8b6e41cf98890989e30b0d8d262d985d9721f430dcd255","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u4-reservation-integrity/1de8f7fd3c65264b/1.json","digest":"sha256:0073ed80026e46f63c34bce692839a34fc9f03a01d385146b4c21afd66b650bd"}}]}
+
+---

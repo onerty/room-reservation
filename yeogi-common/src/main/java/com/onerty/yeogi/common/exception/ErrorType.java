@@ -38,6 +38,7 @@ public enum ErrorType {
 
     ROOM_TYPE_NOT_FOUND("r0001", HttpStatus.NOT_FOUND, "존재하지 않는 RoomType입니다."),
     ROOM_STOCK_NOT_FOUND("r0002", HttpStatus.NOT_FOUND, "해당 날짜에 대한 재고가 없습니다."),
+    ACCOMMODATION_HOST_NOT_FOUND("r0006", HttpStatus.CONFLICT, "숙소의 호스트 정보가 없어 예약할 수 없습니다"),
     ROOM_STOCK_EMPTY("r0003", HttpStatus.CONFLICT, "재고가 부족합니다."),
     ROOM_SEARCH_INVALID_CONDITION("r0005", HttpStatus.BAD_REQUEST, "객실 조회 조건이 올바르지 않습니다."),
 

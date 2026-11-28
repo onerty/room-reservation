@@ -8,7 +8,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.zaxxer.hikari.HikariDataSource;
 
+import java.sql.Connection;
+import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,11 +23,13 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 /**
  * 동시 예약(기준선 RS2·RS3, FR8.1, FR8.2, NFR8.6, NFR7.11). 준비된 스레드를 래치 하나로 동시에 출발시킵니다.
- * U4 변경 전 코드에서는 실패하는 것이 정상이며(결함 재현), 그 실행 기록은 code-summary.md에 있습니다.
+ * 처음 두 테스트는 U4 변경 전 코드에서 실패했습니다(결함 재현, 기록은 code-summary.md). 나머지는 변경 뒤 추가했습니다
+ * (NFR7.16, NFR7.18, 기존 결제 취소와 겹침).
  * 실제 MySQL 검증 스키마가 필요합니다.
  */
 @SpringBootTest
@@ -36,6 +42,10 @@ class ReservationConcurrencyTest {
     private MockMvc mvc;
     @Autowired
     private JdbcTemplate jdbc;
+    @Autowired
+    private HikariDataSource dataSource;
+    @Autowired
+    private ObjectMapper objectMapper;
 
     private ReservationTestFixture fx;
 
@@ -114,5 +124,101 @@ class ReservationConcurrencyTest {
         assertThat(fx.reservations(in)).isEqualTo(2);
         assertThat(fx.stock(in)).isZero();
         assertThat(fx.reservationsWithoutRoom(in)).isZero();
+    }
+
+    @Test
+    void tenConcurrentRequestsForStockTwoGiveTwoSuccessesAndNoServerError() throws Exception {
+        LocalDate in = fx.baseDate;
+        fx.open(in, 2, 2);
+        fx.open(in.plusDays(1), 2, 2);
+        List<String> bodies = new ArrayList<>();
+        for (int i = 0; i < 10; i++) {
+            bodies.add(fx.body(fx.newUser(), in, in.plusDays(2)));
+        }
+
+        long started = System.nanoTime();
+        List<Integer> statuses = sendTogether(bodies);
+        long millis = (System.nanoTime() - started) / 1_000_000;
+
+        System.out.println("[concurrency] 10 requests " + statuses + " in " + millis + "ms");
+        assertThat(statuses.stream().filter(status -> status == 200).count()).isEqualTo(2);
+        assertThat(statuses).allMatch(status -> status == 200 || status == 404 || status == 409);
+        assertThat(millis).isLessThan(10_000);
+        assertThat(fx.stock(in)).isZero();
+        assertThat(fx.stock(in.plusDays(1))).isZero();
+        assertThat(fx.linkedRooms(in)).isEqualTo(2);
+        assertThat(fx.reservationsWithoutRoom(in)).isZero();
+    }
+
+    @Test
+    void otherDateIsNotBlockedByAHeldStockRow() throws Exception {
+        LocalDate held = fx.baseDate;
+        LocalDate free = held.plusDays(5);
+        fx.open(held, 1, 1);
+        fx.open(free, 1, 1);
+        try (Connection holder = dataSource.getConnection()) {
+            holder.setAutoCommit(false);
+            try (Statement statement = holder.createStatement()) {
+                statement.executeQuery("SELECT stock FROM room_type_stock WHERE room_type_id = " + fx.roomTypeId
+                        + " AND date = '" + held + "' FOR UPDATE").close();
+            }
+            long started = System.nanoTime();
+            int status = mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON)
+                    .content(fx.body(fx.userId, free, free.plusDays(1)))).andReturn().getResponse().getStatus();
+            long millis = (System.nanoTime() - started) / 1_000_000;
+            holder.rollback();
+
+            System.out.println("[concurrency] other date while row held: " + status + " in " + millis + "ms");
+            assertThat(status).isEqualTo(200);
+            assertThat(millis).isLessThan(1_000);
+        }
+    }
+
+    @Test
+    void overlapWithLegacyCancelGivesNoServerErrorOrDoubleAssignment() throws Exception {
+        LocalDate in = fx.baseDate;
+        fx.open(in, 2, 2);
+        List<Long> paid = new ArrayList<>();
+        for (int i = 0; i < 2; i++) {
+            String response = mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON)
+                    .content(fx.body(fx.newUser(), in, in.plusDays(1)))).andReturn().getResponse().getContentAsString();
+            long id = objectMapper.readTree(response).get("data").get("reservationId").asLong();
+            mvc.perform(post("/api/payment").contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"reservationId\":" + id + ",\"amount\":" + ReservationTestFixture.PRICE_PER_NIGHT + "}"));
+            paid.add(id);
+        }
+
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+        CountDownLatch start = new CountDownLatch(1);
+        try {
+            List<Future<Integer>> futures = new ArrayList<>();
+            for (long id : paid) {
+                futures.add(pool.submit(() -> {
+                    start.await();
+                    return mvc.perform(delete("/api/payment").contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"reservationId\":" + id + "}")).andReturn().getResponse().getStatus();
+                }));
+                futures.add(pool.submit(() -> {
+                    start.await();
+                    return mvc.perform(post("/api/reservation").contentType(MediaType.APPLICATION_JSON)
+                            .content(fx.body(fx.newUser(), in, in.plusDays(1)))).andReturn().getResponse().getStatus();
+                }));
+            }
+            start.countDown();
+            List<Integer> statuses = new ArrayList<>();
+            for (Future<Integer> future : futures) {
+                statuses.add(future.get(30, TimeUnit.SECONDS));
+            }
+            System.out.println("[concurrency] legacy cancel overlap " + statuses + " stock=" + fx.stock(in));
+            assertThat(statuses).noneMatch(status -> status >= 500);
+        } finally {
+            pool.shutdownNow();
+        }
+        assertThat(fx.stock(in)).isGreaterThanOrEqualTo(0);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM room WHERE room_type_id = ? AND date = ? AND reservation_id IS NOT NULL",
+                Integer.class, fx.roomTypeId, in)).isLessThanOrEqualTo(2);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM (SELECT reservation_id FROM room WHERE room_type_id = ? AND date = ? "
+                + "AND reservation_id IS NOT NULL GROUP BY reservation_id HAVING COUNT(*) > 1) d", Integer.class,
+                fx.roomTypeId, in)).isZero();
     }
 }

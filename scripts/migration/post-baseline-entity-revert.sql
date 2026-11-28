@@ -1,0 +1,9 @@
+-- Undo column-level changes that later migrations add to V1 tables (U4 onwards). verify.sh runs this file only on the
+-- isolated Hibernate reference schema, selected as the default database, before the existing-database Flyway run,
+-- because the pre-Flyway database (yeogi-v2 at V1) never had these columns. Append statements for each new migration.
+-- Order per migration: drop foreign keys, then their indexes, then the columns.
+
+-- V5__reservation_attribution_cancel_type.sql (U4)
+ALTER TABLE `reservation` DROP FOREIGN KEY `fk_reservation_accommodation`, DROP FOREIGN KEY `fk_reservation_host`;
+ALTER TABLE `reservation` DROP INDEX `fk_reservation_accommodation`, DROP INDEX `fk_reservation_host`;
+ALTER TABLE `reservation` DROP COLUMN `cancel_type`, DROP COLUMN `accommodation_id`, DROP COLUMN `host_id`;

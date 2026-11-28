@@ -41,77 +41,77 @@
 ## 단계
 
 ### Step 1: 테스트 실행기 확인과 변경 전 특성 테스트 (커밋 A, 제품 코드 변경 없음)
-- [ ] 테스트 지원 클래스 `ReservationTestFixture`(yeogi-customer 테스트)를 만듭니다.
+- [x] 테스트 지원 클래스 `ReservationTestFixture`(yeogi-customer 테스트)를 만듭니다.
   - 고유 이름으로 호스트·숙소·객실 유형·날짜별 객실 2개·재고 2와 사용자를 SQL로 만듭니다.
   - 테스트마다 서로 다른 날짜를 써서 행이 섞이지 않게 합니다.
-- [ ] `ReservationCharacterizationTest`(`@SpringBootTest`+MockMvc, 실제 MySQL)를 만듭니다.
+- [x] `ReservationCharacterizationTest`(`@SpringBootTest`+MockMvc, 실제 MySQL)를 만듭니다.
   - RS1(2박): 200, PENDING, 객실 2개 연결, 날짜별 재고 1 감소, 금액 = 2 × 1박 요금, 응답 필드 8개.
   - r0001: 없는 객실 유형이면 404, 메시지, 변화 없음.
   - r0002: AVAILABLE 객실이 없는 날짜면 404, 메시지, 재고 그대로.
   - 근거: NFR8.5, NFR8.7, RS1, RS4
-- [ ] `ReservationConcurrencyTest`(실제 MySQL)를 만듭니다.
+- [x] `ReservationConcurrencyTest`(실제 MySQL)를 만듭니다.
   - RS2 재현: 객실 2개·재고 2인 날짜에 3건을 `CountDownLatch`로 동시에 보내고, 이를 10회 되풀이합니다. 매번 성공 2건, 객실 연결 2개, 재고 0, 남은 1건은 4xx여야 합니다.
   - RS3: 이어서 같은 날짜에 1건을 보내면 4xx이고, 예약·재고 변화가 없어야 합니다.
   - 근거: NFR8.6, NFR7.11, FR8.1, FR8.2
-- [ ] 커밋 A를 만들고 변경 전 실행을 합니다.
+- [x] 커밋 A를 만들고 변경 전 실행을 합니다.
   - `yeogi_verify_u4_pre`에서 두 테스트를 실행합니다. 특성 테스트는 통과하고, 동시성 테스트는 실패해야 합니다.
   - 명령, 날짜, 커밋 해시, 결과(10회 중 실패 횟수)를 `code-summary.md`에 기록합니다(cicd-pipeline 4절).
 - 추적: NFR8.5, NFR8.6, NFR8.7
 
 ### Step 2: 데이터 모델과 마이그레이션 - 구현
-- [ ] 새 `V5__reservation_attribution_cancel_type.sql`을 만듭니다(ALTER TABLE ADD만, entities.md 물리 타입).
+- [x] 새 `V5__reservation_attribution_cancel_type.sql`을 만듭니다(ALTER TABLE ADD만, entities.md 물리 타입).
   - `cancel_type enum('CUSTOMER_CANCEL','UNPAID_EXPIRED') NULL AFTER updated_at`
   - `accommodation_id bigint NULL AFTER version`, `host_id bigint NULL AFTER accommodation_id`
   - 외래 키 `fk_reservation_accommodation` → `accommodation(id)`, `fk_reservation_host` → `host(host_id)`
   - 근거: BR1.1, BR1.3, BR2.1, BR2.2
-- [ ] 열거형 `CancelType`(CUSTOMER_CANCEL, UNPAID_EXPIRED)과 `ReservationStatusCause`(CREATED, PAID, CUSTOMER_CANCEL, UNPAID_EXPIRED)를 `yeogi-common room.enums`에 둡니다.
-- [ ] `Reservation` 엔티티에 필드를 추가합니다.
+- [x] 열거형 `CancelType`(CUSTOMER_CANCEL, UNPAID_EXPIRED)과 `ReservationStatusCause`(CREATED, PAID, CUSTOMER_CANCEL, UNPAID_EXPIRED)를 `yeogi-common room.enums`에 둡니다.
+- [x] `Reservation` 엔티티에 필드를 추가합니다.
   - `accommodation`(`@ManyToOne(LAZY)`, `@JoinColumn(name="accommodation_id", updatable=false, foreignKey=@ForeignKey(name="fk_reservation_accommodation"))`)
   - `host`(같은 방식, `fk_reservation_host`)
   - `cancelType`(`@Enumerated(STRING)`)
   - 열 순서는 Hibernate 기준 스키마와 비교해 맞춥니다(cicd-pipeline 3절). 근거: NFR7.10
-- [ ] `ErrorType.ACCOMMODATION_HOST_NOT_FOUND("r0006", CONFLICT, "숙소의 호스트 정보가 없어 예약할 수 없습니다")`를 추가합니다. 근거: BR1.2
-- [ ] `MigrationTest` 기대값을 고칩니다.
+- [x] `ErrorType.ACCOMMODATION_HOST_NOT_FOUND("r0006", CONFLICT, "숙소의 호스트 정보가 없어 예약할 수 없습니다")`를 추가합니다. 근거: BR1.2
+- [x] `MigrationTest` 기대값을 고칩니다.
   - 실행 수 5→6, 버전 집합에 `'5'`, 기준선 후 4→5, `copyMigrations`에 V5
   - 표 수는 25 그대로입니다. `reservation` 제약·인덱스 단언이 있으면 새 외래 키 두 개를 넣습니다.
-- [ ] `scripts/verify.sh`를 고칩니다.
+- [x] `scripts/verify.sh`를 고칩니다.
   - Flyway 이력 기대값 두 개에 `\n5:SQL:1`을 추가합니다.
   - 기준선 경로에서 표 삭제 뒤 `post-baseline-entity-revert.sql`을 `$hibernate_schema`로 실행합니다.
-- [ ] 새 `scripts/migration/post-baseline-entity-revert.sql`을 만듭니다. V5 외래 키 2개 삭제 → 같은 이름 인덱스 삭제 → 열 3개 삭제 순서입니다. `scripts/migration/README.md`에 한 줄 덧붙입니다.
+- [x] 새 `scripts/migration/post-baseline-entity-revert.sql`을 만듭니다. V5 외래 키 2개 삭제 → 같은 이름 인덱스 삭제 → 열 3개 삭제 순서입니다. `scripts/migration/README.md`에 한 줄 덧붙입니다.
 - 추적: FR3.1, FR5.1, BR1.1, BR1.3, BR2.1, BR2.2
 
 ### Step 3: 데이터 모델 - 테스트 작성·실행
-- [ ] `MigrationTest`에 추가합니다.
+- [x] `MigrationTest`에 추가합니다.
   - 새 열 세 개의 타입·빈 값 허용·위치를 확인합니다.
   - 외래 키 이름과 참조 대상을 확인합니다.
   - 없는 숙소 ID를 넣으면 거부되는지 확인합니다.
   - V5를 적용해도 기존 예약 행의 값이 그대로(NULL)인지 확인합니다(BR1.3, BR2.2).
-- [ ] 실행합니다. `./gradlew :yeogi-migration:test`(격리 스키마), `check-destructive.sh`
+- [x] 실행합니다. `./gradlew :yeogi-migration:test`(격리 스키마), `check-destructive.sh`
 - 추적: BR1.3, BR2.2, NFR7.10
 
 ### Step 4: 공통 재고·전이·판단 기능 - 구현
-- [ ] `LockFailures.isLockFailure(Throwable)`를 만듭니다. 원인 사슬에서 `SQLException` 오류 번호 1205·1213, SQLState `40001`, Spring `PessimisticLockingFailureException`, JPA `PessimisticLockException`·`LockTimeoutException`을 찾습니다. 근거: security-design 3절, NFR8.4, NFR8.8
-- [ ] `ReservationInventory`(`@Component`, `EntityManager`)를 만듭니다.
+- [x] `LockFailures.isLockFailure(Throwable)`를 만듭니다. 원인 사슬에서 `SQLException` 오류 번호 1205·1213, SQLState `40001`, Spring `PessimisticLockingFailureException`, JPA `PessimisticLockException`·`LockTimeoutException`을 찾습니다. 근거: security-design 3절, NFR8.4, NFR8.8
+- [x] `ReservationInventory`(`@Component`, `EntityManager`)를 만듭니다.
   - `lockStocks(roomTypeId, dates)`: 날짜 오름차순으로 한 건씩 `find(PESSIMISTIC_WRITE)`합니다. 행이 없거나 stock < 1이면 r0002입니다.
   - `pickAvailableRoom(roomTypeId, date)`: 일반 조회, ID가 가장 작은 객실입니다.
   - `assign(roomId, reservationId)`·`decrement(roomTypeId, date)`: 조건부 벌크 UPDATE이고, 바뀐 행이 1이 아니면 r0002입니다.
   - `release(reservation)`: 재고 행을 날짜 오름차순으로 잠근 뒤 +1하고, 객실을 해제합니다.
   - 근거: BR4.3, BR5.1~BR5.3
-- [ ] `ReservationLifecycle`(`@Component`, `@Transactional(propagation=MANDATORY)`)을 만듭니다.
+- [x] `ReservationLifecycle`(`@Component`, `@Transactional(propagation=MANDATORY)`)을 만듭니다.
   - `recordCreated(reservation)`, `markPaid`, `cancelByCustomer`, `expireUnpaid`를 둡니다.
   - 허용 전이를 검사하고, 취소 전이에는 취소 유형을 정한 뒤 `release`를 부릅니다.
   - `SettlementEventRecorder.record(RESERVATION_STATUS_CHANGED, RESERVATION, id, clock.instant(), payload)`로 사건을 기록합니다.
   - 본문은 네 필드 record입니다.
   - 근거: BR2.1, BR4.1~BR4.4, NFR7.12, NFR7.20, NFR7.21, NFR7.22
-- [ ] `StayCompletionRule`(`@Component`, `Clock`)을 만듭니다. `isStayCompleted(status, checkOut)`은 RESERVED이고 checkOut이 Asia/Seoul 오늘보다 앞이면 참입니다. 근거: BR3.1
+- [x] `StayCompletionRule`(`@Component`, `Clock`)을 만듭니다. `isStayCompleted(status, checkOut)`은 RESERVED이고 checkOut이 Asia/Seoul 오늘보다 앞이면 참입니다. 근거: BR3.1
 - 추적: FR3.1, FR3.2, FR4.1, FR8.1, FR8.2
 
 ### Step 5: 공통 기능 - 테스트 작성·실행
-- [ ] DB 없는 테스트를 만듭니다.
+- [x] DB 없는 테스트를 만듭니다.
   - `StayCompletionRuleTest`: KST 자정 직전·직후(체크아웃 당일 23:59:59 KST 거짓, 다음 날 00:00 KST 참), PENDING·CANCELED는 거짓, UTC JVM과 Asia/Seoul JVM에서 같은 결과(`testKst`에 추가)
   - `LockFailuresTest`: 1205·1213·40001, 감싼 예외, 무관한 예외
   - `ReservationStatusChangeTest`: 허용·거부 전이 표, 본문 필드 4개
-- [ ] DB 통합 테스트 `ReservationLifecycleIntegrationTest`(yeogi-customer `@SpringBootTest`)를 만듭니다.
+- [x] DB 통합 테스트 `ReservationLifecycleIntegrationTest`(yeogi-customer `@SpringBootTest`)를 만듭니다.
   - 각 전이의 상태·취소 유형·사건 1건과 본문을 확인합니다.
   - 취소 전이는 숙박일별 재고 +1, 객실 해제를 확인합니다.
   - 재취소는 거부되고 재고가 두 번 돌아오지 않습니다.
@@ -121,53 +121,53 @@
 - 추적: FR3.2, FR4.1, NFR7.12, NFR7.19~NFR7.22
 
 ### Step 6: 예약 생성 흐름 - 구현
-- [ ] `ReservationService.reserveRoom`을 `@Transactional(isolation=READ_COMMITTED)` 하나로 바꿉니다. 순서는 logical-components 1절을 따릅니다.
+- [x] `ReservationService.reserveRoom`을 `@Transactional(isolation=READ_COMMITTED)` 하나로 바꿉니다. 순서는 logical-components 1절을 따릅니다.
   - `Session.doWork`로 대기 3초를 설정합니다.
   - 객실 유형·숙소·호스트를 확인합니다(r0001, r0006).
   - `lockStocks` → 날짜별 `pickAvailableRoom` → 사용자 확인 → 스냅샷을 넣어 예약 저장(saveAndFlush) → `assign`·`decrement` → `recordCreated` → flush
   - `finally`에서 `doWork`로 `DEFAULT`를 복원합니다. 복원이 실패하면 원래 예외의 suppressed로 붙이고 Hikari `evictConnection`을 부릅니다.
   - 근거: BR1.1, BR1.2, BR5.1~BR5.4, NFR8.4
-- [ ] 잠금 실패를 변환합니다. 메서드 안에서 `RuntimeException`을 잡아 `LockFailures`가 참이면 `YeogiException(LOCK_ACQUISITION_FAILED)`으로 바꾸고, 아니면 그대로 던집니다. 근거: NFR8.8, NFR7.14
-- [ ] `reservation.create` 로거로 결과 한 줄을 남깁니다(observability-design 1절). 근거: NFR7.13, NFR7.23
-- [ ] `DistributedLockExecutor`를 삭제하고, 예약 생성에서 Redis 잠금을 제거합니다. `RedissonConfig`는 그대로 둡니다. 근거: BR5.5, NFR7.17
-- [ ] 응답 DTO와 컨트롤러는 그대로입니다. 근거: NFR8.7
+- [x] 잠금 실패를 변환합니다. 메서드 안에서 `RuntimeException`을 잡아 `LockFailures`가 참이면 `YeogiException(LOCK_ACQUISITION_FAILED)`으로 바꾸고, 아니면 그대로 던집니다. 근거: NFR8.8, NFR7.14
+- [x] `reservation.create` 로거로 결과 한 줄을 남깁니다(observability-design 1절). 근거: NFR7.13, NFR7.23
+- [x] `DistributedLockExecutor`를 삭제하고, 예약 생성에서 Redis 잠금을 제거합니다. `RedissonConfig`는 그대로 둡니다. 근거: BR5.5, NFR7.17
+- [x] 응답 DTO와 컨트롤러는 그대로입니다. 근거: NFR8.7
 - 추적: FR5.1, FR8.1, FR8.2, FR4.1
 
 ### Step 7: 예약 생성 흐름 - 테스트 작성·실행
-- [ ] `ReservationCharacterizationTest`(Step 1, 그대로)가 통과해야 합니다.
-- [ ] `ReservationConcurrencyTest`(Step 1, 그대로)가 10회 모두 통과해야 합니다.
-- [ ] 같은 클래스에 다음을 추가합니다.
+- [x] `ReservationCharacterizationTest`(Step 1, 그대로)가 통과해야 합니다.
+- [x] `ReservationConcurrencyTest`(Step 1, 그대로)가 10회 모두 통과해야 합니다.
+- [x] 같은 클래스에 다음을 추가합니다.
   - 동시 10건(재고 2): 성공 2건, 나머지 404·409, 500 없음, 10초 안. 근거: NFR7.18
   - 다른 날짜 예약은 기다리지 않음(1초 안). 근거: NFR7.16
   - 기존 결제 취소 API와 예약 생성을 겹쳐 실행: 200 또는 409, 500 없음, 이중 배정 없음. 근거: NFR7.11, BR5.4
-- [ ] `ReservationCreateFlowTest`(실제 MySQL)를 만듭니다.
+- [x] `ReservationCreateFlowTest`(실제 MySQL)를 만듭니다.
   - 스냅샷 저장과, 숙소 호스트를 바꾼 뒤에도 그대로인지 확인합니다(FR5.1 Given/Then, NFR7.10).
   - 호스트 없는 숙소는 409 r0006이고 변화가 없습니다.
   - 생성 사건 1건과 본문(previousStatus null, PENDING, CREATED)을 확인합니다.
   - 사건 기록 실패를 주입하면 예약 0건이고 재고·객실이 그대로입니다(NFR7.19).
   - 결과 로그 형식을 확인하고, 로그에 사용자 정보가 없는지 확인합니다(NFR7.13, NFR7.23).
   - 응답 시간을 출력합니다(NFR8.3).
-- [ ] `ReservationLockTimeoutTest`(실제 MySQL)를 만듭니다.
+- [x] `ReservationLockTimeoutTest`(실제 MySQL)를 만듭니다.
   - 대기 초과: 다른 트랜잭션이 재고 행을 잡은 동안 요청하면 3초 남짓 뒤 409 l0001이고 변화가 없습니다. 같은 연결의 세션 값이 기본값으로 돌아왔는지 확인합니다(NFR8.4).
   - 교착: 테스트 트랜잭션이 두 날짜 재고를 반대 순서로 잡아 교착을 만듭니다. 진 쪽 요청은 409이고 변화가 없습니다(NFR8.8).
-- [ ] 실행합니다. 단위 명령 2번
+- [x] 실행합니다. 단위 명령 2번
 - 추적: FR5.1, FR8.1, FR8.2, NFR7.10, NFR7.11, NFR7.13, NFR7.16, NFR7.18, NFR7.19, NFR8.3, NFR8.4, NFR8.8
 
 ### Step 8: 프런트엔드
 - 해당 없음(화면 없음).
 
 ### Step 9: 환경·빌드 구성
-- [ ] `yeogi-common/build.gradle`의 `testKst` 필터에 `StayCompletionRuleTest`를 추가합니다.
-- [ ] 새 의존성은 없습니다. `.github/workflows/main.yml`은 바꾸지 않습니다.
-- [ ] `git diff`로 고객 보안 파일이 바뀌지 않았는지 확인합니다(NFR7.15).
+- [x] `yeogi-common/build.gradle`의 `testKst` 필터에 `StayCompletionRuleTest`를 추가합니다.
+- [x] 새 의존성은 없습니다. `.github/workflows/main.yml`은 바꾸지 않습니다.
+- [x] `git diff`로 고객 보안 파일이 바뀌지 않았는지 확인합니다(NFR7.15).
 - 추적: NFR7.15, BR3.1
 
 ### Step 10: 문서와 추적
-- [ ] `code-summary.md`, `source-manifest.json`, `traceability.json`을 작성합니다. 요구사항별 테스트 명령과 결과, 변경 전 실행 기록, 실행하지 않은 테스트와 이유를 적습니다.
-- [ ] `./scripts/verify.sh`(격리 값)와 기준선 키트 결과(RS2·RS3 FAIL→PASS, 회귀 0건)를 `code-summary.md`에 기록합니다.
-- [ ] 기준선 결과가 바뀌면 문서에 반영합니다. 정산 기록 안의 `verification/baseline-existing-features.md` RS2·RS3 판정과, README의 "기존 서비스 기능 검증 현황"이 대상입니다.
+- [x] `code-summary.md`, `source-manifest.json`, `traceability.json`을 작성합니다. 요구사항별 테스트 명령과 결과, 변경 전 실행 기록, 실행하지 않은 테스트와 이유를 적습니다.
+- [x] `./scripts/verify.sh`(격리 값)와 기준선 키트 결과(RS2·RS3 FAIL→PASS, 회귀 0건)를 `code-summary.md`에 기록합니다.
+- [x] 기준선 결과가 바뀌면 문서에 반영합니다. 정산 기록 안의 `verification/baseline-existing-features.md` RS2·RS3 판정과, README의 "기존 서비스 기능 검증 현황"이 대상입니다.
   - README는 사람의 파일이라, 바꿀 줄을 PR 본문에 적고 Main에 반영을 요청합니다.
-- [ ] `construction/github-tracking.md` U4 행에 브랜치 `feature-5/u4-reservation-integrity`와 상태를 적습니다.
+- [x] `construction/github-tracking.md` U4 행에 브랜치 `feature-5/u4-reservation-integrity`와 상태를 적습니다.
 - 추적: NFR8.6
 
 ## 설계와 다른 점

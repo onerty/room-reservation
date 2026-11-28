@@ -25,6 +25,7 @@ class MigrationTest {
     private static final String V2 = "V2__spring_batch_metadata.sql";
     private static final String V3 = "V3__settlement_event.sql";
     private static final String V4 = "V4__identity_accounts.sql";
+    private static final String V5 = "V5__reservation_attribution_cancel_type.sql";
     private String schema;
     private String url;
     private String username;
@@ -58,11 +59,11 @@ class MigrationTest {
 
     @Test
     void createsBusinessTablesAndBatchMetadataOnEmptySchema() throws SQLException {
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(5);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(6);
         assertThat(read("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() "
                 + "AND table_name <> 'flyway_schema_history'")).isEqualTo("25");
-        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IN ('1','1.1','2','3','4')"))
-                .isEqualTo("5");
+        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IN ('1','1.1','2','3','4','5')"))
+                .isEqualTo("6");
     }
 
     @Test
@@ -131,6 +132,45 @@ class MigrationTest {
     }
 
     @Test
+    void addsReservationAttributionAndCancelTypeColumns() throws SQLException {
+        flyway().migrate();
+        assertThat(read("SELECT GROUP_CONCAT(CONCAT(ORDINAL_POSITION, ':', COLUMN_NAME, ':', COLUMN_TYPE, ':', IS_NULLABLE) "
+                + "ORDER BY ORDINAL_POSITION) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() "
+                + "AND TABLE_NAME = 'reservation' AND COLUMN_NAME IN ('cancel_type', 'accommodation_id', 'host_id', "
+                + "'updated_at', 'version', 'room_type_id')"))
+                .isEqualTo("3:updated_at:datetime(6):YES,4:cancel_type:enum('CUSTOMER_CANCEL','UNPAID_EXPIRED'):YES,"
+                        + "10:version:bigint:YES,11:accommodation_id:bigint:YES,12:host_id:bigint:YES,"
+                        + "13:room_type_id:bigint:YES");
+        assertThat(read("SELECT GROUP_CONCAT(CONCAT(CONSTRAINT_NAME, '>', REFERENCED_TABLE_NAME) ORDER BY CONSTRAINT_NAME) "
+                + "FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() "
+                + "AND TABLE_NAME = 'reservation' AND CONSTRAINT_NAME LIKE 'fk_reservation_%'"))
+                .isEqualTo("fk_reservation_accommodation>accommodation,fk_reservation_host>host");
+        assertThat(read("SELECT GROUP_CONCAT(DISTINCT INDEX_NAME ORDER BY INDEX_NAME) FROM information_schema.STATISTICS "
+                + "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'reservation' AND INDEX_NAME LIKE 'fk_reservation_%'"))
+                .isEqualTo("fk_reservation_accommodation,fk_reservation_host");
+    }
+
+    @Test
+    void reservationSnapshotRejectsUnknownAccommodationAndHost() throws SQLException {
+        flyway().migrate();
+        assertThatThrownBy(() -> execute(url, "INSERT INTO reservation (guest_count, total_price, accommodation_id) VALUES (1, 1, 999)"))
+                .isInstanceOf(SQLException.class).hasMessageContaining("fk_reservation_accommodation");
+        assertThatThrownBy(() -> execute(url, "INSERT INTO reservation (guest_count, total_price, host_id) VALUES (1, 1, 999)"))
+                .isInstanceOf(SQLException.class).hasMessageContaining("fk_reservation_host");
+        assertThatThrownBy(() -> execute(url, "INSERT INTO reservation (guest_count, total_price, cancel_type) VALUES (1, 1, 'OTHER')"))
+                .isInstanceOf(SQLException.class);
+    }
+
+    @Test
+    void existingReservationsKeepEmptySnapshotAndCancelType() throws Exception {
+        existingSchema();
+        execute(url, "INSERT INTO reservation (id, guest_count, total_price, status) VALUES (41, 2, 100000, 'CANCELED')");
+        flyway().migrate();
+        assertThat(read("SELECT CONCAT_WS('|', status, IFNULL(cancel_type, '-'), IFNULL(accommodation_id, '-'), "
+                + "IFNULL(host_id, '-'), total_price) FROM reservation WHERE id = 41")).isEqualTo("CANCELED|-|-|-|100000");
+    }
+
+    @Test
     void rerunMakesNoChanges() {
         flyway().migrate();
         assertThat(flyway().migrate().migrationsExecuted).isZero();
@@ -139,7 +179,7 @@ class MigrationTest {
     @Test
     void baselinesExistingSchemaAndPreservesBusinessData() throws Exception {
         existingSchema();
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(4);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(5);
         assertThat(read("SELECT type FROM flyway_schema_history WHERE version='1'")).isEqualTo("BASELINE");
         assertThat(read("SELECT nickname FROM users WHERE user_id=73")).isEqualTo("fixture");
         assertThat(read("SELECT COUNT(*) FROM users")).isEqualTo("1");
@@ -230,7 +270,7 @@ class MigrationTest {
     }
 
     private void copyMigrations(Path directory) throws Exception {
-        for (String name : new String[]{V1, V1_1, V2, V3, V4}) {
+        for (String name : new String[]{V1, V1_1, V2, V3, V4, V5}) {
             try (var input = getClass().getResourceAsStream("/db/migration/" + name)) {
                 Files.copy(input, directory.resolve(name));
             }
