@@ -21,7 +21,8 @@ public class ReservationController {
     @PostMapping("")
     public BaseResponse<CreateReservationResponse> reserve(@AuthenticationPrincipal CustomerUserDetails principal,
                                                            @RequestBody CreateReservationRequest request){
-        // 인증은 SecurityConfig가 요구합니다(없으면 401). 예약자는 토큰의 회원입니다(#63).
+        // 순서: 인증(SecurityConfig, 401) → 예약 조건 검사(#64, 400 r0008) → 본인 확인(#63, 403 r0007) → 예약(U4 잠금)
+        request.check();
         CreateReservationResponse response = reservationService.reserveRoom(request.forUser(principal.getUserId()));
         return new BaseResponse.success<>(response);
     }
