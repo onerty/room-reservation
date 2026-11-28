@@ -23,6 +23,7 @@ class MigrationTest {
     private static final String V1 = "V1__baseline.sql";
     private static final String V1_1 = "V1_1__convert_kst_to_utc.sql";
     private static final String V2 = "V2__spring_batch_metadata.sql";
+    private static final String V3 = "V3__settlement_event.sql";
     private String schema;
     private String url;
     private String username;
@@ -56,11 +57,43 @@ class MigrationTest {
 
     @Test
     void createsBusinessTablesAndBatchMetadataOnEmptySchema() throws SQLException {
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(3);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(4);
         assertThat(read("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() "
-                + "AND table_name <> 'flyway_schema_history'")).isEqualTo("22");
-        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IN ('1','1.1','2')"))
-                .isEqualTo("3");
+                + "AND table_name <> 'flyway_schema_history'")).isEqualTo("23");
+        assertThat(read("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IN ('1','1.1','2','3')"))
+                .isEqualTo("4");
+    }
+
+    @Test
+    void createsSettlementEventTableWithConstraintsAndIndexes() throws SQLException {
+        flyway().migrate();
+        assertThat(read("SELECT GROUP_CONCAT(CONSTRAINT_NAME ORDER BY CONSTRAINT_NAME) FROM information_schema.TABLE_CONSTRAINTS "
+                + "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'settlement_event' AND CONSTRAINT_TYPE = 'CHECK'"))
+                .isEqualTo("chk_settlement_event_aggregate_id,chk_settlement_event_aggregate_type,"
+                        + "chk_settlement_event_schema_version");
+        assertThat(read("SELECT GROUP_CONCAT(DISTINCT CONCAT(INDEX_NAME, ':', NON_UNIQUE) ORDER BY INDEX_NAME) "
+                + "FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'settlement_event'"))
+                .isEqualTo("idx_settlement_event_aggregate:1,PRIMARY:0,uq_settlement_event_event_id:0");
+        assertThat(read("SELECT COLUMN_DEFAULT FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() "
+                + "AND TABLE_NAME = 'settlement_event' AND COLUMN_NAME = 'schema_version'")).isEqualTo("1");
+    }
+
+    @Test
+    void settlementEventRejectsInvalidRowsAndKeepsValidOne() throws SQLException {
+        flyway().migrate();
+        String insert = "INSERT INTO settlement_event (event_id, event_type, aggregate_type, aggregate_id, occurred_at, payload) "
+                + "VALUES ('%s', 'PAYMENT_COMPLETED', '%s', %d, '2026-01-01 00:00:00.000000', '{}')";
+        execute(url, insert.formatted(UUID.randomUUID(), "PAYMENT", 1));
+        assertThatThrownBy(() -> execute(url, insert.formatted(UUID.randomUUID(), "ORDER", 1)))
+                .isInstanceOf(SQLException.class).hasMessageContaining("chk_settlement_event_aggregate_type");
+        assertThatThrownBy(() -> execute(url, insert.formatted(UUID.randomUUID(), "RESERVATION", 0)))
+                .isInstanceOf(SQLException.class).hasMessageContaining("chk_settlement_event_aggregate_id");
+        assertThatThrownBy(() -> execute(url, "INSERT INTO settlement_event (event_id, event_type, aggregate_type, "
+                + "aggregate_id, occurred_at, payload) VALUES ('" + UUID.randomUUID() + "', 'PAYMENT_COMPLETED', "
+                + "'PAYMENT', 1, '2026-01-01 00:00:00', 'not json')"))
+                .isInstanceOf(SQLException.class);
+        assertThat(read("SELECT COUNT(*) FROM settlement_event")).isEqualTo("1");
+        assertThat(read("SELECT schema_version FROM settlement_event")).isEqualTo("1");
     }
 
     @Test
@@ -72,7 +105,7 @@ class MigrationTest {
     @Test
     void baselinesExistingSchemaAndPreservesBusinessData() throws Exception {
         existingSchema();
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(2);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(3);
         assertThat(read("SELECT type FROM flyway_schema_history WHERE version='1'")).isEqualTo("BASELINE");
         assertThat(read("SELECT nickname FROM users WHERE user_id=73")).isEqualTo("fixture");
         assertThat(read("SELECT COUNT(*) FROM users")).isEqualTo("1");
@@ -163,7 +196,7 @@ class MigrationTest {
     }
 
     private void copyMigrations(Path directory) throws Exception {
-        for (String name : new String[]{V1, V1_1, V2}) {
+        for (String name : new String[]{V1, V1_1, V2, V3}) {
             try (var input = getClass().getResourceAsStream("/db/migration/" + name)) {
                 Files.copy(input, directory.resolve(name));
             }

@@ -1,0 +1,13 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-settlement-outbox",
+  "upstream_ids": ["FR4.1"],
+  "coverage": [
+    { "id": "FR4.1", "status": "OK", "target": "BR1.1, BR1.2, BR1.3, BR1.4, BR1.5, BR2.1, BR2.3, BR2.4, BR3.1, BR3.2, BR4.3" }
+  ],
+  "reverse": [
+    { "id": "BR2.2", "status": "N/A", "target": "NFR7 (contract 1.1 sequence and gap policy), not an FR row of this Unit" },
+    { "id": "BR4.1", "status": "N/A", "target": "NFR5 retention (no update or delete path), not an FR row of this Unit" },
+    { "id": "BR4.2", "status": "N/A", "target": "NFR7 sequential read (contract 1.1), not an FR row of this Unit" }
+  ]
+}

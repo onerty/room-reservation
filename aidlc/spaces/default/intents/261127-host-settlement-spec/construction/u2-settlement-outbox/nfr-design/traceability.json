@@ -1,0 +1,16 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-settlement-outbox",
+  "upstream_ids": ["NFR7.1", "NFR7.2", "NFR7.3", "NFR7.4", "NFR7.5", "NFR7.6", "NFR7.7", "NFR7.8", "NFR7.9"],
+  "coverage": [
+    { "id": "NFR7.1", "status": "OK", "target": "security-design.md 1: @Transactional(MANDATORY) + JDBC on the caller's JPA transaction" },
+    { "id": "NFR7.2", "status": "OK", "target": "security-design.md 2: DB auto-increment only, no pre-read or lock" },
+    { "id": "NFR7.3", "status": "OK", "target": "security-design.md 3: insert/select-only interfaces, check-destructive.sh, review for UPDATE" },
+    { "id": "NFR7.4", "status": "OK", "target": "security-design.md 3: production grant list recorded for Infrastructure Design, no grant change in this Unit" },
+    { "id": "NFR7.5", "status": "OK", "target": "security-design.md 4: enum inputs, range checks, DB CHECK constraints, named parameters" },
+    { "id": "NFR7.6", "status": "OK", "target": "security-design.md 5: value-free exception messages, no logging in library" },
+    { "id": "NFR7.7", "status": "OK", "target": "security-design.md 6: UUID.randomUUID (v4, SecureRandom)" },
+    { "id": "NFR7.8", "status": "OK", "target": "security-design.md 7: truncate to micros, bind as UTC LocalDateTime, testKst" },
+    { "id": "NFR7.9", "status": "OK", "target": "security-design.md 1 and logical-components.md 3: exceptions propagate, MANDATORY marks rollback-only" }
+  ]
+}

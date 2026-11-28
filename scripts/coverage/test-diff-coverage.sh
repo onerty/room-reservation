@@ -26,5 +26,17 @@ trap 'rm -rf "$work"' EXIT
     echo "Uncovered fixture unexpectedly passed" >&2
     exit 1
   fi
+
+  # An interface without executable code has no JaCoCo sourcefile entry.
+  printf '%s\n' 'package example;' 'interface Port {' '    int LIMIT = 500;' '}' >"$src/Port.java"
+  git add "$src/Port.java"
+  fixture 1 0
+  if python3 "$script" --base HEAD; then
+    echo "Class missing from the build unexpectedly passed" >&2
+    exit 1
+  fi
+  mkdir -p module/build/classes/java/main/example
+  : >module/build/classes/java/main/example/Port.class
+  python3 "$script" --base HEAD
 )
-echo "Changed-line coverage: three fixtures passed"
+echo "Changed-line coverage: five fixtures passed"
