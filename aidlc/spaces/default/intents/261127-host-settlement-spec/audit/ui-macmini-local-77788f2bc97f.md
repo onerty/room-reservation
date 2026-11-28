@@ -12509,3 +12509,126 @@
 **Source**: template
 
 ---
+
+## Unit Completed
+**Timestamp**: 2026-11-28T20:52:08Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u10-settlement-statement
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T20:52:10Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: functional-design
+**Unit**: u10-settlement-statement
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:6824fe1b7e36a85cfd6fe004447a346217ae9e5f23cac2d63f20ed5949b2ee13
+**Current**: sha256:f341d02d8ace49ce57d969f30d19184a663f8b353d8548047bad53174a80a421
+**Details**: The settlement statement Unit's Functional Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T20:52:10Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: nfr-requirements
+**Unit**: u10-settlement-statement
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:9ac8ed94b8ec47efd8fb56d86f133e6972d6dd4c098c2e7c6b7c8e966c1c50f7
+**Current**: sha256:81c66468369809c4ed24f76cc99d2c4082be7f94fe294785119ae3b5b3f2946b
+**Details**: The settlement statement Unit's NFR Requirements documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T20:52:10Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: nfr-design
+**Unit**: u10-settlement-statement
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:d1fe3f190289054ebfc69c3dd3a01c19e9982b61e6827a0085ab3b611dac2df1
+**Current**: sha256:063626171a7b96a865353e00ce7aa2f5d65178a996317c960aacacca662a1caa
+**Details**: The settlement statement Unit's NFR Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T20:52:10Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: infrastructure-design
+**Unit**: u10-settlement-statement
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:bf34348d1c08cd6e2626a040624931aee7f3ccdf16ecbf4a7602b21e1fe53557
+**Current**: sha256:8da1e22d09025d51a7fa2e3a9f6da78a49ba6f7c0b86e78b9ccb418b89175661
+**Details**: The settlement statement Unit's Infrastructure Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T20:52:10Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u10-settlement-statement
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:77e3a648998c7d4c6529617769cf5decd8f652d7834d7d601711e0d9bbea32a9
+**Current**: sha256:f3f7751247e93ded9debd7786dcf072bbf7a91f6d39a2ddaaa74aae51ff65f09
+**Details**: The settlement statement Unit's Code Generation documents changed after they were reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-28T20:52:10Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u10-settlement-statement
+**Checkpoint**: review-receipt
+**Changed**: settlement-service/src/settlement/statement/__main__.py, settlement-service/src/settlement/statement/api.py, settlement-service/src/settlement/statement/consistency.py, settlement-service/src/settlement/statement/generation.py, settlement-service/src/settlement/statement/views.py, settlement-service/tests/db/statement/test_api.py, settlement-service/tests/db/statement/test_jobs.py, settlement-service/tests/db/statement/test_payout_and_concurrency.py
+**Recorded**: sha256:af3505527380858ff4289d6fefe534e78491d4d67c01441686c73de7f2dcb046
+**Current**: sha256:e1c22fd9d4d9c49d357054fed58db808808060a61c5fc43f50a06ad891d356c9
+**Details**: settlement-service/src/settlement/statement/__main__.py, settlement-service/src/settlement/statement/api.py, settlement-service/src/settlement/statement/consistency.py, settlement-service/src/settlement/statement/generation.py, settlement-service/src/settlement/statement/views.py, settlement-service/tests/db/statement/test_api.py, settlement-service/tests/db/statement/test_jobs.py, settlement-service/tests/db/statement/test_payout_and_concurrency.py changed after the settlement statement Unit was reviewed; carrying on.
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-11-28T20:56:02Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u10-settlement-statement
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Verification Id**: 01fdf3d7-ef94-4b09-8357-a6887e6067eb
+**Fingerprint**: sha256:0cb234211645b3a49f489c8ed84090a15ea2796922ee81ed7491335989fb2f10
+**Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-11-28T20:56:14Z
+**Event**: GATE_APPROVED
+**Unit**: u10-settlement-statement
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:0cb234211645b3a49f489c8ed84090a15ea2796922ee81ed7491335989fb2f10
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+**Run floors**: {"functional-design":"STAGE_STARTED:2026-11-28T07:06:36Z#2","nfr-requirements":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","nfr-design":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","infrastructure-design":"STAGE_JUMPED:2026-11-28T07:06:36Z#2","code-generation":"STAGE_JUMPED:2026-11-28T07:06:36Z#2"}
+**Verification Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Verification Id**: 01fdf3d7-ef94-4b09-8357-a6887e6067eb
+**Approved Evidence**: {"functional-design":["sha256:6824fe1b7e36a85cfd6fe004447a346217ae9e5f23cac2d63f20ed5949b2ee13",null],"nfr-requirements":["sha256:9ac8ed94b8ec47efd8fb56d86f133e6972d6dd4c098c2e7c6b7c8e966c1c50f7",null],"nfr-design":["sha256:d1fe3f190289054ebfc69c3dd3a01c19e9982b61e6827a0085ab3b611dac2df1",null],"infrastructure-design":["sha256:bf34348d1c08cd6e2626a040624931aee7f3ccdf16ecbf4a7602b21e1fe53557",null],"code-generation":["sha256:77e3a648998c7d4c6529617769cf5decd8f652d7834d7d601711e0d9bbea32a9","sha256:af3505527380858ff4289d6fefe534e78491d4d67c01441686c73de7f2dcb046"]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:556c7d9b9ac33d1c99f91d7e16e2cbe8399bf360d2e263abf6e3e5d9e0d4f056","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:4648c6f6c6f4cecc3e43980f29af5558fd8cd76b74fad1f7a634af05927a7810"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:85d45fa7eafd59478268975a092f74af2d8426c2243b6c387a054d9da7a41bba","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:4648c6f6c6f4cecc3e43980f29af5558fd8cd76b74fad1f7a634af05927a7810"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:69d19aec3caddce23a20cbc32a3b3a84268ca82eaa80d6d04fbcf09365fd7562","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:4648c6f6c6f4cecc3e43980f29af5558fd8cd76b74fad1f7a634af05927a7810"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:0a5b0726ab793b15a979fa32f9b2e8f46ed18e80001ef487135058fc7ee5fb88","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:4648c6f6c6f4cecc3e43980f29af5558fd8cd76b74fad1f7a634af05927a7810"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:19b1ded9895dd6555f3a3d591ae39420d3fec82002d2ada69ced540f18b355a3","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:802b8d26f7f0b68c4c393f51942b172ac1d14263222f00e78fc7afd5079b77a8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:4ace307e992d72d935809731e4a40fa7d5515c7aa1282112210aabb1af619c23","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:802b8d26f7f0b68c4c393f51942b172ac1d14263222f00e78fc7afd5079b77a8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:449fe52e243e37b840f147950dd9753f75108e89c44d2a0d5beff04c245b7de4","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:802b8d26f7f0b68c4c393f51942b172ac1d14263222f00e78fc7afd5079b77a8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:a2ad61eac7b08a21a405b4e3013b328c558e53405533b139d515128173c59294","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:802b8d26f7f0b68c4c393f51942b172ac1d14263222f00e78fc7afd5079b77a8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:e6defa0c225b803120964d9615b856f3b9f4b81a36585ce384a7d49763f2f823","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:802b8d26f7f0b68c4c393f51942b172ac1d14263222f00e78fc7afd5079b77a8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/functional-design/functional-spec.md","id":"R-06","fingerprint":"sha256:03aac10b0d14710be6099546a3ce7da33a685a81af9355afb234cf44a28359f0","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:802b8d26f7f0b68c4c393f51942b172ac1d14263222f00e78fc7afd5079b77a8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/infrastructure-design/cicd-pipeline.md","id":"R-01","fingerprint":"sha256:c700556dfe39c06c342784bf2400dfdfbfd5895cd823f764c17311f431ecee9f","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:fa5588b892a8c8345204fcc060b9d10a14cbb102581e1cc196d7890113e326f2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/infrastructure-design/cicd-pipeline.md","id":"R-02","fingerprint":"sha256:a669a6b1a6b9b5ebfaec125b8dab6c30e85ab1d058664e734de5f83fcaf68936","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:fa5588b892a8c8345204fcc060b9d10a14cbb102581e1cc196d7890113e326f2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/infrastructure-design/cicd-pipeline.md","id":"R-03","fingerprint":"sha256:9d33767ad7914230543d95c4b6c5d7cbb1bfebcc7211fa503ad23cff9ec2c383","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:fa5588b892a8c8345204fcc060b9d10a14cbb102581e1cc196d7890113e326f2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/infrastructure-design/cicd-pipeline.md","id":"R-04","fingerprint":"sha256:99dd8e6dabce33247036c251cb662ee9379795e141d8444fa0c810e8f4a38826","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:fa5588b892a8c8345204fcc060b9d10a14cbb102581e1cc196d7890113e326f2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/infrastructure-design/cicd-pipeline.md","id":"R-05","fingerprint":"sha256:1b63f1a3cf8b16e3489c33f03551c9a693b390ccb205b007cad10790d97a4842","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:fa5588b892a8c8345204fcc060b9d10a14cbb102581e1cc196d7890113e326f2"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-design/security-design.md","id":"R-01","fingerprint":"sha256:7b8cc3a8253a517c93bd93c8205d14e1a33f255139070d2c886378c414810bd4","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:6301727aa8a8c19b0958e7d430d62ca5a6d9fec52f814061bd974f9bedd02695"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-design/security-design.md","id":"R-02","fingerprint":"sha256:03066af34dc9aa6667f1805e294b18c7c6b23548dc83b511cec33ffb92842424","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:6301727aa8a8c19b0958e7d430d62ca5a6d9fec52f814061bd974f9bedd02695"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-design/security-design.md","id":"R-03","fingerprint":"sha256:bcf3bd78a1178486eeaf0b7669e8765eb3c867829a8c82ffdc1a43ddc90b1109","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:6301727aa8a8c19b0958e7d430d62ca5a6d9fec52f814061bd974f9bedd02695"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-design/security-design.md","id":"R-04","fingerprint":"sha256:ee0bc2fbef30ee9e5075875b2171ad5d181fbf4a8a5d9e084c13f138a21689cf","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:6301727aa8a8c19b0958e7d430d62ca5a6d9fec52f814061bd974f9bedd02695"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-design/security-design.md","id":"R-05","fingerprint":"sha256:d7bc8823c32f653acc7ea5a4a52c6ec64bb2bbc03252974bee0982e4f179dc41","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:6301727aa8a8c19b0958e7d430d62ca5a6d9fec52f814061bd974f9bedd02695"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-design/security-design.md","id":"R-06","fingerprint":"sha256:52b419202f5a49406d1d776de72256f55dbebbb1ce2df6b63f482789efed4559","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:6301727aa8a8c19b0958e7d430d62ca5a6d9fec52f814061bd974f9bedd02695"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-design/security-design.md","id":"R-07","fingerprint":"sha256:6e751f5e6202b9228b8fb3c29720834c87d9b13aa26c84afe3f35aac70f26a26","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:6301727aa8a8c19b0958e7d430d62ca5a6d9fec52f814061bd974f9bedd02695"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-design/security-design.md","id":"R-08","fingerprint":"sha256:51ba78da18a3d31e4fdb2ce7a67273e934fede5a72a8a952ac75197b5e8d7c5c","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:6301727aa8a8c19b0958e7d430d62ca5a6d9fec52f814061bd974f9bedd02695"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/security-requirements.md","id":"R-01","fingerprint":"sha256:5a449b184290f3a4578b8057da9de2377d57a08ffc7b71372c7836dbb58e16e3","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:d12c2bf0f991634d64f3d8a5b99a3a6d31df33ec55091332ad385abfc81fbcc6"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/security-requirements.md","id":"R-02","fingerprint":"sha256:7ffa9d947eed11b3e677dfd54b5ef2cd42e202030d4be1729f78b1e0383be2ad","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:d12c2bf0f991634d64f3d8a5b99a3a6d31df33ec55091332ad385abfc81fbcc6"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/security-requirements.md","id":"R-03","fingerprint":"sha256:b939e155f4befe46b6c705ece4c5c1456e789bf27acc44baff49803dff066036","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:d12c2bf0f991634d64f3d8a5b99a3a6d31df33ec55091332ad385abfc81fbcc6"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/security-requirements.md","id":"R-04","fingerprint":"sha256:cda8973c4270f8e09707ccfeb7b7a01369dc783ef473314606a38f06044f46a7","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:d12c2bf0f991634d64f3d8a5b99a3a6d31df33ec55091332ad385abfc81fbcc6"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/security-requirements.md","id":"R-05","fingerprint":"sha256:ea7959bee87ab896c09574872470de64e402d48c694281bef9e34dafd2130627","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:d12c2bf0f991634d64f3d8a5b99a3a6d31df33ec55091332ad385abfc81fbcc6"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u10-settlement-statement/nfr-requirements/security-requirements.md","id":"R-06","fingerprint":"sha256:218f5bc0ef78cfa894630e0ce799d686b9e68a14781ef77bd2d2cf2b559a9326","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u10-settlement-statement/1de8f7fd3c65264b/1.json","digest":"sha256:d12c2bf0f991634d64f3d8a5b99a3a6d31df33ec55091332ad385abfc81fbcc6"}}]}
+
+---

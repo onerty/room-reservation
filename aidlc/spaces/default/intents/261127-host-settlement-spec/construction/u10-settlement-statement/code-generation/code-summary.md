@@ -163,6 +163,7 @@ U5·U6보다 먼저 만들어 실제 결제·환불·만료 사건으로는 아�
 
 | 명령 | 결과 |
 |---|---|
+| AI-DLC 단위 확인 검증(리뷰 반영 뒤, 같은 격리 값) | **종료 코드 0**. Python 411건 통과, 커버리지 95.45%, 끝단 간 단계 통과 |
 | `./scripts/verify.sh`(위 격리 값, `VERIFY_REDIS_DB=1`) | **종료 코드 0**. Java 빌드·테스트 통과, 변경 Java 줄 커버리지 검사 통과(Java 변경 없음). Python 410건 통과(e2e 6건 제외), 커버리지 95.42%. 끝단 간 단계 통과(Spring 1건, Python 6건) |
 | 기준선 키트(`BASELINE_PORT_OFFSET=10`, `BASELINE_REDIS_DB=1`) | 33 PASS · 3 FAIL(PY2·PY3·PY4, U5 범위). `compare.sh` 직전 실행 대비 판정 변화 없음, **회귀 0건** |
 
