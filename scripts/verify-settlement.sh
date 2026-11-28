@@ -93,6 +93,11 @@ export SETTLEMENT_DB_URL="$settlement_url"
 export SETTLEMENT_MIGRATION_DB_URL="$settlement_url"
 
 # 7~10. 의존성, 린트·형식, 마이그레이션, 테스트와 커버리지
+# U3 교차 검증: Java 발급기가 만든 토큰을 정산 서비스 검증기로 확인합니다. 지난 토큰(30분 유효)이 남지 않게 매번 새로 만듭니다.
+rm -rf build/identity-token-fixture
+./gradlew -q :yeogi-common:test --rerun --tests 'com.onerty.yeogi.common.identity.IdentityTokenFixtureTest'
+export IDENTITY_TOKEN_FIXTURE_DIR="$PWD/build/identity-token-fixture"
+
 cd settlement-service
 uv sync --locked
 uv run ruff check .

@@ -1,0 +1,248 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-identity-access",
+  "upstream_ids": [
+    "FR7.1",
+    "FR11.1",
+    "FR11.2",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR6.4",
+    "NFR6.5",
+    "NFR6.6",
+    "NFR6.7",
+    "NFR6.8",
+    "NFR6.9",
+    "NFR6.10",
+    "NFR6.11",
+    "NFR6.12",
+    "NFR6.13",
+    "NFR6.14",
+    "NFR6.15",
+    "NFR6.16",
+    "NFR6.17",
+    "NFR6.18",
+    "NFR6.19",
+    "NFR8.1",
+    "NFR8.2",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR5.1",
+    "BR5.2"
+  ],
+  "coverage": [
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/test_identity_token_contract.py"
+    },
+    {
+      "id": "FR11.1",
+      "status": "OK",
+      "target": "yeogi-host/src/main/java/com/onerty/yeogi/host/auth/HostAuthController.java"
+    },
+    {
+      "id": "FR11.2",
+      "status": "OK",
+      "target": "yeogi-admin/src/main/java/com/onerty/yeogi/admin/auth/AdminAuthController.java"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/token/TokenIssuerTest.java"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/IdentitySecretScanTest.java"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/seed/IdentitySeederIntegrationTest.java"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "yeogi-host/src/test/java/com/onerty/yeogi/host/auth/HostAuthControllerTest.java"
+    },
+    {
+      "id": "NFR6.5",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/auth/CustomerTokenFlowTest.java"
+    },
+    {
+      "id": "NFR6.6",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/key/SigningKeyLoaderTest.java"
+    },
+    {
+      "id": "NFR6.7",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/login/AccountLoginServiceTest.java"
+    },
+    {
+      "id": "NFR6.8",
+      "status": "OK",
+      "target": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    },
+    {
+      "id": "NFR6.9",
+      "status": "OK",
+      "target": "yeogi-host/src/test/java/com/onerty/yeogi/host/auth/HostAuthControllerTest.java"
+    },
+    {
+      "id": "NFR6.10",
+      "status": "OK",
+      "target": "yeogi-common/src/main/java/com/onerty/yeogi/common/identity/IdentityConfiguration.java"
+    },
+    {
+      "id": "NFR6.11",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/token/TokenVerifierTest.java"
+    },
+    {
+      "id": "NFR6.12",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/seed/IdentitySeederTest.java"
+    },
+    {
+      "id": "NFR6.13",
+      "status": "OK",
+      "target": "yeogi-admin/src/test/java/com/onerty/yeogi/admin/auth/AdminStartupKeysTest.java"
+    },
+    {
+      "id": "NFR6.14",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/seed/IdentitySeederTest.java"
+    },
+    {
+      "id": "NFR6.15",
+      "status": "OK",
+      "target": "yeogi-host/src/test/java/com/onerty/yeogi/host/auth/HostLoginDatabaseErrorTest.java"
+    },
+    {
+      "id": "NFR6.16",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/login/AccountLoginServiceTest.java"
+    },
+    {
+      "id": "NFR6.17",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/IdentityStartupLogTest.java"
+    },
+    {
+      "id": "NFR6.18",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/token/TokenVerifierTest.java"
+    },
+    {
+      "id": "NFR6.19",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/token/TokenVerifierTest.java"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/auth/CustomerTokenFlowTest.java"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/JwtAuthenticationFilter.java"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "yeogi-host/src/test/java/com/onerty/yeogi/host/auth/HostAuthControllerTest.java"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "yeogi-admin/src/test/java/com/onerty/yeogi/admin/auth/AdminAuthControllerTest.java"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "yeogi-host/src/test/java/com/onerty/yeogi/host/auth/HostAuthControllerTest.java"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/login/AccountLoginServiceTest.java"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/token/TokenIssuerTest.java"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/auth/CustomerTokenFlowTest.java"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/auth/CustomerTokenFlowTest.java"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/token/TokenVerifierTest.java"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/key/SigningKeyLoaderTest.java"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/key/SigningKeyLoaderTest.java"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/token/TokenVerifierTest.java"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/seed/IdentitySeederIntegrationTest.java"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/seed/IdentitySeederIntegrationTest.java"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/seed/IdentitySeederTest.java"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/identity/seed/IdentitySeederTest.java"
+    }
+  ]
+}

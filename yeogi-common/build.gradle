@@ -6,6 +6,8 @@ dependencies {
     annotationProcessor "jakarta.persistence:jakarta.persistence-api"
     implementation 'org.springframework.boot:spring-boot-starter-aop'
     implementation 'org.springframework.security:spring-security-crypto'
+    // Spring Boot 의존성 관리에 없어 Spring Security 6.4가 쓰는 버전으로 고정합니다(U3).
+    implementation 'com.nimbusds:nimbus-jose-jwt:9.37.3'
 }
 
 tasks.named('test') {

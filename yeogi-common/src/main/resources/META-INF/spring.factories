@@ -1,0 +1,2 @@
+org.springframework.boot.diagnostics.FailureAnalyzer=\
+com.onerty.yeogi.common.identity.key.IdentityKeyFailureAnalyzer

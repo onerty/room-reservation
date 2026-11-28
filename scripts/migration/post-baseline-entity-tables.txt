@@ -1,0 +1,5 @@
+# Entity tables that later migrations add after the V1 baseline (U3). The existing-database path
+# drops them from the Hibernate reference schema before Flyway runs, because the pre-Flyway
+# database (yeogi-v2 at V1) never had them. List referencing tables before referenced ones.
+host_credential
+admin_user

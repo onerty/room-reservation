@@ -1,5 +1,7 @@
 dependencies {
     implementation(project(":yeogi-common"))
+    // 테스트에서 발급된 토큰의 머리글·클레임을 읽습니다(U3). 버전은 yeogi-common과 같습니다.
+    testImplementation 'com.nimbusds:nimbus-jose-jwt:9.37.3'
 }
 
 dependencies {
@@ -7,8 +9,6 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-validation'
 
     implementation 'org.springframework.boot:spring-boot-starter-security'
-    implementation group: 'io.jsonwebtoken', name: 'jjwt', version: '0.9.1'
-    implementation 'javax.xml.bind:jaxb-api:2.3.0'
     implementation 'org.redisson:redisson-spring-boot-starter:3.23.2'
 
     implementation 'com.querydsl:querydsl-jpa:5.0.0:jakarta'

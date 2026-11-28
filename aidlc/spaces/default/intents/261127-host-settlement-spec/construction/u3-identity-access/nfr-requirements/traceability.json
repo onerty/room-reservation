@@ -1,0 +1,56 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u3-identity-access",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "N/A",
+      "target": "settlement draft generation performance; login latency is tracked under NFR6.9"
+    },
+    {
+      "id": "NFR2",
+      "status": "N/A",
+      "target": "integer money calculation; this Unit handles no amounts"
+    },
+    {
+      "id": "NFR3",
+      "status": "N/A",
+      "target": "settlement idempotency; seed idempotency is covered by NFR6.12"
+    },
+    {
+      "id": "NFR4",
+      "status": "N/A",
+      "target": "settlement statement reconciliation; no statements in this Unit"
+    },
+    {
+      "id": "NFR5",
+      "status": "N/A",
+      "target": "settlement record retention; accounts have no delete path in this Unit"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "NFR6.1, NFR6.2, NFR6.3, NFR6.4, NFR6.5, NFR6.6, NFR6.7, NFR6.8, NFR6.9, NFR6.10, NFR6.11, NFR6.12, NFR6.13, NFR6.14, NFR6.15, NFR6.16, NFR6.17, NFR6.18, NFR6.19"
+    },
+    {
+      "id": "NFR7",
+      "status": "N/A",
+      "target": "source-event consistency is U2 and U9; no events in this Unit"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR8.1, NFR8.2"
+    }
+  ]
+}
