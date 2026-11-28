@@ -4,7 +4,9 @@ on:
   push:
     branches: [ "main", "dev", "feature-try-ai-dlc" ]
   pull_request:
-    branches: [ "main", "dev", "feature-try-ai-dlc" ]
+    # feature-try-ai-dlc 대상 단위 PR은 로컬 verify.sh·기준선 키트로 검증하고 CI를 생략합니다(#12).
+    # 최종 통합 CI는 feature-try-ai-dlc → dev PR에서 실행됩니다.
+    branches: [ "main", "dev" ]
 
 jobs:
   build:
