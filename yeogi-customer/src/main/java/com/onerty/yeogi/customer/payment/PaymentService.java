@@ -43,6 +43,7 @@ import java.sql.Statement;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.IdentityHashMap;
@@ -56,7 +57,7 @@ import java.util.Map;
  *   <li>잠금 대기 한도 3초는 이 트랜잭션에만 걸고 끝나면 되돌립니다(U4와 같은 방식, NFR8.13).</li>
  *   <li>잠금 대기 초과·교착은 409 l0001, 잠금 없이 도는 기존 만료 배치와의 {@code @Version} 충돌은 409 l0003입니다.
  *       커밋 시점 예외를 놓치지 않도록 {@code try} 안에서 flush합니다(reliability-design).</li>
- *   <li>시각은 Clock에서 한 번 얻어 마이크로초로 자른 UTC입니다(DB datetime(6)과 사건 시각이 같게, ADR-015).</li>
+ *   <li>시각은 Clock에서 한 번 얻어 마이크로초로 자릅니다. DB에는 UTC로 저장되고 사건 시각과 같습니다(ADR-015).</li>
  * </ul>
  */
 @Service
@@ -167,7 +168,7 @@ public class PaymentService {
         }
 
         Instant now = now();
-        LocalDateTime t = LocalDateTime.ofInstant(now, ZoneOffset.UTC);
+        LocalDateTime t = entityTime(now);
         if (reservation.getTotalPrice() != req.amount()) {
             attemptRepository.save(attempt(reservation, req.amount(), PaymentAttemptResult.AMOUNT_MISMATCH, null, memberId, t));
             return PayResult.amountMismatch();
@@ -187,8 +188,9 @@ public class PaymentService {
         recorder.record(SettlementEventType.PAYMENT_COMPLETED, AggregateType.PAYMENT, payment.getId(), now,
                 new PaymentCompletedPayload(reservation.getId(), reservation.getAccommodation().getId(),
                         reservation.getHost().getId(), reservation.getCheckOut(), payment.getId(), payment.getAmount(), now));
-        return PayResult.paid(new CreatePaymentResponse(payment.getId(), payment.getAmount(), payment.getPaidAt(),
-                reservation.getId()));
+        // 응답의 paidAt은 UTC입니다(functional-spec 2절).
+        return PayResult.paid(new CreatePaymentResponse(payment.getId(), payment.getAmount(),
+                LocalDateTime.ofInstant(now, ZoneOffset.UTC), reservation.getId()));
     }
 
     private long doCancel(CancelPaymentRequest req, long memberId) {
@@ -202,7 +204,7 @@ public class PaymentService {
         }
 
         Instant now = now();
-        LocalDateTime t = LocalDateTime.ofInstant(now, ZoneOffset.UTC);
+        LocalDateTime t = entityTime(now);
         payment.setStatus(PaymentStatus.CANCELED);
         payment.setUpdatedAt(t);
         // 현행 정책은 전액 환불이므로 한 결제의 환불 합은 결제 금액과 같습니다(BR2.4).
@@ -249,6 +251,14 @@ public class PaymentService {
 
     private Instant now() {
         return clock.instant().truncatedTo(ChronoUnit.MICROS);
+    }
+
+    /**
+     * 엔티티의 {@code LocalDateTime}은 JVM 시간대 값이고, Hibernate({@code hibernate.jdbc.time_zone: UTC})가 저장할 때 UTC로
+     * 바꿉니다(U1 security-design 5절). 그래서 DB 값은 JVM 시간대와 관계없이 {@code now}의 UTC 시각과 같습니다.
+     */
+    private static LocalDateTime entityTime(Instant now) {
+        return LocalDateTime.ofInstant(now, ZoneId.systemDefault());
     }
 
     private static RuntimeException translate(RuntimeException error) {
