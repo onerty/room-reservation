@@ -1,1 +1,61 @@
 # f-lab-springboot-jpa-project-template
+
+## 기존 서비스 기능 검증 현황
+
+정산 기능 구현 전에 기존 숙박 서비스의 전체 API와 배치 작업을 실제로 실행해 확인한 결과입니다. 소스 코드는 바꾸지 않고 격리된 로컬 환경에서 실행했습니다(2026-11-28, 커밋 `644bdd7`). 코드 분석만 하고 실행하지 않은 기능은 PASS로 처리하지 않았습니다.
+
+- 상세 환경, 재현 절차, 기대·실제 결과: [`verification/baseline-existing-features.md`](aidlc/spaces/default/intents/261127-host-settlement-spec/verification/baseline-existing-features.md)
+- 재검증 스크립트와 테스트 데이터: [`scripts/baseline/`](scripts/baseline/README.md)
+
+**집계: 검증 대상 22개 — PASS 10 · FAIL 10 · BLOCKED 1 · NOT TESTED 1**
+
+| 모듈 | 대상 | PASS | FAIL | BLOCKED | NOT TESTED |
+|---|---|---|---|---|---|
+| yeogi-admin | 2 | 2 | 0 | 0 | 0 |
+| yeogi-customer | 16 | 6 | 9 | 1 | 0 |
+| yeogi-host | 1 | 1 | 0 | 0 | 0 |
+| yeogi-batch | 3 | 1 | 1 | 0 | 1 |
+
+관련 이슈는 [onerty/room-reservation](https://github.com/onerty/room-reservation/issues) 기준입니다. "범위 밖"은 정산 기능 구현 범위에 포함되지 않아 별도 bugfix가 필요한 항목입니다.
+
+### yeogi-admin
+
+| 기능 | Method / Endpoint | 결과 | 오류 원인 또는 미검증 사유 | 관련 이슈 |
+|---|---|---|---|---|
+| 약관 등록 | `POST /admin/api/terms` | PASS | 중복·잘못된 제목 거부도 확인 | - |
+| 약관 개정 | `PATCH /admin/api/terms` | PASS | 새 버전 생성, 이전 버전 보존 | - |
+
+### yeogi-customer
+
+| 기능 | Method / Endpoint | 결과 | 오류 원인 또는 미검증 사유 | 관련 이슈 |
+|---|---|---|---|---|
+| 최신 약관 조회 | `GET /api/users/v1/terms/agree` | PASS | | - |
+| 닉네임 추천 | `GET /api/users/v1/nicknames-recommendation` | PASS | 닉네임 사전은 등록 API가 없어 테스트 데이터로 넣음 | - |
+| 휴대폰 인증번호 발송 | `GET /api/users/v1/phone/certification` | FAIL | 인증번호가 응답 메시지에 그대로 포함됨 (Redis 저장·TTL은 정상, 실제 SMS 발송 코드 없음) | 범위 밖 |
+| 휴대폰 인증번호 확인 | `POST /api/users/v1/phone/certification` | PASS | | - |
+| 회원가입 | `POST /api/users/signup` | FAIL | 비밀번호를 평문으로 저장 (가입·약관 동의 저장은 정상) | 범위 밖 |
+| 로그인 | `POST /api/users/v1/auth/token` | FAIL | 응답의 `user` 객체에 비밀번호 포함 (토큰 발급은 정상) | 범위 밖 |
+| 토큰 갱신 | `PATCH /api/users/v1/auth/token` | PASS | 새 access 토큰이 `refreshToken` 필드에 담기는 이름 문제 있음 | - |
+| 로그아웃 | `DELETE /api/users/v1/auth/token` | FAIL | 블랙리스트를 확인하는 곳이 없어 로그아웃한 토큰과 refresh 토큰이 계속 동작 | 범위 밖 |
+| 내 정보 | `GET /api/users/v1/auth/me` | FAIL | 토큰 없이 호출하면 401이 아니라 500 | 범위 밖 |
+| 숙소 검색(페이지) | `GET /api/rooms/page` | PASS | | - |
+| 숙소 검색(스크롤) | `GET /api/rooms/scroll` | PASS | | - |
+| 숙소의 예약 가능 객실 유형 | `GET /api/rooms/{accommodationId}/rooms` | FAIL | 500. 요청 필드 `AccommodationId`(대문자)가 경로 변수와 바인딩되지 않음 | 범위 밖 |
+| 예약 생성 | `POST /api/reservation` | FAIL | 동시 예약 시 객실 2개에 예약 3~4건 생성, 재고 차감 유실 | [#5](https://github.com/onerty/room-reservation/issues/5) (U4) |
+| 결제 | `POST /api/payment` | FAIL | 실패 결제 뒤 재결제 500, 확정 결제 없는 RESERVED 예약 발생, 인증 없이 결제 가능 | [#8](https://github.com/onerty/room-reservation/issues/8) (U5), [#4](https://github.com/onerty/room-reservation/issues/4) (U3) |
+| 결제 취소 | `DELETE /api/payment` | FAIL | 성공 응답이지만 DB에 반영 안 됨, 환불 기록 없음, 재취소도 성공, 인증 없이 취소 가능 | [#8](https://github.com/onerty/room-reservation/issues/8) (U5), [#4](https://github.com/onerty/room-reservation/issues/4) (U3) |
+| 취소 뒤 재고 반환·재예약 (흐름) | `DELETE /api/payment` → `POST /api/reservation` | BLOCKED | 결제 취소가 저장되지 않아 확인 불가. 데이터를 꾸미면 취소 기능을 검증할 수 없어 독립 검증 불가. 재고 반환 로직은 만료 배치에서 PASS | [#8](https://github.com/onerty/room-reservation/issues/8) (U5) |
+
+### yeogi-host
+
+| 기능 | Method / Endpoint | 결과 | 오류 원인 또는 미검증 사유 | 관련 이슈 |
+|---|---|---|---|---|
+| 숙소·객실 등록 | `POST /api/rooms/accommodation` | PASS | 다음 달 말까지 날짜별 객실·재고 생성. 호스트 생성 API가 없어 호스트는 테스트 데이터로 넣음 | - |
+
+### yeogi-batch
+
+| 기능 | Job | 결과 | 오류 원인 또는 미검증 사유 | 관련 이슈 |
+|---|---|---|---|---|
+| 미결제 예약 만료 | `ReservationExpireJob` | PASS | 앱 기동 시 1회 실행 기준. 주기 실행이 없는 문제는 별도 구현 예정 | [#9](https://github.com/onerty/room-reservation/issues/9) (U6) |
+| 날짜별 객실 생성 | `RoomGenerationJob2` | FAIL | `IllegalStateException: stream has already been operated upon or closed`로 실패 | 범위 밖 |
+| 객실 조회 테스트 실행기 | `RoomQueryTestRunner` | NOT TESTED | `@Component`가 주석 처리된 비활성 코드. 코드 변경 없이 실행 불가 | - |

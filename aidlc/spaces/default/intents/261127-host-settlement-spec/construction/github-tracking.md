@@ -32,3 +32,4 @@
 - 2026-11-28: fork Issues 활성화 후 추적 이슈 #12와 단위 이슈 #1~#11 생성. 다음: scope를 `feature`로 바꿔 구현 단계 시작(사람이 시작을 지시하면), 첫 단위 U1(#1).
 
 - 2026-11-28: 기존 기능 기준선 점검 완료 (`verification/baseline-existing-features.md`). 구현을 막는 선행 오류 없음. 객실 생성 배치 실패는 별도 bugfix 후보.
+- 2026-11-28: 기준선 검증을 기존 서비스 전체(22개 대상)로 확장. PASS 10 · FAIL 10 · BLOCKED 1 · NOT TESTED 1. 재검증 키트 `scripts/baseline/`, 요약은 README. 각 단위 완료 시 키트를 다시 실행해 회귀 확인.
