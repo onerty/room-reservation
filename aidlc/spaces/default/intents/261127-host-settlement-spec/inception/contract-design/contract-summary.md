@@ -331,24 +331,26 @@ paths:
       responses:
         '200': { description: 결제 완료 }
         '401': { description: 토큰 없음·만료 }
-        '403': { description: 다른 고객의 예약 }
+        '403': { description: 다른 고객의 예약 (p0002) }
+        '409': { description: 확인이 필요한 이전 결제가 있음 (p0003, U5 추가), 귀속 없는 예약 (r0006) 등 }
     delete:
       summary: 결제 취소 (인증 필요로 변경, FR7.1)
       security: [{ bearerAuth: [] }]
       requestBody:
         content:
           application/json:
-            schema: { type: object, required: [reservationId], properties: { reservationId: { type: integer }, reason: { type: string } } }
+            schema: { type: object, required: [reservationId], properties: { reservationId: { type: integer }, reason: { type: string, maxLength: 255, description: 선택 (U5) } } }
       responses:
         '200': { description: 취소·환불 완료 (환불 기록 생성) }
         '401': { description: 토큰 없음·만료 }
-        '403': { description: 다른 고객의 예약 }
+        '403': { description: 다른 고객의 예약 (p0002) }
 components:
   securitySchemes:
     bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
 ```
 
 - **변경점**: 요청자는 본문의 `userId`가 아니라 토큰의 `sub`로 판단합니다. 인증이 없으면 401을 반환합니다.
+- **U5 오류 코드**(2026-11-29 U5 구현에서 추가, 기준 `construction/u5-payment-integrity/functional-design/functional-spec.md` 2절): `p0002`(403) 다른 회원의 예약은 결제·취소할 수 없음, `p0003`(409) 확인이 필요한 이전 결제(PENDING)가 있어 결제할 수 없음. 결제는 귀속 스냅샷이 없는 예약이면 409 `r0006`(사람 결정 Q2).
 - **호환성**: 경로와 성공 응답 형식은 유지합니다. 다만 기존 클라이언트는 토큰을 보내야 하므로, 하위 호환이 깨지는 변경입니다. 프론트엔드가 없는 사이드 프로젝트라 버전 경로를 따로 두지 않고 바로 바꿉니다.
 
 ### C7·C8. 정산 API (REST)

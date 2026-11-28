@@ -184,6 +184,22 @@ call POST "$CUSTOMER/api/reservation" "{\"userId\":900,\"roomTypeId\":1,\"checkI
 cc=$(sql "SELECT CONCAT('예약 ',COUNT(*),'건, 재고 ',(SELECT stock FROM room_type_stock WHERE date='$A')) FROM reservation WHERE check_in='$A'")
 rec RS5 customer "예약 본인 확인(토큰 필요, 남의 회원 id 거부)" "POST /api/reservation" "$(v '[ "$n1" = 401 ] && [ "$n2" = 403 ] && [ "$n2c" = r0007 ] && [ "$cc" = "예약 0건, 재고 2" ]')" "토큰 없음 401, 다른 회원 id 403(r0007), 예약·재고 변화 없음" "토큰 없음 HTTP $n1, 다른 회원 id HTTP $n2 $n2c, $cc"
 
+# FL1: 객실 2개를 모두 예약해 매진시킨 뒤, 결제한 예약을 취소하면 돌아온 재고로 같은 날짜를 다시 예약할 수 있어야 합니다(#83).
+# 매진 상태에서 시작하므로 재예약이 성공하려면 취소가 객실과 재고를 실제로 돌려줘야 하고, 재예약은 취소로 풀린 그 객실에 연결됩니다.
+A=$(d 19); B=$(d 20)
+fl() { sql "SELECT CONCAT(r.status,'|',IFNULL((SELECT GROUP_CONCAT(p.status) FROM payment p WHERE p.reservation_id=r.id),'-'),'|room=',IFNULL((SELECT GROUP_CONCAT(m.id) FROM room m WHERE m.reservation_id=r.id AND m.status='RESERVED'),'-'),'|stock=',(SELECT stock FROM room_type_stock WHERE date='$A')) FROM reservation r WHERE r.id=${1:-0}"; }
+res "$U" "$A" "$B"; F1=$(j .data.reservationId); f1=$HTTP
+call POST "$CUSTOMER/api/payment" "{\"reservationId\":${F1:-0},\"amount\":50000}" "$UAT"; f2=$HTTP
+FROOM=$(sql "SELECT id FROM room WHERE reservation_id=${F1:-0}")
+res 900 "$A" "$B"; f3=$HTTP
+res 900 "$A" "$B"; f4=$HTTP  # 매진: 거부되어야 함
+s1=$(fl "$F1" | cut -d'|' -f1-2)'|stock='$(sql "SELECT stock FROM room_type_stock WHERE date='$A'")
+call DELETE "$CUSTOMER/api/payment" "{\"reservationId\":${F1:-0}}" "$UAT"; f5=$HTTP
+s2=$(fl "$F1")
+res "$U" "$A" "$B"; F2=$(j .data.reservationId); f6=$HTTP
+s3=$(fl "$F2")
+rec FL1 customer "취소 뒤 재고 반환과 같은 날짜 재예약" "POST /api/reservation → POST·DELETE /api/payment → POST /api/reservation" "$(v '[ "$f1" = 200 ] && [ "$f2" = 200 ] && [ "$f3" = 200 ] && [ "${f4:0:1}" = 4 ] && [ "$s1" = "RESERVED|COMPLETED|stock=0" ] && [ "$f5" = 200 ] && [ "$s2" = "CANCELED|CANCELED|room=-|stock=1" ] && [ "$f6" = 200 ] && [ -n "$FROOM" ] && [ "$s3" = "PENDING|-|room=$FROOM|stock=0" ]')" "예약·결제 200, 두 번째 예약으로 매진(재고 0, 추가 예약 4xx), 취소 200 뒤 객실 해제·재고 0→1, 같은 날짜 재예약 200·PENDING·풀린 객실 연결·재고 1→0" "예약 HTTP $f1, 결제 HTTP $f2, 둘째 예약 HTTP $f3, 매진 뒤 예약 HTTP $f4, 취소 전 $s1 / 취소 HTTP $f5, $s2 / 재예약 HTTP $f6, ${s3} (풀린 객실 ${FROOM:-없음})"
+
 # 만료 배치 대상 준비 (run-batch.sh 가 검증)
 A=$(d 14); B=$(d 15)
 res 900 "$A" "$B"; RX=$(j .data.reservationId)
