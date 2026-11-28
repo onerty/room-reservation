@@ -141,7 +141,12 @@ class PaymentLockTimeoutTest {
     }
 
     @Test
-    void deadlockDuringCancelLeavesAllOrNothing() throws Exception {
+    /**
+     * 반대 순서로 재고 행을 잡는 다른 트랜잭션과 겹친 취소(NFR3.18). InnoDB가 교착을 감지해 희생자를 고르거나, 그 전에 대기 3초가
+     * 끝날 수 있으므로 교착 발생 자체는 단정하지 않습니다. 단정하는 것은 어느 경우든 "전부 아니면 전무"(부분 상태·500 없음)이고,
+     * 어떤 경로였는지는 출력합니다(otherLost=다른 트랜잭션이 희생자). 교착 판정 코드 1213은 {@code LockFailures} 시험이 봅니다.
+     */
+    void cancelRacingReverseOrderStockLockIsAllOrNothing() throws Exception {
         long id = t.reservation();
         t.pay(id, 100_000);
         int stockBefore = t.stockOf(id);

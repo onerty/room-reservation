@@ -134,7 +134,7 @@
 | NFR3.15 | `PaymentConcurrencyTest.twoConcurrentCancelsRefundOnceAndReturnStockOnce` | 통과 |
 | NFR3.16 | `PaymentConcurrencyTest.expiryHoldingTheLockFirstMakesWaitingPaymentFailWith409`, `paymentCommittingFirstMakesUnlockedExpiryFailOnVersion` | 통과 |
 | NFR8.13 | `PaymentLockTimeoutTest.waitingOnLockedReservationRowIs409L0001AndWaitIsRestored`(3,083ms, 풀 연결 대기 값 복원), `cancelBlockedOnStockRowIs409L0001WithoutPartialStateThenSucceeds`, `paymentLocksOnlyTheReservationRow` | 통과 |
-| NFR3.18 | `PaymentLockTimeoutTest.deadlockDuringCancelLeavesAllOrNothing`(이번 실행은 취소가 희생자: 409 l0001, 변경 0건) | 통과 |
+| NFR3.18 | `PaymentLockTimeoutTest.cancelRacingReverseOrderStockLockIsAllOrNothing`(교착 발생 자체는 단정하지 않고 "전부 아니면 전무"를 단정. 이번 실행은 취소 쪽 409 l0001, 변경 0건) | 통과 |
 | reliability-design(버전 충돌) | `PaymentLockTimeoutTest.versionConflictAtFlushIs409L0003AndRollsBackEverything` | 통과 |
 | NFR3.17 | 코드 검토: 잠금은 DB 행 잠금과 `@Version`만 씀(메모리·Redis 잠금 없음) | 확인 |
 | NFR7.51 | `PaymentFailureInjectionTest`: 결제 시도 저장, 상태 전이, 결제 완료 사건 기록 실패 | 통과 |
@@ -198,6 +198,15 @@ Step 0에서 최신 `origin/feature-try-ai-dlc`(8a79dde 이후 계약 문서 갱
 
 - PG 연동이 없어(AS7) PENDING 이전 결제의 실제 상태를 확인할 수 없습니다. 그 예약은 p0003으로 막고, 15분 뒤 만료 배치가 예약을 풀어 재고가 영구히 묶이지 않습니다(사람에게 보고한 내용).
 - 만료 배치의 잠금·`ReservationExpired` 사건은 U6입니다.
+- 엔티티 시각은 JVM 시간대 값이고 저장할 때 UTC로 바뀝니다. 서머타임이 있는 시간대에서는 겹치는 지역 시각이 모호할 수 있으므로, 앱은 KST(서머타임 없음)나 UTC JVM으로 운영합니다.
+
+## 코드 리뷰
+
+1차 결과는 READY이고 Minor 4건이 나왔습니다(`reviews/review-01.md`). 네 건 모두 반영했습니다.
+- 교착 시험이 교착 발생을 단정하지 않는 점: 시험 이름을 `cancelRacingReverseOrderStockLockIsAllOrNothing`으로 바꾸고, 무엇을 단정하는지 주석에 적었습니다.
+- 초기 반영 대상 질의의 결제 상태 조건을 직접 보는 시험이 없던 점: `test_reconciliation.py::test_backfill_and_review_categories`에 FAILED·PENDING 결제 행을 더하고, 대상 수가 1 그대로인지 확인합니다.
+- `cancel_type` 두 값이 설계 문서와 어긋난 점: `entities.md`와 infrastructure-specification 1.1절을 실제 DDL에 맞췄습니다.
+- 운영 시간대: 위 한계에 적었습니다.
 - 계약 문서 반영은 Main에 요청합니다. 기준은 functional-spec 2절입니다.
   - C6 취소 요청의 `reason`
   - 오류 코드 p0002·p0003

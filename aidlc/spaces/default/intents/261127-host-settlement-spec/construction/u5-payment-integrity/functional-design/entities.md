@@ -57,7 +57,7 @@ entities:
       - { name: refundAmount, logical_type: 정수(원), required: true, min: 1, note: "현행 정책은 결제 금액 전액(FR2.2)" }
       - { name: canceledAt, logical_type: 시각(UTC), required: true }
       - { name: reason, logical_type: 문자열, max: 255, required: false, note: "요청 본문 reason(선택). 기존 열 길이 그대로" }
-      - { name: cancelType, logical_type: 열거, allowed_values: [CUSTOMER_CANCEL], required: false, note: "V7 추가(FR2.1, FR3.1). 새 행은 늘 채움" }
+      - { name: cancelType, logical_type: 열거, allowed_values: [CUSTOMER_CANCEL], required: false, note: "V7 추가(FR2.1, FR3.1). 새 행은 늘 채움. 물리 타입은 U4 CancelType을 그대로 써서 enum('CUSTOMER_CANCEL','UNPAID_EXPIRED')이고, U5가 쓰는 값은 CUSTOMER_CANCEL뿐(코드 생성에서 확정)" }
       - { name: createdAt, logical_type: 시각(UTC), required: false, note: V7 추가 }
     entity_constraints:
       - "한 결제의 환불 합 ≤ 결제 금액(코드가 확인, 부분 환불 구조 FR2.2)"

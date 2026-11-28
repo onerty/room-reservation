@@ -26,7 +26,7 @@ U5는 새 인프라를 더하지 않습니다. 기존 customer 앱, 공유 MySQL
 | 표 | 열 순서(Hibernate 기준) | V7 | 엔티티 |
 |---|---|---|---|
 | `payment` | id, amount, **created_at**, paid_at, status, **updated_at**, reservation_id | `created_at datetime(6) NULL AFTER amount`, `updated_at datetime(6) NULL AFTER status` | `createdAt`·`updatedAt` `LocalDateTime` |
-| `payment_cancel` | id, **cancel_type**, canceled_at, **created_at**, reason, refund_amount, payment_id | `cancel_type enum('CUSTOMER_CANCEL') NULL AFTER id`, `created_at datetime(6) NULL AFTER canceled_at` | `cancelType` `@Enumerated(STRING)`, `createdAt` |
+| `payment_cancel` | id, **cancel_type**, canceled_at, **created_at**, reason, refund_amount, payment_id | `cancel_type enum('CUSTOMER_CANCEL','UNPAID_EXPIRED') NULL AFTER id`(엔티티가 U4 `CancelType`을 써서 Hibernate 기준 스키마가 두 값. 코드 생성에서 고침), `created_at datetime(6) NULL AFTER canceled_at` | `cancelType` `@Enumerated(STRING)`, `createdAt` |
 | `payment_attempt`(신규) | id, attempted_at, expected_amount, legacy_status, requested_amount, requested_by, result, payment_id, reservation_id | `CREATE TABLE IF NOT EXISTS`. 타입은 오른쪽 | `id bigint AUTO_INCREMENT`, `attempted_at datetime(6) NULL`, `expected_amount int NULL`, `legacy_status varchar(20) NULL`(`@Column(length = 20)`), `requested_amount int NOT NULL`, `requested_by bigint NULL`, `result enum('AMOUNT_MISMATCH','LEGACY_FAILED','LEGACY_PENDING','SUCCEEDED') NOT NULL`(`@Enumerated(STRING)`, Hibernate는 값 이름순), `payment_id bigint NULL`, `reservation_id bigint NULL` |
 
 - 인덱스·외래 키(`payment_attempt`)

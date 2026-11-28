@@ -1,0 +1,124 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-payment-integrity",
+  "version": 1,
+  "writes": [
+    {
+      "path": "scripts/baseline/run-scenarios.sh"
+    },
+    {
+      "path": "scripts/e2e/run-e2e.sh"
+    },
+    {
+      "path": "scripts/migration/post-baseline-entity-revert.sql"
+    },
+    {
+      "path": "scripts/migration/post-baseline-entity-tables.txt"
+    },
+    {
+      "path": "scripts/verify.sh"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/source.py"
+    },
+    {
+      "path": "settlement-service/tests/db/source_ingestion/test_reconciliation.py"
+    },
+    {
+      "path": "settlement-service/tests/e2e/test_skeleton.py"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/exception/ErrorType.java"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/payment/PaymentCompletedPayload.java"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/payment/PaymentRefundedPayload.java"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/room/Payment.java"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/room/PaymentAttempt.java"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/room/PaymentCancel.java"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/room/enums/PaymentAttemptResult.java"
+    },
+    {
+      "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/exception/ErrorTypeTest.java"
+    },
+    {
+      "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/payment/PaymentEventPayloadTest.java"
+    },
+    {
+      "path": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/payment/PayResult.java"
+    },
+    {
+      "path": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/payment/PaymentAttemptRepository.java"
+    },
+    {
+      "path": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/payment/PaymentCancelRepository.java"
+    },
+    {
+      "path": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/payment/PaymentController.java"
+    },
+    {
+      "path": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/payment/PaymentService.java"
+    },
+    {
+      "path": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/payment/dto/CancelPaymentRequest.java"
+    },
+    {
+      "path": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/reservation/ReservationRepository.java"
+    },
+    {
+      "path": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/JwtAuthenticationFilter.java"
+    },
+    {
+      "path": "yeogi-customer/src/main/java/com/onerty/yeogi/customer/security/SecurityConfig.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentAuthorizationTest.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentCharacterizationTest.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentConcurrencyTest.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFailureInjectionTest.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentLockTimeoutTest.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentTestSupport.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationOwnerTest.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/ReservationTestFixture.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/SettlementE2eProducerTest.java"
+    },
+    {
+      "path": "yeogi-migration/src/main/java/com/onerty/yeogi/migration/LegacyPaymentCheck.java"
+    },
+    {
+      "path": "yeogi-migration/src/main/resources/db/migration/V7__payment_attempt.sql"
+    },
+    {
+      "path": "yeogi-migration/src/test/java/com/onerty/yeogi/migration/MigrationTest.java"
+    }
+  ]
+}
