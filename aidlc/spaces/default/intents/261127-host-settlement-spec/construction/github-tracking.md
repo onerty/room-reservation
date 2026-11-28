@@ -92,8 +92,8 @@ bolt-plan이 Bolt에만 배정하고 단위를 정하지 않았던 5건(U9 끝�
 | [#15](https://github.com/onerty/room-reservation/issues/15) | 인증번호 응답 노출 | CU3b | 없음 | 아무 때나 | [PR #34](https://github.com/onerty/room-reservation/pull/34) 머지됨 |
 | [#16](https://github.com/onerty/room-reservation/issues/16) | 비밀번호 평문 저장·비교 | CU5b | U3 | U3 전 | [PR #39](https://github.com/onerty/room-reservation/pull/39) 머지됨 |
 | [#17](https://github.com/onerty/room-reservation/issues/17) | 로그인 응답 비밀번호 노출 | CA1b | U3 | U3 전 | [PR #38](https://github.com/onerty/room-reservation/pull/38) 머지됨 |
-| [#18](https://github.com/onerty/room-reservation/issues/18) | 로그아웃 토큰 계속 동작 | CA4 | U3, #14 | U3 후·U5 전 | 이슈 생성 |
-| [#19](https://github.com/onerty/room-reservation/issues/19) | 토큰 없는 /me 500 | CA2 | U3, U5 | U3 후·U5 전 | 이슈 생성 |
+| [#18](https://github.com/onerty/room-reservation/issues/18) | 로그아웃 토큰 계속 동작 | CA4 | U3, #14 | U3 후·U5 전 | [PR #44](https://github.com/onerty/room-reservation/pull/44) 머지됨 |
+| [#19](https://github.com/onerty/room-reservation/issues/19) | 토큰 없는 /me 500 | CA2 | U3, U5 | U3 후·U5 전 | [PR #45](https://github.com/onerty/room-reservation/pull/45) 머지됨 |
 | [#20](https://github.com/onerty/room-reservation/issues/20) | 객실 유형 조회 500 | RO3 | 없음 | 아무 때나 | [PR #37](https://github.com/onerty/room-reservation/pull/37) 머지됨 |
 | [#21](https://github.com/onerty/room-reservation/issues/21) | 객실 생성 배치 실패 | BA2 | U6, U7, U1(설정 파일) | U6 전 | [PR #40](https://github.com/onerty/room-reservation/pull/40) 머지됨 |
 | [#23](https://github.com/onerty/room-reservation/issues/23) | JDK 17에서 yeogi-batch 컴파일 실패(하위 모듈 toolchain 미적용, `removeFirst`) | 빌드 | U1(검증 선행 조건), #21(같은 파일) | U1 검증 전, #21 전 | [PR #24](https://github.com/onerty/room-reservation/pull/24) 머지됨 |
