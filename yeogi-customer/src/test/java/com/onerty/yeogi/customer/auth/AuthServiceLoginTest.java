@@ -10,7 +10,6 @@ import com.onerty.yeogi.customer.auth.dto.LoginResponse;
 import com.onerty.yeogi.customer.user.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -41,7 +40,7 @@ class AuthServiceLoginTest {
         tokenProvider = mock(JwtTokenProvider.class);
         when(tokenProvider.generateAccessToken(any())).thenReturn("access-token");
         when(tokenProvider.generateRefreshToken(any())).thenReturn("refresh-token");
-        authService = new AuthService(userRepository, tokenProvider, mock(StringRedisTemplate.class), ENCODER);
+        authService = new AuthService(userRepository, tokenProvider, mock(TokenRevocationStore.class), ENCODER);
     }
 
     private static User user() {

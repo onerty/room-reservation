@@ -1,6 +1,8 @@
 package com.onerty.yeogi.customer.security;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.onerty.yeogi.customer.auth.JwtTokenProvider;
+import com.onerty.yeogi.customer.auth.TokenRevocationStore;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,6 +20,8 @@ public class SecurityConfig {
 
     private final JwtTokenProvider jwtTokenProvider;
     private final CustomerUserDetailsService customerUserDetailsService;
+    private final TokenRevocationStore tokenRevocationStore;
+    private final ObjectMapper objectMapper;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -29,7 +33,8 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(
-                        new JwtAuthenticationFilter(jwtTokenProvider, customerUserDetailsService),
+                        new JwtAuthenticationFilter(jwtTokenProvider, customerUserDetailsService,
+                                tokenRevocationStore, objectMapper),
                         UsernamePasswordAuthenticationFilter.class
                 )
                 .build();

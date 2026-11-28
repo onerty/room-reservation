@@ -13,13 +13,10 @@ import com.onerty.yeogi.customer.user.UserRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.Clock;
-import java.time.Duration;
-import java.util.concurrent.TimeUnit;
 
 @Slf4j
 @Service
@@ -27,26 +24,26 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final JwtTokenProvider jwtTokenProvider;
-    private final StringRedisTemplate redisTemplate;
+    private final TokenRevocationStore revocationStore;
     private final PasswordEncoder passwordEncoder;
     private final Clock clock;
 
     @Autowired
     public AuthService(UserRepository userRepository, JwtTokenProvider jwtTokenProvider,
-                       StringRedisTemplate redisTemplate, PasswordEncoder passwordEncoder, ObjectProvider<Clock> clock) {
-        this(userRepository, jwtTokenProvider, redisTemplate, passwordEncoder, clock.getIfAvailable(Clock::systemUTC));
+                       TokenRevocationStore revocationStore, PasswordEncoder passwordEncoder, ObjectProvider<Clock> clock) {
+        this(userRepository, jwtTokenProvider, revocationStore, passwordEncoder, clock.getIfAvailable(Clock::systemUTC));
     }
 
     public AuthService(UserRepository userRepository, JwtTokenProvider jwtTokenProvider,
-                       StringRedisTemplate redisTemplate, PasswordEncoder passwordEncoder) {
-        this(userRepository, jwtTokenProvider, redisTemplate, passwordEncoder, Clock.systemUTC());
+                       TokenRevocationStore revocationStore, PasswordEncoder passwordEncoder) {
+        this(userRepository, jwtTokenProvider, revocationStore, passwordEncoder, Clock.systemUTC());
     }
 
     AuthService(UserRepository userRepository, JwtTokenProvider jwtTokenProvider,
-                StringRedisTemplate redisTemplate, PasswordEncoder passwordEncoder, Clock clock) {
+                TokenRevocationStore revocationStore, PasswordEncoder passwordEncoder, Clock clock) {
         this.userRepository = userRepository;
         this.jwtTokenProvider = jwtTokenProvider;
-        this.redisTemplate = redisTemplate;
+        this.revocationStore = revocationStore;
         this.passwordEncoder = passwordEncoder;
         this.clock = clock;
     }
@@ -71,7 +68,8 @@ public class AuthService {
         VerifiedToken verified = jwtTokenProvider.verifyRefresh(refreshToken)
                 .orElseThrow(() -> new YeogiException(ErrorType.INVALID_REFRESH_TOKEN));
 
-        if (Boolean.TRUE.equals(redisTemplate.hasKey(refreshToken))) {
+        // 로그아웃한 회원의 갱신 토큰은 거부합니다(#18).
+        if (revocationStore.isRefreshRevoked(refreshToken, verified)) {
             throw new YeogiException(ErrorType.LOGGED_OUT_TOKEN);
         }
 
@@ -87,8 +85,10 @@ public class AuthService {
         VerifiedToken verified = jwtTokenProvider.verifyAccess(accessToken)
                 .orElseThrow(() -> new YeogiException(ErrorType.INVALID_ACCESS_TOKEN));
 
-        // 남은 유효 시간만큼 블랙리스트에 둡니다(기존 동작). 검증을 통과했으므로 남은 시간은 양수입니다.
-        long remaining = Duration.between(clock.instant(), verified.expiresAt()).toMillis();
-        redisTemplate.opsForValue().set(accessToken, "BLACKLISTED", Math.max(remaining, 1), TimeUnit.MILLISECONDS);
+        // 이미 로그아웃한 접근 토큰은 인증 필터가 먼저 401로 거부합니다(#18).
+        // 접근 토큰은 남은 유효 시간만큼 블랙리스트에 두고(기존 동작), 그 회원의 갱신 토큰도 무효로 합니다(#18).
+        var now = clock.instant();
+        revocationStore.blacklistAccess(accessToken, verified, now);
+        revocationStore.revokeRefreshTokens(verified.subject(), now);
     }
 }

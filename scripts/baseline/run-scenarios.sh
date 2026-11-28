@@ -99,7 +99,7 @@ rec CU7 customer "필수 약관 미동의 가입 거부" "POST /api/users/signup
 # ───────── customer: 인증 ─────────
 call POST "$CUSTOMER/api/users/v1/auth/token" "{\"email\":\"$EMAIL\",\"password\":\"wrong-pw\"}"; wrong=$HTTP
 call POST "$CUSTOMER/api/users/v1/auth/token" "{\"email\":\"$EMAIL\",\"password\":\"$PW\"}"
-AT=$(j '.data.accessToken'); RT=$(j '.data.refreshToken')
+AT=$(j '.data.accessToken'); RT=$(j '.data.refreshToken'); LOGIN_RESP=$RESP
 rec CA1 customer "로그인(토큰 발급)" "POST /api/users/v1/auth/token" "$(v '[ "${wrong:0:1}" = 4 ] && [ "$HTTP" = 200 ] && [ -n "$AT" ] && [ "$AT" != null ]')" "틀린 비밀번호 4xx, 맞으면 200과 access·refresh 토큰" "틀린 비밀번호 HTTP $wrong, 로그인 HTTP $HTTP, 토큰=$( [ -n "$AT" ] && [ "$AT" != null ] && echo 있음 || echo 없음)"
 pwleak=$(printf '%s' "$RESP" | grep -c "$PW")
 rec CA1b customer "로그인 응답에 비밀번호를 노출하지 않음" "POST /api/users/v1/auth/token" "$(v '[ "$pwleak" = 0 ]')" "응답 본문에 비밀번호 없음" "응답에 비밀번호 포함=$( [ "$pwleak" != 0 ] && echo 예 || echo 아니오)"
@@ -111,6 +111,7 @@ NEWAT=$(j .data.refreshToken)
 rec CA3 customer "토큰 갱신" "PATCH /api/users/v1/auth/token" "$(v '[ "$HTTP" = 200 ] && [ -n "$NEWAT" ] && [ "$NEWAT" != null ]')" "200, 새 access 토큰" "HTTP $HTTP, 새 토큰=$( [ -n "$NEWAT" ] && [ "$NEWAT" != null ] && echo 있음 || echo 없음) (응답 필드 이름은 refreshToken)"
 call DELETE "$CUSTOMER/api/users/v1/auth/token" "" "$AT"; out=$HTTP
 track_key "$AT"; bl=$(redis GET "$AT")
+CUID=$(printf '%s' "$LOGIN_RESP" | jq -r '.data.user.userId' 2>/dev/null); [ -n "$CUID" ] && [ "$CUID" != null ] && track_key "logout:refresh:$CUID"  # #18 회원별 로그아웃 시각
 call GET "$CUSTOMER/api/users/v1/auth/me" "" "$AT"; after=$HTTP
 call PATCH "$CUSTOMER/api/users/v1/auth/token" "{\"refreshToken\":\"$RT\"}"; rafter=$HTTP
 rec CA4 customer "로그아웃(토큰 무효화)" "DELETE /api/users/v1/auth/token" "$(v '[ "$out" = 200 ] && [ "$bl" = BLACKLISTED ] && [ "${after:0:1}" = 4 ] && [ "${rafter:0:1}" = 4 ]')" "200, Redis 블랙리스트 등록, 이후 그 토큰과 refresh 토큰 거부" "HTTP $out, 블랙리스트=$bl, 로그아웃 토큰으로 /me HTTP $after, refresh 갱신 HTTP $rafter"
