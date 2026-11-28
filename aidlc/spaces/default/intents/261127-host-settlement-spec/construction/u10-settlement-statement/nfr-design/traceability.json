@@ -1,0 +1,170 @@
+{
+  "stage": "nfr-design",
+  "unit": "u10-settlement-statement",
+  "upstream_ids": [
+    "NFR1.4",
+    "NFR1.5",
+    "NFR1.6",
+    "NFR1.7",
+    "NFR2.2",
+    "NFR6.26",
+    "NFR6.27",
+    "NFR6.28",
+    "NFR6.29",
+    "NFR6.30",
+    "NFR5.4",
+    "NFR3.10",
+    "NFR3.11",
+    "NFR3.12",
+    "NFR3.13",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR7.39",
+    "NFR7.40",
+    "NFR7.41",
+    "NFR7.42",
+    "NFR7.43",
+    "NFR7.44",
+    "NFR7.45",
+    "NFR8.10",
+    "NFR8.11"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "performance-design 1: 묶음 일괄 읽기·삽입, perf 시험 10만 건"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "performance-design 1: 바뀐 것 없으면 쓰지 않음, version 불변"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "OK",
+      "target": "performance-design 2·5: 반영 기록 없는 환불·거래를 LEFT JOIN 한 번으로 찾음, 정산서별 트랜잭션"
+    },
+    {
+      "id": "NFR1.7",
+      "status": "OK",
+      "target": "performance-design 3: 인덱스·limit 200, N+1 없음"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "performance-design 4: int 전용 calculation.py, 소스 검사"
+    },
+    {
+      "id": "NFR6.26",
+      "status": "OK",
+      "target": "security-design 1: require_admin, 경로 순회 시험"
+    },
+    {
+      "id": "NFR6.27",
+      "status": "OK",
+      "target": "security-design 1: require_host, host_id·DRAFT 조건, 404"
+    },
+    {
+      "id": "NFR6.28",
+      "status": "OK",
+      "target": "security-design 3: 이력 수행자 규칙"
+    },
+    {
+      "id": "NFR6.29",
+      "status": "OK",
+      "target": "security-design 2: 엄격 모델, If-Match 검증"
+    },
+    {
+      "id": "NFR6.30",
+      "status": "OK",
+      "target": "security-design 4: 경고 본문 형식, 로그 값 없음"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "security-design 4: 삭제 경로 소스 검사"
+    },
+    {
+      "id": "NFR3.10",
+      "status": "OK",
+      "target": "scalability-design 1: 전용 연결 작업 잠금, 두 연결 시험"
+    },
+    {
+      "id": "NFR3.11",
+      "status": "OK",
+      "target": "scalability-design 2·4: READ COMMITTED, 첫 SQL 잠금 읽기, 행 잠금 + version"
+    },
+    {
+      "id": "NFR3.12",
+      "status": "OK",
+      "target": "scalability-design 1: 대기 5초, 409 STATEMENT_JOBS_BUSY"
+    },
+    {
+      "id": "NFR3.13",
+      "status": "OK",
+      "target": "scalability-design 3: 유일 제약 최종 방어선"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "reliability-design 2: check_statements"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "reliability-design 2: recompute_confirmed"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "reliability-design 1·4·5: 정산서별 트랜잭션, 반영 기록, 점검 5·6"
+    },
+    {
+      "id": "NFR7.39",
+      "status": "OK",
+      "target": "reliability-design 3: warnings.build, 503"
+    },
+    {
+      "id": "NFR7.40",
+      "status": "OK",
+      "target": "reliability-design 4: 반영 기록 없음 조건"
+    },
+    {
+      "id": "NFR7.41",
+      "status": "OK",
+      "target": "reliability-design 1: 정산서별 실패 격리, RUNNING 재시도"
+    },
+    {
+      "id": "NFR7.42",
+      "status": "OK",
+      "target": "observability-design: statement.generation"
+    },
+    {
+      "id": "NFR7.43",
+      "status": "OK",
+      "target": "observability-design: statement.reflection"
+    },
+    {
+      "id": "NFR7.44",
+      "status": "OK",
+      "target": "observability-design: statement.overdue, statement.failed"
+    },
+    {
+      "id": "NFR7.45",
+      "status": "OK",
+      "target": "observability-design: 관리자 상세"
+    },
+    {
+      "id": "NFR8.10",
+      "status": "OK",
+      "target": "observability-design: 기준선 키트"
+    },
+    {
+      "id": "NFR8.11",
+      "status": "OK",
+      "target": "observability-design: 커버리지 80%"
+    }
+  ]
+}
