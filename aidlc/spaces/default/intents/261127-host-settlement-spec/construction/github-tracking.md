@@ -102,6 +102,8 @@ bolt-plan이 Bolt에만 배정하고 단위를 정하지 않았던 5건(U9 끝�
 | [#48](https://github.com/onerty/room-reservation/issues/48) | 인증번호 확인·발송 요청 값 누락 500 (2026-11-29 추가) | - | 없음 | 아무 때나 | [PR #53](https://github.com/onerty/room-reservation/pull/53) 머지됨 |
 | [#49](https://github.com/onerty/room-reservation/issues/49) | 요청 형식 오류(타입 불일치·깨진 JSON 등) 500 → 400 (2026-11-29 추가) | - | 없음(공통 처리기) | 아무 때나 | [PR #54](https://github.com/onerty/room-reservation/pull/54) 머지됨 |
 | [#50](https://github.com/onerty/room-reservation/issues/50) | 숙소 검색 page·scroll 조건 누락 NPE (2026-11-29 추가) | - | 없음 | 아무 때나 | [PR #55](https://github.com/onerty/room-reservation/pull/55) 머지됨 |
+| [#57](https://github.com/onerty/room-reservation/issues/57) | 405·415·없는 경로가 500 (2026-11-29 추가) | - | 없음(공통 처리기) | 아무 때나 | 구현 중 (`bugfix-57/method-media-notfound`) |
+| [#58](https://github.com/onerty/room-reservation/issues/58) | verify-settlement.sh가 common 테스트 결과를 덮어씀 (2026-11-29 추가) | - | U9(verify 스크립트) | 아무 때나 | 이슈 생성 |
 | [#51](https://github.com/onerty/room-reservation/issues/51) | verify.sh가 Redis DB를 지정하지 않음 (2026-11-29 추가) | - | U4(verify.sh) | U4 후 | 이슈 생성 |
 - 2026-11-28: 기준선 커밋 2개 push. 범위 밖 bugfix 이슈 #13~#21 등록, 병합 순서와 PR 검증 규칙을 #12와 project.md에 기록. 시각 기준 결정(ADR-015)을 설계 문서와 #3·#6에 반영.
 - 2026-11-28: `0321fdd` push. 시각 기준(ADR-015) 섹션을 단위 이슈 #1·#2·#5·#7·#8·#9·#10·#11에 추가(#3·#6은 앞서 반영). U3(#4)는 영향 없음(JWT 만료는 epoch 기준).
