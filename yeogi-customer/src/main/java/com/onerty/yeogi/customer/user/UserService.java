@@ -18,6 +18,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.security.SecureRandom;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +32,8 @@ import java.util.stream.Collectors;
 public class UserService {
 
     static final String CERTIFICATION_SENT_MESSAGE = "인증번호가 발송되었습니다";
+
+    private static final SecureRandom CERTIFICATION_RANDOM = new SecureRandom();
 
     private final UserRepository userRepository;
     private final AgreementRepository agreementRepository;
@@ -164,7 +167,8 @@ public class UserService {
     }
 
     public String sendCertification(String phoneNumber) {
-        String code = String.valueOf((int) (Math.random() * 9000) + 1000);
+        // 추측하기 어려운 난수로 4자리 인증번호를 만듭니다(#47).
+        String code = CertificationCode.generate(CERTIFICATION_RANDOM);
         redisTemplate.opsForValue().set(phoneNumber, code, 5, TimeUnit.MINUTES);
         certificationCodeLogger.log(phoneNumber, code);
         return CERTIFICATION_SENT_MESSAGE;
