@@ -24,4 +24,14 @@ class ErrorTypeTest {
         assertThat(type.getCode()).isEqualTo("c0001");
         assertThat(java.util.Arrays.stream(ErrorType.values()).filter(t -> t.getCode().equals("c0001"))).hasSize(1);
     }
+
+    @Test
+    void clientRequestErrorTypesUseTheirHttpStatusAndUniqueCodes() {
+        assertThat(ErrorType.METHOD_NOT_ALLOWED.getHttpStatus()).isEqualTo(HttpStatus.METHOD_NOT_ALLOWED);
+        assertThat(ErrorType.UNSUPPORTED_MEDIA_TYPE.getHttpStatus()).isEqualTo(HttpStatus.UNSUPPORTED_MEDIA_TYPE);
+        assertThat(ErrorType.RESOURCE_NOT_FOUND.getHttpStatus()).isEqualTo(HttpStatus.NOT_FOUND);
+        for (String code : java.util.List.of("c0001", "c0002", "c0003", "c0004")) {
+            assertThat(java.util.Arrays.stream(ErrorType.values()).filter(t -> t.getCode().equals(code))).hasSize(1);
+        }
+    }
 }
