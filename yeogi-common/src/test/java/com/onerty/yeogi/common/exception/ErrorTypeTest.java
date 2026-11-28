@@ -43,4 +43,13 @@ class ErrorTypeTest {
         assertThat(type.getCode()).isEqualTo("r0007");
         assertThat(java.util.Arrays.stream(ErrorType.values()).filter(t -> t.getCode().equals("r0007"))).hasSize(1);
     }
+
+    @Test
+    void reservationInvalidConditionIsBadRequestWithUniqueCode() {
+        ErrorType type = ErrorType.RESERVATION_INVALID_CONDITION;
+
+        assertThat(type.getHttpStatus()).isEqualTo(HttpStatus.BAD_REQUEST);
+        assertThat(type.getCode()).isEqualTo("r0008");
+        assertThat(java.util.Arrays.stream(ErrorType.values()).filter(t -> t.getCode().equals("r0008"))).hasSize(1);
+    }
 }
