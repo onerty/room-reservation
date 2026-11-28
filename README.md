@@ -7,14 +7,14 @@
 - 상세 환경, 재현 절차, 기대·실제 결과: [`verification/baseline-existing-features.md`](aidlc/spaces/default/intents/261127-host-settlement-spec/verification/baseline-existing-features.md)
 - 재검증 스크립트와 테스트 데이터: [`scripts/baseline/`](scripts/baseline/README.md)
 
-**집계: 검증 대상 23개 — PASS 15 · FAIL 6 · BLOCKED 1 · NOT TESTED 1**
+**집계: 검증 대상 23개 — PASS 16 · FAIL 5 · BLOCKED 1 · NOT TESTED 1**
 
 | 모듈 | 대상 | PASS | FAIL | BLOCKED | NOT TESTED |
 |---|---|---|---|---|---|
 | yeogi-admin | 2 | 2 | 0 | 0 | 0 |
 | yeogi-customer | 17 | 11 | 5 | 1 | 0 |
 | yeogi-host | 1 | 1 | 0 | 0 | 0 |
-| yeogi-batch | 3 | 1 | 1 | 0 | 1 |
+| yeogi-batch | 3 | 2 | 0 | 0 | 1 |
 
 관련 이슈는 [onerty/room-reservation](https://github.com/onerty/room-reservation/issues) 기준입니다. "범위 밖"은 정산 기능 구현 범위에 포함되지 않아 별도 bugfix가 필요한 항목입니다.
 
@@ -58,5 +58,5 @@
 | 기능 | Job | 결과 | 오류 원인 또는 미검증 사유 | 관련 이슈 |
 |---|---|---|---|---|
 | 미결제 예약 만료 | `ReservationExpireJob` | PASS | 앱 기동 시 1회 실행 기준. 주기 실행이 없는 문제는 별도 구현 예정 | [#9](https://github.com/onerty/room-reservation/issues/9) (U6) |
-| 날짜별 객실 생성 | `RoomGenerationJob2` | FAIL | `IllegalStateException: stream has already been operated upon or closed`로 실패 | 범위 밖 |
+| 날짜별 객실 생성 | `RoomGenerationJob2` | PASS | 기준선에서는 `IllegalStateException: stream has already been operated upon or closed`로 실패했음. #21에서 Reader를 고치고 대상 월을 KST 기준으로 계산, 이미 있는 날짜의 객실은 다시 만들지 않음(BA2). 앱 기동 시 1회 실행 기준이며 주기 실행은 U6 | [#21](https://github.com/onerty/room-reservation/issues/21) |
 | 객실 조회 테스트 실행기 | `RoomQueryTestRunner` | NOT TESTED | `@Component`가 주석 처리된 비활성 코드. 코드 변경 없이 실행 불가 | - |

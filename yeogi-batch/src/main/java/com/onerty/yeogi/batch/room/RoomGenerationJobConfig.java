@@ -1,13 +1,12 @@
 package com.onerty.yeogi.batch.room;
 
 import com.onerty.yeogi.batch.room.repository.*;
-import com.onerty.yeogi.batch.room.repository.projections.RoomTypeIdAccommodationIdProjection;
 import com.onerty.yeogi.common.room.*;
-import com.onerty.yeogi.common.room.enums.RoomStatus;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.Step;
+import org.springframework.batch.core.configuration.annotation.StepScope;
 import org.springframework.batch.core.job.builder.JobBuilder;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.step.builder.StepBuilder;
@@ -17,14 +16,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.transaction.PlatformTransactionManager;
 
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @Configuration
 @RequiredArgsConstructor
@@ -38,81 +35,21 @@ public class RoomGenerationJobConfig {
     private final RoomRepository roomRepository;
     private final RoomTypeStockRepository stockRepository;
     private final RoomTypeRepository roomTypeRepository;
-    private final ActualRoomRepository actualRoomRepository;
+    private final RoomGenerationQueries roomGenerationQueries;
+    private final Clock clock;
+
+    /** 업무 날짜 기준 시간대(ADR-015). */
+    static final ZoneId BUSINESS_ZONE = ZoneId.of("Asia/Seoul");
+
+    /** 생성 대상 월: KST 기준 다음 달. */
+    YearMonth targetMonth() {
+        return YearMonth.now(clock.withZone(BUSINESS_ZONE)).plusMonths(1);
+    }
 
     @Bean
+    @StepScope
     public ItemReader<Room> roomInsertReader() {
-        return new ItemReader<>() {
-            private Stream<RoomTypeIdAccommodationIdProjection> roomTypeStream;
-            private final List<Room> buffer = new ArrayList<>();
-            private Map<Long, Long> roomCountMap;
-            private boolean initialized = false;
-
-            @Override
-            public Room read() {
-                if (!initialized) {
-                    init();
-                }
-
-                if (!buffer.isEmpty()) {
-                    return buffer.remove(0);
-                }
-
-                return readNext();
-            }
-
-            private void init() {
-                roomTypeStream = roomTypeRepository.streamAllIdAndAccommodationId();
-
-                List<Long> accommodationIds = roomTypeStream
-                        .map(RoomTypeIdAccommodationIdProjection::getAccommodationId)
-                        .distinct()
-                        .toList();
-
-                List<RoomTypeCountProjection> roomCounts = actualRoomRepository.countRoomsGroupedByRoomType(accommodationIds);
-                roomCountMap = roomCounts.stream()
-                        .collect(Collectors.toMap(RoomTypeCountProjection::getRoomTypeId, RoomTypeCountProjection::getCount));
-
-                roomTypeStream.close();
-                roomTypeStream = roomTypeRepository.streamAllIdAndAccommodationId();
-
-                initialized = true;
-            }
-
-            private Room readNext() {
-                if (roomTypeStream == null) {
-                    return null;
-                }
-
-                RoomTypeIdAccommodationIdProjection next = roomTypeStream.findFirst().orElse(null);
-
-                if (next == null) {
-                    roomTypeStream.close();
-                    roomTypeStream = null;
-                    return null;
-                }
-
-                Long roomTypeId = next.getId();
-                Long count = roomCountMap.getOrDefault(roomTypeId, 0L);
-
-                YearMonth nextMonth = YearMonth.now().plusMonths(1);
-                LocalDate start = nextMonth.atDay(1);
-                LocalDate end = nextMonth.atEndOfMonth();
-
-                for (LocalDate date = start; !date.isAfter(end); date = date.plusDays(1)) {
-                    for (int i = 0; i < count; i++) {
-                        buffer.add(Room.builder()
-                                .id(UUID.randomUUID().toString())
-                                .roomType(RoomType.builder().id(roomTypeId).build())
-                                .date(date)
-                                .status(RoomStatus.AVAILABLE)
-                                .build());
-                    }
-                }
-
-                return buffer.isEmpty() ? null : buffer.remove(0);
-            }
-        };
+        return new RoomInsertReader(roomGenerationQueries, targetMonth());
     }
 
     @Bean
@@ -130,7 +67,9 @@ public class RoomGenerationJobConfig {
     }
 
     @Bean
+    @StepScope
     public ItemReader<RoomTypeStock> stockUpdateReader() {
+        YearMonth nextMonth = targetMonth();
         return new ItemReader<>() {
             private final List<RoomTypeStock> stocks = new ArrayList<>();
             private boolean initialized = false;
@@ -139,7 +78,6 @@ public class RoomGenerationJobConfig {
             public RoomTypeStock read() {
                 if (!initialized) {
                     List<RoomType> roomTypes = roomTypeRepository.findAll();
-                    YearMonth nextMonth = YearMonth.now().plusMonths(1);
                     LocalDate start = nextMonth.atDay(1);
                     LocalDate end = nextMonth.atEndOfMonth();
 
