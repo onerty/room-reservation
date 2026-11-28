@@ -1,6 +1,5 @@
 package com.onerty.yeogi.batch.room;
 
-import com.onerty.yeogi.batch.reservation.ReservationExpireJobRunner;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,7 +39,6 @@ class RoomGenerationJobTest {
     private static final AtomicLong RUN = new AtomicLong();
 
     @MockitoBean private RoomGenerationJobRunner roomGenerationJobRunner;
-    @MockitoBean private ReservationExpireJobRunner reservationExpireJobRunner;
 
     @Autowired private JobLauncher jobLauncher;
     @Autowired private Job roomGenerationJob;

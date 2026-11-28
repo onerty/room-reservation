@@ -1,0 +1,94 @@
+{
+  "stage": "code-generation",
+  "unit": "u6-reservation-expiry",
+  "version": 1,
+  "writes": [
+    {
+      "path": "scripts/e2e/run-e2e.sh"
+    },
+    {
+      "path": "settlement-service/tests/e2e/test_skeleton.py"
+    },
+    {
+      "path": "yeogi-batch/build.gradle"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ExpiryTargetQuery.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationExpireJobConfig.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationExpireJobRunner.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationExpireScheduler.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationExpireTasklet.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationExpiryProperties.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationRepository.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ExpiryFixture.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireCharacterizationTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireSchedulerRetryTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireSchedulerTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryConcurrencyTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFailureInjectionTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryKeysetTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryPerformanceTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/room/RoomGenerationJobTest.java"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/ExpiryOutcome.java"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/LockWaitScope.java"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/ReservationExpiredPayload.java"
+    },
+    {
+      "path": "yeogi-common/src/main/java/com/onerty/yeogi/common/reservation/ReservationExpiry.java"
+    },
+    {
+      "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/LockWaitScopeTest.java"
+    },
+    {
+      "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationExpiredPayloadTest.java"
+    },
+    {
+      "path": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationExpiryIntegrationTest.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "path": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/SettlementE2eProducerTest.java"
+    }
+  ]
+}

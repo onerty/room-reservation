@@ -1,0 +1,134 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u6-reservation-expiry",
+  "upstream_ids": [
+    "NFR8.17",
+    "NFR8.18",
+    "NFR7.60",
+    "NFR7.61",
+    "NFR7.62",
+    "NFR5.6",
+    "NFR3.19",
+    "NFR3.20",
+    "NFR3.21",
+    "NFR3.22",
+    "NFR7.63",
+    "NFR7.64",
+    "NFR7.65",
+    "NFR7.67",
+    "NFR7.68",
+    "NFR7.66",
+    "NFR8.20",
+    "NFR7.70",
+    "NFR7.69",
+    "NFR7.71",
+    "NFR8.21"
+  ],
+  "coverage": [
+    {
+      "id": "NFR8.17",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiryPerformanceTest, infrastructure-specification 2절 max-per-run"
+    },
+    {
+      "id": "NFR8.18",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiryConcurrencyTest"
+    },
+    {
+      "id": "NFR7.60",
+      "status": "OK",
+      "target": "infrastructure-specification 2절(비밀값 없음)"
+    },
+    {
+      "id": "NFR7.61",
+      "status": "OK",
+      "target": "monitoring-design 로그 내용 제한"
+    },
+    {
+      "id": "NFR7.62",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiredPayloadTest"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "infrastructure-specification 1절(스키마 변경 없음)"
+    },
+    {
+      "id": "NFR3.19",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiryConcurrencyTest"
+    },
+    {
+      "id": "NFR3.20",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiryConcurrencyTest"
+    },
+    {
+      "id": "NFR3.21",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiryKeysetTest, infrastructure-specification 2절 page-size"
+    },
+    {
+      "id": "NFR3.22",
+      "status": "OK",
+      "target": "infrastructure-specification 2절(배치 앱 하나)"
+    },
+    {
+      "id": "NFR7.63",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiryFailureInjectionTest"
+    },
+    {
+      "id": "NFR7.64",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiryFailureInjectionTest"
+    },
+    {
+      "id": "NFR7.65",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiryFlowTest"
+    },
+    {
+      "id": "NFR7.67",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiryFlowTest, PaymentFlowTest"
+    },
+    {
+      "id": "NFR7.68",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 ReservationExpiryFlowTest"
+    },
+    {
+      "id": "NFR7.66",
+      "status": "OK",
+      "target": "infrastructure-specification 3절, cicd-pipeline 1절 끝단 간"
+    },
+    {
+      "id": "NFR8.20",
+      "status": "OK",
+      "target": "cicd-pipeline 2절 순서 5"
+    },
+    {
+      "id": "NFR7.70",
+      "status": "OK",
+      "target": "monitoring-design Metrics"
+    },
+    {
+      "id": "NFR7.69",
+      "status": "OK",
+      "target": "monitoring-design Metrics"
+    },
+    {
+      "id": "NFR7.71",
+      "status": "OK",
+      "target": "monitoring-design Metrics(BATCH_STEP_EXECUTION)"
+    },
+    {
+      "id": "NFR8.21",
+      "status": "OK",
+      "target": "infrastructure-specification 2절, cicd-pipeline 1절 ReservationExpireSchedulerTest"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "stage": "nfr-design",
+  "unit": "u6-reservation-expiry",
+  "upstream_ids": [
+    "NFR8.17",
+    "NFR8.18",
+    "NFR8.13",
+    "NFR3.21",
+    "NFR7.60",
+    "NFR7.61",
+    "NFR7.50",
+    "NFR7.62",
+    "NFR3.19",
+    "NFR3.20",
+    "NFR3.22",
+    "NFR7.63",
+    "NFR7.64",
+    "NFR7.65",
+    "NFR7.66",
+    "NFR7.67",
+    "NFR7.68",
+    "NFR8.19",
+    "NFR8.20",
+    "NFR8.21",
+    "NFR7.69",
+    "NFR7.70",
+    "NFR7.71",
+    "NFR5.6"
+  ],
+  "coverage": [
+    {
+      "id": "NFR8.17",
+      "status": "OK",
+      "target": "performance-design 1·3절"
+    },
+    {
+      "id": "NFR8.18",
+      "status": "OK",
+      "target": "performance-design 2절, logical-components LockWaitScope"
+    },
+    {
+      "id": "NFR8.13",
+      "status": "N/A",
+      "target": "U5 요구사항. U6 문서 근거 칸에 참조로만 있음"
+    },
+    {
+      "id": "NFR3.21",
+      "status": "OK",
+      "target": "scalability-design 3절"
+    },
+    {
+      "id": "NFR7.60",
+      "status": "OK",
+      "target": "security-design 1절"
+    },
+    {
+      "id": "NFR7.61",
+      "status": "OK",
+      "target": "security-design 2절"
+    },
+    {
+      "id": "NFR7.50",
+      "status": "N/A",
+      "target": "U5 요구사항. U6 문서 근거 칸에 참조로만 있음"
+    },
+    {
+      "id": "NFR7.62",
+      "status": "OK",
+      "target": "security-design 3절"
+    },
+    {
+      "id": "NFR3.19",
+      "status": "OK",
+      "target": "scalability-design 1절"
+    },
+    {
+      "id": "NFR3.20",
+      "status": "OK",
+      "target": "scalability-design 2절"
+    },
+    {
+      "id": "NFR3.22",
+      "status": "OK",
+      "target": "scalability-design 4절"
+    },
+    {
+      "id": "NFR7.63",
+      "status": "OK",
+      "target": "reliability-design 1절"
+    },
+    {
+      "id": "NFR7.64",
+      "status": "OK",
+      "target": "reliability-design 1절"
+    },
+    {
+      "id": "NFR7.65",
+      "status": "OK",
+      "target": "reliability-design 2절"
+    },
+    {
+      "id": "NFR7.66",
+      "status": "OK",
+      "target": "reliability-design 4절"
+    },
+    {
+      "id": "NFR7.67",
+      "status": "OK",
+      "target": "reliability-design 3절"
+    },
+    {
+      "id": "NFR7.68",
+      "status": "OK",
+      "target": "reliability-design 3절"
+    },
+    {
+      "id": "NFR8.19",
+      "status": "OK",
+      "target": "logical-components(특성 시험은 code-generation Step 1)"
+    },
+    {
+      "id": "NFR8.20",
+      "status": "OK",
+      "target": "reliability-design 5절"
+    },
+    {
+      "id": "NFR8.21",
+      "status": "OK",
+      "target": "logical-components ReservationExpireScheduler, observability-design launch_failed"
+    },
+    {
+      "id": "NFR7.69",
+      "status": "OK",
+      "target": "observability-design 표 1행"
+    },
+    {
+      "id": "NFR7.70",
+      "status": "OK",
+      "target": "observability-design 표 2~4행"
+    },
+    {
+      "id": "NFR7.71",
+      "status": "OK",
+      "target": "observability-design 실행 기록"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "security-design 4절"
+    }
+  ]
+}

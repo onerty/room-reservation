@@ -1,0 +1,224 @@
+{
+  "stage": "code-generation",
+  "unit": "u6-reservation-expiry",
+  "upstream_ids": [
+    "FR3.1",
+    "FR4.1",
+    "FR9.1",
+    "FR9.2",
+    "FR9.3",
+    "NFR8.17",
+    "NFR8.18",
+    "NFR8.13",
+    "NFR3.21",
+    "NFR7.60",
+    "NFR7.61",
+    "NFR7.50",
+    "NFR7.62",
+    "NFR3.19",
+    "NFR3.20",
+    "NFR3.22",
+    "NFR7.63",
+    "NFR7.64",
+    "NFR7.65",
+    "NFR7.66",
+    "NFR7.67",
+    "NFR7.68",
+    "NFR8.19",
+    "NFR8.20",
+    "NFR8.21",
+    "BR1.1",
+    "BR1.2",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR3.1",
+    "BR3.2",
+    "BR4.1"
+  ],
+  "coverage": [
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "FR9.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireSchedulerTest.java"
+    },
+    {
+      "id": "FR9.2",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireCharacterizationTest.java"
+    },
+    {
+      "id": "FR9.3",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFailureInjectionTest.java"
+    },
+    {
+      "id": "NFR8.17",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryPerformanceTest.java"
+    },
+    {
+      "id": "NFR8.18",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryConcurrencyTest.java"
+    },
+    {
+      "id": "NFR8.13",
+      "status": "N/A",
+      "target": "U5 요구사항. U6 문서 근거 칸에 참조로만 있음"
+    },
+    {
+      "id": "NFR3.21",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryKeysetTest.java"
+    },
+    {
+      "id": "NFR7.60",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationExpiryProperties.java"
+    },
+    {
+      "id": "NFR7.61",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "NFR7.50",
+      "status": "N/A",
+      "target": "U5 요구사항. U6 문서 근거 칸에 참조로만 있음"
+    },
+    {
+      "id": "NFR7.62",
+      "status": "OK",
+      "target": "yeogi-common/src/test/java/com/onerty/yeogi/common/reservation/ReservationExpiredPayloadTest.java"
+    },
+    {
+      "id": "NFR3.19",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryConcurrencyTest.java"
+    },
+    {
+      "id": "NFR3.20",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryConcurrencyTest.java"
+    },
+    {
+      "id": "NFR3.22",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireSchedulerTest.java"
+    },
+    {
+      "id": "NFR7.63",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFailureInjectionTest.java"
+    },
+    {
+      "id": "NFR7.64",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFailureInjectionTest.java"
+    },
+    {
+      "id": "NFR7.65",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "NFR7.66",
+      "status": "OK",
+      "target": "settlement-service/tests/e2e/test_skeleton.py"
+    },
+    {
+      "id": "NFR7.67",
+      "status": "OK",
+      "target": "yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java"
+    },
+    {
+      "id": "NFR7.68",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "NFR8.19",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireCharacterizationTest.java"
+    },
+    {
+      "id": "NFR8.20",
+      "status": "OK",
+      "target": "scripts/baseline/run-batch.sh"
+    },
+    {
+      "id": "NFR8.21",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireSchedulerTest.java"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireSchedulerTest.java"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryKeysetTest.java"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFailureInjectionTest.java"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryConcurrencyTest.java"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpiryFlowTest.java"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireCharacterizationTest.java"
+    }
+  ]
+}

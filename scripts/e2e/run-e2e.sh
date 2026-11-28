@@ -177,7 +177,7 @@ PY
 junit_status=0
 check_junit "yeogi-customer/build/test-results/test/TEST-com.onerty.yeogi.customer.reservation.SettlementE2eProducerTest.xml" \
   "Spring 생산자" 1 || junit_status=1
-check_junit "$work/pytest-e2e.xml" "Python 끝단 간" 8 || junit_status=1  # U9 6건 + U5 2건
+check_junit "$work/pytest-e2e.xml" "Python 끝단 간" 9 || junit_status=1  # U9 6건 + U5 2건 + U6 1건
 
 if (( pytest_status != 0 || producer_status != 0 || junit_status != 0 )); then
   echo "끝단 간 검증 실패" >&2
