@@ -2,9 +2,9 @@ name: CI for Multi-module Spring Boot Project
 
 on:
   push:
-    branches: [ "main", "dev" ]
+    branches: [ "main", "dev", "feature-try-ai-dlc" ]
   pull_request:
-    branches: [ "main", "dev" ]
+    branches: [ "main", "dev", "feature-try-ai-dlc" ]
 
 jobs:
   build:
@@ -12,21 +12,28 @@ jobs:
 
     services:
       db:
-        image: mysql:8.0
+        image: mysql:8.4
         ports:
           - 3306:3306
         env:
-          MYSQL_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+          MYSQL_ROOT_HOST: "%"
           MYSQL_DATABASE: yeogi
         options: >-
           --health-cmd="mysqladmin ping --silent"
           --health-interval=10s
           --health-timeout=5s
           --health-retries=5
+      redis:
+        image: redis:7.4
+        ports:
+          - 6379:6379
 
     steps:
     - name: Checkout repository
       uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
 
     - name: Set up JDK 17
       uses: actions/setup-java@v3
@@ -37,12 +44,6 @@ jobs:
     - name: Grant permission to gradlew
       run: chmod +x ./gradlew
 
-    - name: Set environment variables
-      run: |
-        echo "DB_URL=${{ secrets.DB_URL }}" >> $GITHUB_ENV
-        echo "DB_USERNAME=${{ secrets.DB_USERNAME }}" >> $GITHUB_ENV
-        echo "DB_PASSWORD=${{ secrets.DB_PASSWORD }}" >> $GITHUB_ENV
-
     - name: Build Application Modules (excluding common)
       run: |
         ./gradlew :yeogi-customer:build -x test
@@ -51,7 +52,9 @@ jobs:
         ./gradlew :yeogi-batch:build -x test
 
     - name: Run Tests
-      run: ./gradlew test
-
-    - name: Docker Compose Build (optional)
-      run: docker-compose -f docker-compose.yml build
+      env:
+        DB_URL: jdbc:mysql://127.0.0.1:3306/yeogi
+        DB_USERNAME: root
+        DB_PASSWORD: ""
+        MYSQL_CONTAINER: ${{ job.services.db.id }}
+      run: ./scripts/verify.sh

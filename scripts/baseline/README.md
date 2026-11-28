@@ -14,7 +14,7 @@
 
 ```bash
 bash scripts/baseline/reset.sh          # 격리 스키마 yeogi_baseline 초기화, 이전 테스트 Redis 키 삭제
-bash scripts/baseline/start-apps.sh     # boot jar 빌드 후 admin(8082)·customer(8083)·host(8084) 기동
+bash scripts/baseline/start-apps.sh     # boot jar 빌드, Flyway 적용, admin(8082)·customer(8083)·host(8084) 기동
 bash scripts/baseline/run-scenarios.sh  # seed.sql 적용 후 API 시나리오 실행
 bash scripts/baseline/run-batch.sh      # batch 앱을 한 번 띄워 두 Job 검증
 bash scripts/baseline/stop-apps.sh      # 앱 종료
@@ -24,10 +24,10 @@ bash scripts/baseline/stop-apps.sh      # 앱 종료
 
 ## 격리와 부작용
 
-- **DB**: 개발 스키마(`yeogi-v2`) 대신 `yeogi_baseline` 스키마를 씁니다. 테이블은 각 앱의 자동 스키마 갱신으로 만들어집니다. `BASELINE_DB` 환경 변수로 이름을 바꿀 수 있고, 개발 스키마 이름이면 실행을 멈춥니다.
+- **DB**: 개발 스키마(`yeogi-v2`) 대신 `yeogi_baseline` 스키마를 씁니다. Flyway가 테이블을 만들고 각 앱은 기동 시 스키마를 검증합니다. `BASELINE_DB` 환경 변수로 이름을 바꿀 수 있고, 개발 스키마 이름이면 실행을 멈춥니다.
 - **Redis**: 앱은 `.env`의 `REDIS_HOST/REDIS_PORT`를 쓰지 않고 `localhost:6379` DB 0을 씁니다. 코드를 고치지 않고는 격리할 수 없습니다. 그래서 키트는 테스트용 키(전화번호 `01099990001`, 테스트 중 로그아웃한 토큰)만 만들고, `build/baseline/redis-keys`에 기록한 키만 `reset.sh`에서 지웁니다. 예약 잠금 키(`lock:room:*`)는 요청 중에만 생깁니다.
 - **외부 연동**: SMS 발송과 결제 대행사(PG) 연동 코드가 없습니다. 인증번호는 Redis에만 저장되고, 결제는 금액 비교만 합니다. 외부로 나가는 호출은 없습니다.
-- **batch**: `P6SPY_DB_URL`과 `SPRING_BATCH_JDBC_INITIALIZE_SCHEMA=always`는 실행할 때만 환경 변수로 넘깁니다. 설정 파일은 바꾸지 않습니다.
+- **batch**: 격리 스키마를 가리키는 `P6SPY_DB_URL`을 넘깁니다. Spring Batch 메타 테이블은 Flyway V2에서 만듭니다.
 
 ## 테스트 데이터
 

@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: yeogi-migration
+  main:
+    web-application-type: none
+  docker:
+    compose:
+      enabled: false
+  datasource:
+    url: ${DB_URL}
+    username: ${MIGRATION_DB_USERNAME:${DB_USERNAME}}
+    password: ${MIGRATION_DB_PASSWORD:${DB_PASSWORD}}
+    hikari:
+      data-source-properties:
+        connectionTimeZone: UTC
+        forceConnectionTimeZoneToSession: true
+  data:
+    jpa:
+      repositories:
+        enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: none
+  flyway:
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+    validate-on-migrate: true
+    clean-disabled: true
+    out-of-order: false

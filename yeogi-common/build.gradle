@@ -7,6 +7,24 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-aop'
 }
 
+tasks.named('test') {
+    systemProperty 'user.timezone', 'UTC'
+}
+
+tasks.register('testKst', Test) {
+    description = 'Verifies UTC persistence when the JVM uses Asia/Seoul.'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    filter { includeTestsMatching 'com.onerty.yeogi.common.UtcStorageTest' }
+    systemProperty 'user.timezone', 'Asia/Seoul'
+    mustRunAfter tasks.named('test')
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('testKst')
+}
+
 clean {
     delete file('src/main/generated')
 }
