@@ -6,4 +6,4 @@
 |---|---|---|---|
 | NFR7.60 | 만료 배치는 기존 배치 DB 계정·연결 설정을 그대로 씁니다. 새 권한·계정·비밀값을 더하지 않고, 코드·설정에 비밀값을 넣지 않습니다 | 코드 리뷰, 설정 파일 diff | 구현 단계 Security 규칙, project.md |
 | NFR7.61 | 만료 로그에는 예약 ID, 결제 ID(이전 PENDING일 때), 결과 분류, 건수만 남기고 회원·금액·개인정보는 남기지 않습니다 | 로그 캡처 테스트 | 구현 단계 Security 규칙, U5 NFR7.50 |
-| NFR7.62 | `ReservationExpired` 본문에는 계약 C2 두 필드(reservationId, cancelType)만 넣습니다 | 단위 테스트: 직렬화한 본문의 필드 목록이 계약과 같음 | C2, U2 본문 규칙 |
+| NFR7.62 | `ReservationExpired` 본문에는 계약 C2 두 필드(reservationId, cancelType)만 넣습니다 | yeogi-common 단위 테스트: 직렬화한 본문의 필드 목록이 계약과 같음 | C2, U2 본문 규칙 |
