@@ -466,3 +466,49 @@ API 계층은 FastAPI로, 데이터 접근은 SQLAlchemy로 구현합니다. 요
 - **PayoutRecord가 별도 트랜잭션으로 기록 후 정산서 상태 변경**: 둘 중 하나만 반영되는 중간 상태가 생기므로 거절했습니다.
 - **지급·회수 처리 중 상태 도입**: 사람이 별도 상태 없이 잠금으로 막는 방식을 선택했으므로(Q16) 거절했습니다.
 - **다음 정산서가 생길 때까지 무기한 보류**: 운영 종료·탈퇴 시 조정이 사라질 수 있고, 사람이 다음 달 조정 정산서 생성을 선택했으므로(Q13) 거절했습니다.
+
+---
+
+## ADR-015: 시각 저장은 UTC, 업무 날짜·기간 판단은 KST
+
+### Status: Accepted (2026-11-28, 사람 결정. Delivery Planning 승인 후 추가)
+
+### Context
+- 기준선 검증에서 앱과 DB가 서로 다른 시각 기준을 쓰는 것을 확인했습니다(verification/baseline-existing-features.md). 앱은 JVM 기본 시간대(로컬 KST, GitHub Actions는 UTC)로 `LocalDateTime.now()`를 만들고, MySQL 서버 시각은 UTC입니다.
+- 기존 코드의 시각 관련 사실은 다음과 같습니다.
+  - 타입: `LocalDateTime`(`BaseEntity.createdAt/updatedAt` 감사 필드, `Payment.paidAt`, `PaymentCancel.canceledAt`), `LocalDate`(`Reservation.checkIn/checkOut`, `Room.date`, `RoomTypeStock` 날짜)
+  - DB 컬럼: `DATETIME(6)`(시간대 정보 없음), `DATE`
+  - JDBC·Hibernate: `DB_URL`에 시간대 파라미터 없음, `hibernate.jdbc.time_zone` 미설정, JVM 시간대 미지정. 따라서 저장값은 "실행한 JVM의 벽시계 시각"이고, 환경마다 의미가 다릅니다.
+  - 현재 시각 호출: `PaymentService`(`paidAt`), `ReservationExpireJobConfig`(만료 기준), `RoomService`(host, 오늘 날짜), `RoomGenerationJobConfig`(다음 달)
+  - 기존 데이터: 개발 DB(`yeogi-v2`)의 예약·결제·회원 행은 0건이고 운영 환경은 없습니다.
+- 승인된 계약(C1·C3, 4절)은 "시각은 모두 KST"로 정했습니다. 정산은 사건 순서, 빈틈 대기 시간, 정산 월 경계가 시각에 의존하므로 기준이 하나여야 합니다.
+
+### Decision
+- 비즈니스 시간대는 Asia/Seoul(KST)로 통일합니다.
+- 실제 사건 발생 시각은 UTC로 저장하고, DB 세션 시간대도 UTC로 통일합니다(Spring: JDBC `connectionTimeZone=UTC`와 `hibernate.jdbc.time_zone=UTC`, Python: SQLAlchemy 연결의 세션 시간대 UTC). 새 코드의 사건 시각 타입은 순간값(Java `Instant`, Python 시간대 정보가 있는 `datetime`)을 씁니다.
+- 숙박일, 정산 기준일, 정산 대상 기간은 KST로 판단합니다.
+- 정산 대상 조회는 애플리케이션에서 KST 기간을 계산하고 UTC로 바꿔 쿼리 파라미터로 넘깁니다. 기간은 [시작 포함, 종료 미포함)입니다.
+- 배치 스케줄에는 시간대를 명시합니다(예: Spring `@Scheduled(cron = ..., zone = "Asia/Seoul")`).
+- 현재 시각에 의존하는 로직은 `Clock`을 주입받아 테스트에서 시각을 고정할 수 있게 합니다. JVM 기본 시간대에 기대지 않습니다.
+- KST 자정, 월말·월초, 정산 기간 경계에 대한 테스트를 포함합니다.
+- 정산 귀속 조건(FR14, FR23 등) 자체는 바꾸지 않습니다. 이 결정은 시각 기준의 일관성만 다룹니다.
+
+### Consequences
+- 긍정
+  - 실행 환경(로컬 KST, CI UTC)과 관계없이 같은 값이 저장됩니다.
+  - Spring과 Python이 사건 시각을 같은 기준으로 비교할 수 있습니다(빈틈 대기, 운영 시작 시각 비교, 대사 날짜).
+- 부정
+  - 기존 `LocalDateTime` 컬럼(감사 필드, `paidAt`, `canceledAt`)의 의미가 "JVM 벽시계"에서 "UTC"로 바뀝니다. 현재 데이터가 없어 변환할 것은 없지만, 데이터가 있는 환경에서는 한 번 변환해야 합니다(아래 마이그레이션).
+  - 세션 시간대 설정은 네 앱(customer, host, admin, batch)에 함께 적용되므로, 정산 범위 밖 기능의 시각 저장도 같이 UTC가 됩니다. 화면에 시각을 보여 주는 API가 없어 사용자에게 보이는 변화는 없습니다.
+  - 범위 밖 코드의 `LocalDate.now()`·`YearMonth.now()`(host 숙소 등록, 객실 생성 배치)는 여전히 JVM 시간대를 따릅니다. 이 코드는 정산 Unit에서 고치지 않고, 객실 생성 배치 bugfix에서 KST 명시를 함께 적용합니다.
+- 마이그레이션
+  - 적용 위치: U1(기준선 마이그레이션과 JDBC·Hibernate 세션 UTC 설정)
+  - 현재 개발 DB와 운영 환경에는 변환할 데이터가 없습니다. 다른 로컬 환경에 데이터가 있으면, 기준선 적용 전에 `created_at`, `updated_at`, `paid_at`, `canceled_at`을 KST에서 UTC로 바꾸는 일회성 스크립트(9시간 빼기)를 실행하거나 데이터를 비웁니다. 이 스크립트는 U1에서 선택 실행용으로 둡니다.
+  - 초기 반영(U7)은 운영 시작 시각을 KST로 정한 뒤 UTC로 바꿔 비교합니다.
+- 보안
+  - 시각 기준 변경 자체에 보안 영향은 없습니다. 토큰 만료(JWT `exp`)는 epoch 초라 시간대와 무관합니다.
+
+### Alternatives Rejected
+- **JVM 기본 시간대를 UTC로 바꾸기**: 저장은 간단해지지만 범위 밖 코드의 `LocalDate.now()`가 UTC 날짜가 되어, KST 00:00~09:00 사이에 숙박일이 하루 어긋나므로 거절했습니다.
+- **모두 KST로 저장(기존 계약 유지)**: 실행 환경마다 저장값이 달라지는 지금 문제를 그대로 두고, Python 서비스와 비교할 때 시간대 해석이 필요하므로 거절했습니다.
+- **`TIMESTAMP` 컬럼으로 변경**: 2038년 한계가 있고, 세션 시간대에 따라 자동 변환되어 오히려 해석이 복잡해지므로 거절했습니다. `DATETIME(6)`에 UTC 값을 저장합니다.

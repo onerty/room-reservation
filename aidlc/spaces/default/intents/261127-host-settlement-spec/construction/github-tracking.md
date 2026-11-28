@@ -33,3 +33,20 @@
 
 - 2026-11-28: 기존 기능 기준선 점검 완료 (`verification/baseline-existing-features.md`). 구현을 막는 선행 오류 없음. 객실 생성 배치 실패는 별도 bugfix 후보.
 - 2026-11-28: 기준선 검증을 기존 서비스 전체(22개 대상)로 확장. PASS 10 · FAIL 10 · BLOCKED 1 · NOT TESTED 1. 재검증 키트 `scripts/baseline/`, 요약은 README. 각 단위 완료 시 키트를 다시 실행해 회귀 확인.
+
+## 범위 밖 bugfix (별도 브랜치, 병렬)
+
+브랜치: `bugfix-<이슈번호>/<이름>` (기준 `feature-try-ai-dlc`, PR 대상 `feature-try-ai-dlc`). 병합 순서는 추적 이슈 #12.
+
+| 이슈 | 내용 | 기준선 항목 | 겹치는 정산 Unit | 권장 병합 시점 | 상태 |
+|---|---|---|---|---|---|
+| [#13](https://github.com/onerty/room-reservation/issues/13) | 기준선 키트 병렬 실행 지원 | - | 없음 | 가장 먼저 | 이슈 생성 |
+| [#14](https://github.com/onerty/room-reservation/issues/14) | Redis 설정이 .env 무시 | 신규 | U4, U1(설정 파일) | U4 전 | 이슈 생성 |
+| [#15](https://github.com/onerty/room-reservation/issues/15) | 인증번호 응답 노출 | CU3b | 없음 | 아무 때나 | 이슈 생성 |
+| [#16](https://github.com/onerty/room-reservation/issues/16) | 비밀번호 평문 저장·비교 | CU5b | U3 | U3 전 | 이슈 생성 |
+| [#17](https://github.com/onerty/room-reservation/issues/17) | 로그인 응답 비밀번호 노출 | CA1b | U3 | U3 전 | 이슈 생성 |
+| [#18](https://github.com/onerty/room-reservation/issues/18) | 로그아웃 토큰 계속 동작 | CA4 | U3, #14 | U3 후·U5 전 | 이슈 생성 |
+| [#19](https://github.com/onerty/room-reservation/issues/19) | 토큰 없는 /me 500 | CA2 | U3, U5 | U3 후·U5 전 | 이슈 생성 |
+| [#20](https://github.com/onerty/room-reservation/issues/20) | 객실 유형 조회 500 | RO3 | 없음 | 아무 때나 | 이슈 생성 |
+| [#21](https://github.com/onerty/room-reservation/issues/21) | 객실 생성 배치 실패 | BA2 | U6, U7, U1(설정 파일) | U6 전 | 이슈 생성 |
+- 2026-11-28: 기준선 커밋 2개 push. 범위 밖 bugfix 이슈 #13~#21 등록, 병합 순서와 PR 검증 규칙을 #12와 project.md에 기록. 시각 기준 결정(ADR-015)을 설계 문서와 #3·#6에 반영.

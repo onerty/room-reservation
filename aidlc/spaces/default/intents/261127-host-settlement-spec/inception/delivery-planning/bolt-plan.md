@@ -177,6 +177,7 @@
 | 초기 반영 합산 환불의 정산 항목 표시 방식 | contract-summary 6절 C2 | Functional Design | B6 |
 | 운영 시작 월의 구체 날짜 | requirements OQ6, components | B7 실행 직전 사람이 결정 | B7 |
 | 초기 반영 실행 순서와 검증 절차 | requirements OQ6, components | 이 계획 (B7 실행 절차) | B7 |
+| 시각 기준 (저장 UTC, 업무 날짜·기간 KST) | 기준선 검증 S10 | 결정됨: decisions ADR-015 (2026-11-28) | B1(U1 세션 UTC 설정), B1(U2), B2(U8·U9), B3(U4), B4(U5), B5(U6), B6(U10), B7(U7) |
 
 ## 구현 단계로 넘길 설정
 

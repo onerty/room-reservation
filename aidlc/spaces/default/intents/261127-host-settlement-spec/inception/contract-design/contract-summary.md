@@ -25,7 +25,7 @@
 
 | 범주 | 원천 쪽 기준 | 정산 쪽 기준 |
 |------|--------------|--------------|
-| 정상 수집 | 운영 시작 시각 이후 원천 상태 변경 시각을 기준으로 한 날짜별 확정 결제 수, 환불 기록 수, 미결제 만료 수 | 같은 날짜(사건의 `occurredAt`) 기준 원천 거래 수, 원천 환불 수, 만료 처리 수 |
+| 정상 수집 | 운영 시작 시각 이후 원천 상태 변경 시각을 기준으로 한 날짜별 확정 결제 수, 환불 기록 수, 미결제 만료 수 | 같은 날짜(사건의 `occurredAt`을 KST로 바꾼 날짜, ADR-015) 기준 원천 거래 수, 원천 환불 수, 만료 처리 수 |
 | 초기 반영 | 초기 반영 대상 예약 수(운영 시작 전 결제, 운영 시작 월 이후 체크아웃) | 초기 반영 사건 수 = 초기 반영으로 만든 원천 거래 수 + 확인 대기 수 |
 | 확인 대기 | 위 초기 반영 대상 중 `NEEDS_REVIEW` 사건 수 | 미해결 귀속 확인 건 수(해결되면 초기 반영 원천 거래로 옮겨 감) |
 | 미처리 | 해당 없음 | 대기 빈틈 수, 미해결 만료 빈틈 수, 미해결 격리 사건 수 |
@@ -107,7 +107,7 @@ columns:
   schema_version:{ type: INT, not_null: true, default: 1 }
   aggregate_type:{ type: VARCHAR(30), not_null: true, values: [RESERVATION, PAYMENT] }
   aggregate_id:  { type: BIGINT, not_null: true }
-  occurred_at:   { type: DATETIME(6), not_null: true, note: "KST, 원천 상태 변경 시각" }
+  occurred_at:   { type: DATETIME(6), not_null: true, note: "UTC, 원천 상태 변경 시각 (ADR-015, DB 세션 타임존 UTC)" }
   payload:       { type: JSON, not_null: true }
 indexes:
   - { columns: [aggregate_type, aggregate_id] }
@@ -244,7 +244,7 @@ components:
 interface: SettlementEventRecorder
 methods:
   - name: record
-    params: [eventType: String, aggregateType: String, aggregateId: long, occurredAt: LocalDateTime, payload: Object]
+    params: [eventType: String, aggregateType: String, aggregateId: long, occurredAt: Instant, payload: Object]   # occurredAt은 UTC 순간값 (ADR-015)
     returns: UUID   # eventId
     contract:
       - "호출한 쪽의 트랜잭션이 없으면 예외 (MANDATORY 전파)"
@@ -535,7 +535,7 @@ SettlementStatement (U10):
 - **추가 변경(안전)**: 사건이나 응답에 필드나 사건 유형을 추가하는 것은 허용됩니다. 소비자는 모르는 필드와 유형을 무시해야 합니다.
 - **호환되지 않는 변경**: 필드를 삭제하거나 의미를 바꾸면 `schemaVersion`을 올립니다. 생산자는 한동안 두 버전을 함께 기록하거나, 소비자가 먼저 새 버전을 지원한 뒤에 바꿉니다. REST API는 `/api/v2` 경로를 추가합니다.
 - **스키마 변경 절차**: 아웃박스 테이블 변경은 U1의 마이그레이션 파일로만 합니다(ADR-009).
-- **시각과 금액**: 시각은 모두 KST이고 ISO 8601(오프셋 포함)로 표기합니다(AS2). 금액은 정수 원입니다(AS1).
+- **시각과 금액**: 사건 발생 시각(`occurredAt`, `paidAt`, `canceledAt` 등)은 UTC로 저장하고, 사건 메시지와 API에서는 ISO 8601 UTC(`Z` 접미사)로 표기합니다. 숙박일, 정산 기준일, 정산 월 같은 날짜와 기간은 KST(Asia/Seoul) 기준으로 판단합니다(AS2). 기간 조회는 KST 기간을 애플리케이션에서 UTC로 바꿔 [시작 포함, 종료 미포함)으로 넘깁니다. 금액은 정수 원입니다(AS1). 세부 규칙은 ADR-015를 따릅니다. (2026-11-28 사람 결정으로 "시각은 모두 KST"에서 변경. 정산 귀속 조건은 바뀌지 않음)
 
 ## 5. 오류·지연·재시도 규칙
 
