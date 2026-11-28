@@ -36,7 +36,7 @@ public class AuthService {
         String accessToken = jwtTokenProvider.generateAccessToken(UserMapper.toJwtPayload(user));
         String refreshToken = jwtTokenProvider.generateRefreshToken(UserMapper.toJwtPayload(user));
 
-        return new LoginResponse(accessToken, refreshToken, user);
+        return LoginResponse.of(accessToken, refreshToken, user);
     }
 
     public TokenRefreshResponse refreshToken(TokenRefreshRequest request) {
