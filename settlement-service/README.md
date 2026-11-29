@@ -1,7 +1,7 @@
 # 정산 서비스 (settlement-service)
 
 숙소 운영자 정산 기능의 Python 서비스입니다. 지금은 공통 골격(설정, DB, 인증, 오류 형식, 상태 확인, Alembic)과
-플랫폼 수수료율 버전 관리(U8), 원천 거래 수집과 대사(U9), 정산서(U10)가 들어 있습니다.
+플랫폼 수수료율 버전 관리(U8), 원천 거래 수집과 대사(U9), 정산서(U10), 정산 이의(U11)가 들어 있습니다.
 
 - Python 3.14(`.python-version`), 의존성 도구 [uv](https://docs.astral.sh/uv/)
 - FastAPI, SQLAlchemy 2, PyMySQL, Alembic, PyJWT
@@ -21,6 +21,15 @@
       - `POST /api/v1/admin/statements/{id}/confirm`: `If-Match: <version>`, 관련 대사 경고가 있으면 `{"overrideReason": "..."}`
       - `POST /api/v1/admin/statements/{id}/payout-records`: `If-Match`, `{"recordType": "PAID" 또는 "RECOVERED", "memo": "..."}`
     - 호스트(HOST 토큰, 자기에게 귀속된 확정 이후 정산서만): `GET /api/v1/host/statements`, `GET /api/v1/host/statements/{id}`
+  - U11 이의 API
+    - 호스트(HOST 토큰): `POST /api/v1/host/statements/{id}/disputes` `{"content": "..."}`(1~2,000자)
+      - 자기에게 귀속된 확정 후 처리 전 정산서만 받습니다. 남의 것·초안·없는 정산서는 404 `NOT_FOUND`입니다.
+      - 409 `DISPUTE_NOT_ALLOWED`(지급·회수 완료), 409 `DISPUTE_ALREADY_OPEN`(처리 중인 이의가 있음)
+    - 관리자(ADMIN 토큰)
+      - `GET /api/v1/admin/disputes?status=&statementId=&limit=&offset=`: 접수순 목록(limit 기본 50, 최대 200)
+      - `POST /api/v1/admin/disputes/{id}/decision` `{"decision": "APPROVE" 또는 "REJECT", "reason": "...", "adjustmentAmount": 정수}`
+        - 승인에는 0이 아닌 금액이 필요하고, 반려에는 금액을 넣지 않습니다. 승인하면 정산서에 DISPUTE 조정이 붙습니다.
+        - 404 `NOT_FOUND`, 409 `DISPUTE_ALREADY_DECIDED`, 409 `STATEMENT_ALREADY_PROCESSED`(지급·회수 완료 뒤 승인)
 
 ## 환경 변수
 

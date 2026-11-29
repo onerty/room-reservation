@@ -40,6 +40,7 @@ def test_revision_files_exist() -> None:
         "0001_commission_rate_version.py",
         "0002_source_ingestion.py",
         "0003_settlement_statement.py",
+        "0004_settlement_dispute.py",
     ]
 
 
