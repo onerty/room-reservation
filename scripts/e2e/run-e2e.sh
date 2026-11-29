@@ -183,4 +183,32 @@ if (( pytest_status != 0 || producer_status != 0 || junit_status != 0 )); then
   echo "끝단 간 검증 실패" >&2
   exit 1
 fi
+
+# 7. 2단계: 초기 반영(U7 cicd-pipeline 2절, NFR7.88). 앞 단계가 모두 통과했을 때만 같은 격리 스키마에서 이어서 실행합니다.
+#    T(운영 시작 시각)는 여기서 한 번 정해 배치와 정산 서비스에 같은 값으로 넘깁니다. 앞 단계의 실제 결제는 모두 T보다 앞입니다.
+sleep 2
+started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+backfill_status=0
+DB_URL="$endpoint$source_schema$query" P6SPY_DB_URL="jdbc:p6spy:mysql://${authority}/${source_schema}${query}" \
+  SETTLEMENT_E2E_DIR="$work" SETTLEMENT_BACKFILL_E2E_STARTED_AT="$started_at" \
+  ./gradlew --no-daemon :yeogi-batch:test --rerun --tests 'com.onerty.yeogi.batch.backfill.SettlementBackfillE2eProducerTest' \
+  >"$work/backfill-producer.log" 2>&1 || backfill_status=$?
+if (( backfill_status != 0 )); then
+  echo "초기 반영 생산자 실패(종료 코드 $backfill_status). 로그 끝:" >&2
+  tail -40 "$work/backfill-producer.log" >&2
+else
+  (
+    cd settlement-service
+    SETTLEMENT_DB_URL="$settlement_url" SETTLEMENT_SOURCE_SCHEMA="$source_schema" SETTLEMENT_E2E_DIR="$work" \
+      SETTLEMENT_INGESTION_ENABLED=false SETTLEMENT_OPERATION_STARTED_AT="$started_at" \
+      uv run pytest tests/backfill_e2e -m e2e --no-cov -p no:cacheprovider -s --junitxml="$work/pytest-backfill-e2e.xml"
+  ) || backfill_status=$?
+fi
+check_junit "yeogi-batch/build/test-results/test/TEST-com.onerty.yeogi.batch.backfill.SettlementBackfillE2eProducerTest.xml" \
+  "초기 반영 생산자" 1 || backfill_status=1
+check_junit "$work/pytest-backfill-e2e.xml" "초기 반영 Python 끝단 간" 4 || backfill_status=1
+if (( backfill_status != 0 )); then
+  echo "끝단 간 검증 실패" >&2
+  exit 1
+fi
 echo "끝단 간 검증 통과"
