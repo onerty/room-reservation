@@ -13,7 +13,8 @@
 | `dispute.api` | `settlement/dispute/api.py` | `admin_router`(`/api/v1/admin/disputes`, `require_admin`), `host_router`(`/api/v1/host/statements/{id}/disputes`, `require_host`). 세션은 `app.state.statement_session_factory` + `session.begin()`(U10 확정과 같은 방식). 엄격 본문 모델 | NFR6.31~6.33 |
 | 라우터 연결 | `settlement/startup.py` | 두 라우터를 `include_router` | 계약 C7·C8 |
 | 마이그레이션 시험 반영 | `migrations/env.py`, `tests/db/test_schema.py`, `tests/test_migrations.py` | U11 모델과 0004 반영(U10 때와 같은 곳) | 스키마 비교 |
-| 시험 | `tests/db/statement/dispute/`(U10 conftest의 픽스처·자동 점검을 물려받음) + 그 안의 `conftest.py`(자동 `check_disputes`) | 흐름·권한·입력·경합·실패 주입·점검·성능 | NFR 전체 |
+| 시험 정리 순서 | `tests/db/conftest.py` `_U10_TABLES` | `dispute_status_history`, `settlement_dispute`를 목록 맨 앞에 넣습니다. 두 표가 정산서·조정을 외래 키로 참조하므로, 빼면 U10 DB 시험 정리가 외래 키 오류로 깨집니다(NFR 설계 리뷰 1차 Major) | NFR8.22 |
+| 시험 | `tests/db/statement/dispute/`(`__init__.py` 포함, U10 conftest의 픽스처·자동 점검을 물려받음) + 그 안의 `conftest.py`(자동 `check_disputes`, `allow_inconsistency` 표시가 있으면 건너뜀) | 흐름·권한·입력·경합·실패 주입·점검·성능 | NFR 전체 |
 
 ## 2. 의존 방향
 
