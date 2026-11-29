@@ -439,7 +439,14 @@ paths:
             schema: { type: object, required: [recordType], properties: { recordType: { type: string, enum: [PAID, RECOVERED] }, memo: { type: string } } }
       responses: { '201': { description: 기록됨 (처리 금액 = 기록 시점 합계) }, '409': { description: 상태·버전 충돌 } }
   /admin/disputes:
-    get: { summary: 이의 목록 (U11, ADMIN), responses: { '200': { description: 목록 } } }
+    get:
+      summary: 이의 목록 (U11, ADMIN)
+      parameters:
+        - { name: status, in: query, schema: { type: string }, description: U11 추가 }
+        - { name: statementId, in: query, schema: { type: integer }, description: U11 추가 }
+        - { name: limit, in: query, schema: { type: integer }, description: U11 추가 }
+        - { name: offset, in: query, schema: { type: integer }, description: U11 추가 }
+      responses: { '200': { description: 목록 } }
   /admin/disputes/{id}/decision:
     post:
       summary: 이의 승인·반려 (U11, ADMIN, FR21.2, FR21.3)
@@ -447,7 +454,7 @@ paths:
         content:
           application/json:
             schema: { type: object, required: [decision, reason], properties: { decision: { type: string, enum: [APPROVE, REJECT] }, reason: { type: string }, adjustmentAmount: { type: integer, description: APPROVE일 때 필수 } } }
-      responses: { '200': { description: 처리됨 }, '409': { description: 정산서가 이미 처리 완료 (FR21.1) } }
+      responses: { '200': { description: 처리됨 }, '409': { description: 정산서가 이미 처리 완료 STATEMENT_ALREADY_PROCESSED (FR21.1), 이미 결정됨 DISPUTE_ALREADY_DECIDED (U11 추가) } }
   /host/statements:
     get: { summary: 내 정산서 목록 (U10, HOST, FR20.1). 초안 제외, responses: { '200': { description: 목록 } } }
   /host/statements/{id}:
@@ -459,7 +466,7 @@ paths:
         content:
           application/json:
             schema: { type: object, required: [content], properties: { content: { type: string, maxLength: 2000 } } }
-      responses: { '201': { description: 접수됨 }, '409': { description: 이의 제기 불가 상태 } }
+      responses: { '201': { description: 접수됨 }, '409': { description: 이의 제기 불가 상태 DISPUTE_NOT_ALLOWED, 처리 중인 이의가 이미 있음 DISPUTE_ALREADY_OPEN (U11 추가) } }
 components:
   securitySchemes:
     bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
@@ -553,6 +560,15 @@ components:
 | `RECONCILIATION_WARNING` | 409 | 관련 대사 경고가 있는데 `overrideReason`이 없음. 본문에 경고 목록 |
 | `STATEMENT_JOBS_BUSY` | 409 | 초안 생성 요청 때 정산서 작업이 실행 중 |
 | `RECONCILIATION_UNAVAILABLE` | 503 | 확정 때 대사 결과를 읽지 못함 |
+
+**U11 오류 코드**(2026-11-29 U11 구현에서 추가, 4절의 추가 변경. 기준: `construction/u11-settlement-dispute/functional-design/functional-spec.md` 2절)
+
+| 코드 | HTTP | 언제 |
+|---|---|---|
+| `DISPUTE_NOT_ALLOWED` | 409 | 이의를 제기할 수 없는 정산서 상태 |
+| `DISPUTE_ALREADY_OPEN` | 409 | 그 정산서에 처리 중인 이의가 이미 있음 |
+| `DISPUTE_ALREADY_DECIDED` | 409 | 이미 승인·반려된 이의 |
+| `STATEMENT_ALREADY_PROCESSED` | 409 | 정산서가 이미 처리 완료(FR21.1) |
 
 ### C9. 정산 서비스 내부 모듈 인터페이스
 
