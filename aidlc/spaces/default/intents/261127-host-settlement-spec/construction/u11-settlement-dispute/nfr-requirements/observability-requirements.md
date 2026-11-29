@@ -5,4 +5,4 @@
 | ID | 요구사항 | 검증 방법 | 근거 |
 |---|---|---|---|
 | NFR7.74 | 이의 제기마다 INFO `statement.dispute result=submitted disputeId=… statementId=…`, 거부는 INFO `result=rejected reason=<not_found\|not_allowed\|already_open>` 한 줄입니다 | 로그 캡처 시험 | BR1, NFR6.34 |
-| NFR7.75 | 결정마다 INFO `statement.dispute result=approved\|rejected disputeId=… statementId=… adjustmentId=…`, 거부는 INFO `result=decision_refused reason=<already_decided\|already_processed>` 한 줄입니다. 금액·내용·사유는 없습니다 | 로그 캡처 시험 | BR2, NFR6.34 |
+| NFR7.75 | 결정마다 INFO `statement.dispute result=approved\|rejected disputeId=… statementId=… adjustmentId=…`, 거부는 INFO `result=decision_refused disputeId=… reason=<not_found\|already_decided\|already_processed>` 한 줄입니다. 성공 로그는 커밋한 뒤에 남깁니다(이의 제기도 같음). 금액·내용·사유는 없습니다 | 로그 캡처 시험 | BR2, NFR6.34 |

@@ -128,7 +128,7 @@ rules:
     category: constraint
     applies_to: 정합성 점검
     trigger: 점검 실행
-    logic: "APPROVED 이의마다 원인이 (DISPUTE, 이의 ID)인 조정이 정확히 하나 있고, 금액과 정산서 ID가 이의와 같습니다. DISPUTE 조정마다 APPROVED 이의가 있습니다. 어긋나면 점검 결과에 남깁니다. 이 점검은 U10 정합성 점검과 함께 실행됩니다(모든 정산 DB 시험 끝의 자동 점검과 반영 작업 끝)."
+    logic: "APPROVED 이의마다 원인이 (DISPUTE, 이의 ID)인 조정이 정확히 하나 있고, 금액과 정산서 ID가 이의와 같습니다. DISPUTE 조정마다 APPROVED 이의가 있습니다. 어긋나면 점검 결과에 남깁니다. 이 점검은 U11 패키지의 별도 함수이고 U11 DB 시험 끝마다 실행됩니다. U10 자동 점검·반영 작업에는 넣지 않습니다(U10 시험은 이의 행 없이 DISPUTE 조정을 만들고, U10이 U11을 부르면 순환 의존이 생김, NFR 리뷰 1차)."
     violation: 점검 실패
     source: NFR4
     rationale: U10 정합성 점검(NFR4)에 이의 쪽 불변식을 더합니다.
