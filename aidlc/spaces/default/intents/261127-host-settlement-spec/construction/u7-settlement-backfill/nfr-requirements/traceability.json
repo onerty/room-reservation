@@ -1,0 +1,57 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u7-settlement-backfill",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "N/A",
+      "target": "다른 단위가 소유(unit-of-work-story-map). U7은 해당 요구사항의 동작을 만들거나 바꾸지 않음"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "NFR7.81 (환불 합은 정수 64비트, 사건 금액 범위는 판정 단위 시험)"
+    },
+    {
+      "id": "NFR3",
+      "status": "OK",
+      "target": "NFR3.26, NFR3.27, NFR3.28, NFR3.29"
+    },
+    {
+      "id": "NFR4",
+      "status": "N/A",
+      "target": "다른 단위가 소유(unit-of-work-story-map). U7은 해당 요구사항의 동작을 만들거나 바꾸지 않음"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "NFR5.8"
+    },
+    {
+      "id": "NFR6",
+      "status": "N/A",
+      "target": "다른 단위가 소유(unit-of-work-story-map). U7은 해당 요구사항의 동작을 만들거나 바꾸지 않음"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "NFR7.76, NFR7.77, NFR7.78, NFR7.79, NFR7.80, NFR7.81, NFR7.82, NFR7.83, NFR7.84, NFR7.85, NFR7.86, NFR7.87, NFR7.88, NFR7.89, NFR7.90, NFR7.91, NFR7.92, NFR7.93"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR8.23, NFR8.24, NFR8.25"
+    }
+  ],
+  "reverse": []
+}

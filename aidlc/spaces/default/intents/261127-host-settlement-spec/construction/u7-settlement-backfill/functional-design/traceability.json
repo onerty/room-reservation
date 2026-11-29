@@ -1,0 +1,18 @@
+{
+  "stage": "functional-design",
+  "unit": "u7-settlement-backfill",
+  "upstream_ids": ["FR23.2"],
+  "coverage": [
+    {"id": "FR23.2", "status": "OK", "target": "BR1.2, BR1.3, BR1.4, BR2.1, BR2.2, BR3.5, BR4.1, BR5.1, BR5.2, BR6.2"}
+  ],
+  "reverse": [
+    {"id": "BR1.1", "status": "N/A", "target": "FR23.1(운영 시작 월) 계산. FR23.1은 U10 소유이고 U7은 대상 조건에만 씀"},
+    {"id": "BR2.3", "status": "N/A", "target": "FR23.3(U9 소유)의 확인 필요 사건을 만드는 쪽"},
+    {"id": "BR3.1", "status": "N/A", "target": "FR23.3(U9 소유)의 확인 필요 사건을 만드는 쪽"},
+    {"id": "BR3.2", "status": "N/A", "target": "FR23.3, ADR-013"},
+    {"id": "BR3.3", "status": "N/A", "target": "FR23.3, ADR-013"},
+    {"id": "BR3.4", "status": "N/A", "target": "FR23.3, 계약 1.2절"},
+    {"id": "BR4.2", "status": "N/A", "target": "FR23.3, 계약 1.2절"},
+    {"id": "BR6.1", "status": "N/A", "target": "NFR7(U9 소유) 대사. 사람 결정 Q2 A"}
+  ]
+}
