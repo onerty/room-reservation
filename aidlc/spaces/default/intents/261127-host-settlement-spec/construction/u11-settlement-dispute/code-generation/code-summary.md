@@ -115,3 +115,15 @@
   - 409 사유: `DISPUTE_ALREADY_OPEN`, `DISPUTE_ALREADY_DECIDED`, `DISPUTE_NOT_ALLOWED`, `STATEMENT_ALREADY_PROCESSED`
   - 목록 필터: `status`, `statementId`, `limit`, `offset`
 - 이의 목록 응답에는 이의 내용이 들어 있습니다. 관리자 전용 경로이고 BR4.1이 정한 항목입니다.
+
+## 코드 리뷰
+
+1차 판정은 READY입니다. Critical·Major는 0건, Minor는 5건이고 원문은 `reviews/review-01.md`에 있습니다.
+
+- 고친 것(U11 시험 58건 다시 통과, `dispute` 커버리지 그대로)
+  - (Minor 1) 점검 (2)가 이의 행 없는 DISPUTE 조정을 보지 않는 이유를 `consistency.py` docstring에 적었습니다. NFR4.4 (2)가 BR3.2를 그렇게 좁혔고, U10 시험이 이의 없이 DISPUTE 조정을 만들기 때문입니다.
+  - (Minor 2) 원인 ID를 정수로 바꾸기 전에 ASCII 숫자인지 확인합니다. `'²'` 같은 유니코드 숫자에서 ValueError가 나지 않습니다.
+- 남긴 것(근거)
+  - (Minor 3) 추적의 BR1.5·BR2.4·BR3.2·BR4.1은 소스 파일을 가리킵니다. 각 규칙을 확인하는 시험은 위 "요구사항별 테스트와 결과" 표에 있습니다.
+  - (Minor 4) `test_dispute_source.py`의 DB 접속은 "계획과 다른 점"에 적은 대로입니다.
+  - (Minor 5) 동시성 시험의 `done.wait(1.0)`은 기다리는지만 봅니다. 순서는 결과 코드(409 사유)로 확인합니다. U10 동시성 시험과 같은 방식입니다.

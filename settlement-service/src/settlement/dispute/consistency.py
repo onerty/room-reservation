@@ -2,6 +2,10 @@
 
 U10 `statement.consistency`와 별개입니다. U10 자동 점검·반영 작업은 이 함수를 부르지 않습니다.
 위반이 없으면 빈 목록을 돌려줍니다.
+
+점검 (2)는 원인 ID가 기존 이의를 가리키는 DISPUTE 조정만 봅니다(NFR4.4 (2)). 이의 행이 없는 DISPUTE 조정
+(U10 시험이 `add_adjustment`로 직접 만드는 것 등)은 U11이 만든 것이 아니므로 위반으로 보지 않습니다.
+BR3.2의 "DISPUTE 조정마다 승인 이의가 있음"을 NFR4.4가 이렇게 좁혔습니다(NFR 리뷰 1차).
 """
 
 from __future__ import annotations
@@ -56,7 +60,9 @@ def check_disputes(session: Session) -> list[str]:
 
     # (2) 원인 ID가 기존 이의를 가리키는 DISPUTE 조정은 그 이의가 승인 상태
     for source_id, found in adjustments.items():
-        target = disputes.get(int(source_id)) if source_id.isdigit() else None
+        target = (
+            disputes.get(int(source_id)) if source_id.isascii() and source_id.isdigit() else None
+        )
         if target is not None and target.status != APPROVED:
             for adjustment in found:
                 problems.append(
