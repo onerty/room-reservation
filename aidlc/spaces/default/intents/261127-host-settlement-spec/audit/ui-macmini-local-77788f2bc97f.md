@@ -19749,3 +19749,171 @@
 **Duration ms**: 78
 
 ---
+
+## Unit Started
+**Timestamp**: 2026-11-29T00:04:38Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-design
+**Unit**: u11-settlement-dispute
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-29T00:04:38Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-design
+**Unit**: u11-settlement-dispute
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T00:05:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 72aa200b
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T00:05:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: 72aa200b
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/traceability.json
+**Duration ms**: 91
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T00:05:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: c8cb1238
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T00:05:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: c8cb1238
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 85
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T00:05:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 116239b4
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-29T00:05:30Z
+**Event**: SENSOR_FAILED
+**Fire id**: 116239b4
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/cicd-pipeline.md
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/infrastructure-design/upstream-coverage-116239b4.md
+**Findings count**: 1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T00:05:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: d14a70bf
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T00:05:31Z
+**Event**: SENSOR_PASSED
+**Fire id**: d14a70bf
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 82
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T00:05:31Z
+**Event**: SENSOR_FIRED
+**Fire id**: 16af8368
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-29T00:05:31Z
+**Event**: SENSOR_FAILED
+**Fire id**: 16af8368
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/infrastructure-specification.md
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/infrastructure-design/upstream-coverage-16af8368.md
+**Findings count**: 1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T00:05:31Z
+**Event**: SENSOR_FIRED
+**Fire id**: c2a45488
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T00:05:31Z
+**Event**: SENSOR_PASSED
+**Fire id**: c2a45488
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/monitoring-design.md
+**Duration ms**: 81
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T00:05:31Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4abc3c0e
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-29T00:05:31Z
+**Event**: SENSOR_FAILED
+**Fire id**: 4abc3c0e
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/monitoring-design.md
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/infrastructure-design/upstream-coverage-4abc3c0e.md
+**Findings count**: 1
+
+---
