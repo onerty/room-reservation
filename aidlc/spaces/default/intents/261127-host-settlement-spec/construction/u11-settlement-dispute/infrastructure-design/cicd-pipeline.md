@@ -1,6 +1,6 @@
 # U11 CI/CD 구성: 정산 이의 제기 (u11-settlement-dispute)
 
-> 근거 문서: `construction/u11-settlement-dispute/nfr-design/`(전체), `construction/u11-settlement-dispute/functional-design/functional-spec.md`(6절), `construction/github-tracking.md`(구현 단계 실행 기준), `scripts/verify.sh`, `scripts/verify-settlement.sh`, `settlement-service/tests/db/conftest.py`, `settlement-service/tests/test_migrations.py`
+> 근거 문서: `construction/u11-settlement-dispute/nfr-design/`(전체), `construction/u11-settlement-dispute/functional-design/functional-spec.md`(6절), `inception/domain-design/components.md`(SettlementDispute, 외부 의존성), `construction/github-tracking.md`(구현 단계 실행 기준), `scripts/verify.sh`, `scripts/verify-settlement.sh`, `settlement-service/tests/db/conftest.py`, `settlement-service/tests/test_migrations.py`
 
 `.github/workflows/main.yml`과 `scripts/verify.sh`의 단계는 바꾸지 않습니다. U11 시험은 단계 2(`stage_python` → `scripts/verify-settlement.sh`)에서 pytest 전체와 함께 실행됩니다(린트·형식, 커버리지 80% 하한 포함).
 

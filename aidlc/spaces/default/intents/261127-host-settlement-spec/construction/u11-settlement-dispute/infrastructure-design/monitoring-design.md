@@ -1,6 +1,6 @@
 # U11 모니터링 설계: 정산 이의 제기 (u11-settlement-dispute)
 
-> 근거 문서: `construction/u11-settlement-dispute/nfr-design/`(전체), `construction/u11-settlement-dispute/functional-design/functional-spec.md`(6절), `construction/github-tracking.md`(구현 단계 실행 기준), `scripts/verify.sh`, `scripts/verify-settlement.sh`, `settlement-service/tests/db/conftest.py`, `settlement-service/tests/test_migrations.py`
+> 근거 문서: `construction/u11-settlement-dispute/nfr-design/`(전체), `construction/u11-settlement-dispute/functional-design/functional-spec.md`(6절), `inception/domain-design/components.md`(SettlementDispute, 외부 의존성), `construction/github-tracking.md`(구현 단계 실행 기준), `scripts/verify.sh`, `scripts/verify-settlement.sh`, `settlement-service/tests/db/conftest.py`, `settlement-service/tests/test_migrations.py`
 
 ## Metrics (로그 기반)
 
