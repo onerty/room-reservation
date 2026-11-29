@@ -53,7 +53,8 @@
 - Worker는 PR을 열었을 때, 사람의 승인을 기다릴 때, 차단되거나 오류가 났을 때 `hc send <Main 터미널> "[Feature|Bugfix] ..."`로 보고합니다. Main은 짧은 주기로 조회하지 않고 이 보고와 `hc wait`로 완료를 확인합니다.
 - Main은 보고를 실제 PR, 브랜치, 검증 결과와 대조합니다. 머지는 아래 "자율 실행과 병합"을 따릅니다. 머지가 끝난 뒤에만 선행 조건이 풀린 다음 작업을 배정합니다.
 - 대기열, Worker 배정, 차단 상태는 추적 이슈 #12의 "작업자 배정 현황" 댓글(`<!-- orchestration-board -->`) 하나에 Main이 갱신합니다. Unit·PR 진행은 지금처럼 각 단위 브랜치의 `construction/github-tracking.md`에 남깁니다.
-- 동시에 검증할 때는 Worker마다 `VERIFY_DB_NAME`, `BASELINE_PORT_OFFSET`, `BASELINE_REDIS_DB`를 다르게 줍니다(Feature: `yeogi_verify_u<n>`, 10, 0 / Bugfix: `yeogi_verify_b<n>`, 20, 2).
+- 동시에 검증할 때는 Worker마다 `VERIFY_DB_NAME`, `BASELINE_PORT_OFFSET`, `VERIFY_REDIS_DB`(=`BASELINE_REDIS_DB`)를 다르게 줍니다(Feature: `yeogi_verify_u<n>`, 10, 1 / Bugfix: `yeogi_verify_b<n>`, 20, 2). Redis DB 0은 개발용이라 쓰지 않습니다(#51).
+- Main 세션 전용 수행 방법(권한 범위, 패널, 병합 확인 절차, 재개 절차)은 정산 기록의 `construction/main-orchestrator.md`에 둡니다. 이 파일의 공통 규칙이 우선합니다.
 - bugfix PR이 바꾼 기준선 결과 중 정산 기록 안의 `verification/baseline-existing-features.md` 반영은, 머지 뒤 Main이 `docs-12/...` 문서 PR로 합니다.
 
 자율 실행과 병합(사람이 지시, 2026-11-29)
