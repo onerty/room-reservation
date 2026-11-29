@@ -10,7 +10,7 @@
 |---|---|
 | `settlement-service/src/settlement/dispute/` | 신규: `__init__`, `models`, `service`, `consistency`, `api` |
 | `settlement-service/src/settlement/startup.py` | 라우터 두 개 연결 |
-| `settlement-service/migrations/versions/0004_settlement_dispute.py` | 신규(만들기만) |
+| `settlement-service/migrations/versions/0004_settlement_dispute.py` | 신규(만들기만). `revision = "0004"`, `down_revision = "0003"`. 기존 파괴적 문장 검사가 `upgrade` 본문에서 `drop_*`·`DELETE`·`TRUNCATE` 단어를 찾으므로, 외래 키 삭제 동작은 원시 SQL `ON DELETE` 대신 `ondelete=` 인자를 쓰거나 두지 않습니다(이 단위는 두지 않음) |
 | `settlement-service/migrations/env.py` | U11 모델 가져오기(자동 생성·비교 대상) |
 | `settlement-service/tests/test_migrations.py` | 기대 목록에 0004. 파괴적 문장 검사가 0004에도 적용됨 |
 | `settlement-service/tests/db/test_schema.py` | 마이그레이션 스키마와 모델 비교에 U11 표 포함 |
