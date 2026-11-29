@@ -1,0 +1,104 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u11-settlement-dispute",
+  "upstream_ids": [
+    "NFR1.8",
+    "NFR6.31",
+    "NFR6.32",
+    "NFR6.33",
+    "NFR6.35",
+    "NFR6.34",
+    "NFR5.7",
+    "NFR3.23",
+    "NFR7.72",
+    "NFR7.73",
+    "NFR4.4",
+    "NFR8.22",
+    "NFR3.24",
+    "NFR3.25",
+    "NFR7.74",
+    "NFR7.75"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.8",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1절 성능"
+    },
+    {
+      "id": "NFR6.31",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1절 권한"
+    },
+    {
+      "id": "NFR6.32",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1절 권한"
+    },
+    {
+      "id": "NFR6.33",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1절 입력"
+    },
+    {
+      "id": "NFR6.35",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1절 이력·로그"
+    },
+    {
+      "id": "NFR6.34",
+      "status": "OK",
+      "target": "monitoring-design 로그 내용 제한"
+    },
+    {
+      "id": "NFR5.7",
+      "status": "OK",
+      "target": "infrastructure-specification 1절, cicd-pipeline 1.1절 삭제 없음"
+    },
+    {
+      "id": "NFR3.23",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1절 경합"
+    },
+    {
+      "id": "NFR7.72",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1절 실패 주입"
+    },
+    {
+      "id": "NFR7.73",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1절 흐름"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 dispute conftest, 1.1절 정합성"
+    },
+    {
+      "id": "NFR8.22",
+      "status": "OK",
+      "target": "cicd-pipeline 2절"
+    },
+    {
+      "id": "NFR3.24",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1절 경합"
+    },
+    {
+      "id": "NFR3.25",
+      "status": "OK",
+      "target": "cicd-pipeline 1.1절 경합"
+    },
+    {
+      "id": "NFR7.74",
+      "status": "OK",
+      "target": "monitoring-design Metrics"
+    },
+    {
+      "id": "NFR7.75",
+      "status": "OK",
+      "target": "monitoring-design Metrics"
+    }
+  ]
+}

@@ -19,8 +19,11 @@ from settlement.commission_policy.models import CommissionRateVersion
 from settlement.db import create_session_factory
 
 # U10 표는 U9 원천 거래·원천 환불과 수수료율 버전을 참조하므로 가장 먼저 지웁니다(참조하는 쪽부터).
+# U11 이의 표는 정산서·조정을 참조하므로 그보다 먼저 지웁니다.
 # settlement_lock의 statement_jobs 행은 지우지 않습니다.
 _U10_TABLES = (
+    "dispute_status_history",
+    "settlement_dispute",
     "refund_reflection",
     "carryover_adjustment",
     "settlement_adjustment",

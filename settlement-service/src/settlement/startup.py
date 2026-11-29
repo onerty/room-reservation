@@ -26,6 +26,7 @@ from settlement.auth import KeyLoadError, TokenVerifier, load_public_keys
 from settlement.commission_policy import api as commission_rates_api
 from settlement.config import ConfigError, load_settings, mask_url
 from settlement.db import create_db_engine, create_session_factory
+from settlement.dispute import api as dispute_api
 from settlement.errors import install_error_handlers
 from settlement.request_context import RequestContextMiddleware, clean, configure_logging
 from settlement.source_ingestion import api as source_ingestion_api
@@ -164,6 +165,8 @@ def _configure(app: FastAPI) -> None:
     app.include_router(source_ingestion_api.router)
     app.include_router(statement_api.admin_router)
     app.include_router(statement_api.host_router)
+    app.include_router(dispute_api.admin_router)
+    app.include_router(dispute_api.host_router)
 
 
 def create_app(environ: Mapping[str, str] | None = None) -> FastAPI:

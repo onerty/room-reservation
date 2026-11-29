@@ -1,0 +1,224 @@
+{
+  "stage": "code-generation",
+  "unit": "u11-settlement-dispute",
+  "upstream_ids": [
+    "FR21.1",
+    "FR21.2",
+    "FR21.3",
+    "FR21.4",
+    "NFR1.8",
+    "NFR1.6",
+    "NFR6.31",
+    "NFR6.27",
+    "NFR6.32",
+    "NFR6.26",
+    "NFR6.33",
+    "NFR6.34",
+    "NFR6.30",
+    "NFR6.35",
+    "NFR5.7",
+    "NFR3.23",
+    "NFR3.24",
+    "NFR3.25",
+    "NFR7.72",
+    "NFR7.73",
+    "NFR4.4",
+    "NFR8.22",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR3.1",
+    "BR3.2",
+    "BR4.1"
+  ],
+  "coverage": [
+    {
+      "id": "FR21.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_flow.py"
+    },
+    {
+      "id": "FR21.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_api.py"
+    },
+    {
+      "id": "FR21.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_flow.py"
+    },
+    {
+      "id": "FR21.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_flow.py"
+    },
+    {
+      "id": "NFR1.8",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_performance.py"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "N/A",
+      "target": "U10 요구사항. U11 문서에 같은 기준이라는 참조로만 있음"
+    },
+    {
+      "id": "NFR6.31",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_api.py"
+    },
+    {
+      "id": "NFR6.27",
+      "status": "N/A",
+      "target": "U10 요구사항. U11 문서에 같은 기준이라는 참조로만 있음"
+    },
+    {
+      "id": "NFR6.32",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_api.py"
+    },
+    {
+      "id": "NFR6.26",
+      "status": "N/A",
+      "target": "U10 요구사항. U11 문서에 같은 기준이라는 참조로만 있음"
+    },
+    {
+      "id": "NFR6.33",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_api.py"
+    },
+    {
+      "id": "NFR6.34",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_api.py"
+    },
+    {
+      "id": "NFR6.30",
+      "status": "N/A",
+      "target": "U10 요구사항. U11 문서에 같은 기준이라는 참조로만 있음"
+    },
+    {
+      "id": "NFR6.35",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_api.py"
+    },
+    {
+      "id": "NFR5.7",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_source.py"
+    },
+    {
+      "id": "NFR3.23",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_concurrency.py"
+    },
+    {
+      "id": "NFR3.24",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_concurrency.py"
+    },
+    {
+      "id": "NFR3.25",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_concurrency.py"
+    },
+    {
+      "id": "NFR7.72",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_failure.py"
+    },
+    {
+      "id": "NFR7.73",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_flow.py"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_consistency.py"
+    },
+    {
+      "id": "NFR8.22",
+      "status": "OK",
+      "target": "scripts/verify.sh"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_api.py"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_flow.py"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_api.py"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_flow.py"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "settlement-service/src/settlement/dispute/service.py"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_api.py"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_api.py"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_flow.py"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "settlement-service/src/settlement/dispute/service.py"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_flow.py"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_flow.py"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "settlement-service/tests/db/statement/dispute/test_dispute_concurrency.py"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "settlement-service/src/settlement/dispute/consistency.py"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "settlement-service/src/settlement/dispute/api.py"
+    }
+  ]
+}
