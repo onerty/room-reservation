@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from dataclasses import replace
+from datetime import UTC, date, datetime
 from typing import Any
 
 import pytest
 from sqlalchemy.engine import Engine
 
+from settlement.source_ingestion.admin import Attribution, resolve_attribution
+
 from .conftest import payment_completed, payment_refunded, scalar, status_changed
 
 pytestmark = pytest.mark.db
+
+STARTED = datetime(2026, 12, 1, tzinfo=UTC)
 
 
 def count(engine: Engine, sql: str, **params: Any) -> int:
@@ -90,19 +95,127 @@ def test_refund_reservation_mismatch_is_conflict(db_engine, outbox, run, rate) -
     assert quarantine(db_engine) == ["CONFLICT:RESERVATION_MISMATCH:OPEN"]
 
 
-def test_refund_before_operation_start_is_conflict(db_engine, outbox, run, rate) -> None:
-    outbox("PAYMENT_COMPLETED", payment_completed())
-    outbox("PAYMENT_COMPLETED", payment_completed(reservation_id=102, payment_id=502))
-    outbox("PAYMENT_REFUNDED", payment_refunded(canceledAt="2026-11-30T23:59:59Z"))
+def test_refund_before_operation_start_is_conflict_for_backfill(
+    db_engine, outbox, run, rate
+) -> None:
+    outbox("SETTLEMENT_BACKFILLED", backfill(amount=100000))
+    outbox("SETTLEMENT_BACKFILLED", backfill(302, paymentId=802, amount=100000))
     outbox(
         "PAYMENT_REFUNDED",
-        payment_refunded(
-            reservation_id=102, payment_id=502, refund_id=702, canceledAt="2026-12-01T00:00:00Z"
+        payment_refunded(301, 801, 711, canceledAt="2026-11-30T23:59:59.999999Z"),
+    )
+    outbox("PAYMENT_REFUNDED", payment_refunded(302, 802, 712, canceledAt="2026-12-01T00:00:00Z"))
+    run(operation_started_at=STARTED)
+    assert quarantine(db_engine) == ["CONFLICT:REFUND_BEFORE_OPERATION_START:OPEN"]
+    assert count(db_engine, "SELECT COUNT(*) FROM source_refund WHERE refund_id = 712") == 1
+    assert count(db_engine, "SELECT COUNT(*) FROM source_refund") == 1
+
+
+def test_runbook_conflict_query_shows_the_backfilled_sum(db_engine, outbox, run, rate) -> None:
+    # U7 NFR7.93: yeogi-batch/README.md의 정산 스키마 조회문을 그대로 실행합니다.
+    from pathlib import Path
+
+    from sqlalchemy import text
+
+    readme = (Path(__file__).parents[4] / "yeogi-batch" / "README.md").read_text()
+    sql = readme.split("<!-- runbook:conflicts -->")[1].split("```sql")[1].split(";")[0]
+    outbox("SETTLEMENT_BACKFILLED", backfill(canceled=True, backfilledRefundAmount=80000))
+    outbox(
+        "PAYMENT_REFUNDED",
+        payment_refunded(301, 801, 711, refundAmount=80000, canceledAt="2026-11-30T00:00:00Z"),
+    )
+    run(operation_started_at=STARTED)
+    with db_engine.connect() as connection:
+        rows = connection.execute(text(sql)).all()
+    assert [tuple(row)[1:] for row in rows] == [(301, 801, "BACKFILL", 80000)]
+
+
+def test_refund_before_operation_start_applies_to_event_transactions(
+    db_engine, outbox, run, rate
+) -> None:
+    # U7 BR6.2: 결제 완료 사건으로 만든 거래의 환불은 초기 반영 합산에 없으므로 그대로 반영합니다.
+    outbox("PAYMENT_COMPLETED", payment_completed())
+    outbox("PAYMENT_REFUNDED", payment_refunded(canceledAt="2026-11-30T23:59:59Z"))
+    run(operation_started_at=STARTED)
+    assert quarantine(db_engine) == []
+    assert count(db_engine, "SELECT SUM(refund_amount) FROM source_refund") == 100000
+
+
+def test_event_refund_before_operation_start_still_cannot_exceed_the_payment(
+    db_engine, outbox, run, rate
+) -> None:
+    outbox("PAYMENT_COMPLETED", payment_completed())
+    outbox(
+        "PAYMENT_REFUNDED", payment_refunded(refundAmount=100001, canceledAt="2026-11-30T00:00:00Z")
+    )
+    run(operation_started_at=STARTED)
+    assert quarantine(db_engine) == ["CONFLICT:REFUND_EXCEEDS_PAYMENT:OPEN"]
+
+
+@pytest.mark.parametrize(
+    ("canceled_at", "refund_amount", "conflict"),
+    [
+        # T 전 환불은 관리자가 지정한 환불에 들어 있으므로 충돌입니다(U7 BR6.2).
+        ("2026-11-30T00:00:00Z", 0, "CONFLICT:REFUND_BEFORE_OPERATION_START:OPEN"),
+        # T 이후 환불은 환불 0 지정 뒤 보류가 풀려 반영됩니다(U7 functional-spec 5절).
+        ("2026-12-02T00:00:00Z", 0, None),
+        # 전액 환불로 지정하면 초과 충돌입니다.
+        ("2026-12-02T00:00:00Z", 80000, "CONFLICT:REFUND_EXCEEDS_PAYMENT:OPEN"),
+    ],
+)
+def test_held_refund_after_admin_attribution(
+    db_engine,
+    session_factory,
+    settings,
+    outbox,
+    run,
+    rate,
+    canceled_at,
+    refund_amount,
+    conflict,
+) -> None:
+    outbox(
+        "SETTLEMENT_BACKFILLED",
+        backfill(
+            canceled=None,
+            backfilledRefundAmount=None,
+            attribution={
+                "status": "NEEDS_REVIEW",
+                "accommodationId": 11,
+                "hostId": 21,
+                "issues": ["CANCEL_UNCERTAIN"],
+            },
         ),
     )
-    run(operation_started_at=datetime(2026, 12, 1, tzinfo=UTC))
-    assert quarantine(db_engine) == ["CONFLICT:REFUND_BEFORE_OPERATION_START:OPEN"]
-    assert count(db_engine, "SELECT COUNT(*) FROM source_refund WHERE refund_id = 702") == 1
+    outbox(
+        "PAYMENT_REFUNDED",
+        payment_refunded(301, 801, 721, refundAmount=80000, canceledAt=canceled_at),
+    )
+    run(operation_started_at=STARTED)
+    assert quarantine(db_engine) == ["HELD:PAYMENT_NOT_INGESTED:OPEN"]
+    assert count(db_engine, "SELECT COUNT(*) FROM source_transaction") == 0
+    with session_factory() as session, session.begin():
+        resolve_attribution(
+            session,
+            replace(settings, operation_started_at=STARTED),
+            review_id=count(db_engine, "SELECT id FROM attribution_review"),
+            resolution="ATTRIBUTE",
+            reason="확인",
+            actor="admin-1",
+            attribution=Attribution(
+                host_id=21,
+                accommodation_id=11,
+                payment_id=801,
+                paid_amount=80000,
+                paid_at=datetime(2026, 10, 1, tzinfo=UTC),
+                check_out_date=date(2026, 12, 10),
+                refund_amount=refund_amount,
+            ),
+        )
+    expected = ["HELD:PAYMENT_NOT_INGESTED:RESOLVED"] + ([conflict] if conflict else [])
+    assert quarantine(db_engine) == expected
+    assert scalar(db_engine, "SELECT origin FROM source_transaction") == "ADMIN"
+    assert count(db_engine, "SELECT COUNT(*) FROM source_refund") == (0 if conflict else 1)
 
 
 def test_cumulative_refund_may_equal_but_not_exceed_payment(db_engine, outbox, run, rate) -> None:

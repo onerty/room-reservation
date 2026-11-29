@@ -20799,3 +20799,3549 @@
 **Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:d1a781fdd18564999e594af8ba78f722408ac6149a9208f98de717817fb8acc4","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:be77d8b7345cb039d547f5c982bb4bb115276a84cc595883fb45b54beb9086bb"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:fec5dc52ea796034a4dbd9ac23e0f8890455b745eb9f87f2a9f19cd0c4792298","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:be77d8b7345cb039d547f5c982bb4bb115276a84cc595883fb45b54beb9086bb"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:3a886b1c96e5546995a4e138fb8a2c49a7cff3f400d4f0bab28fd2d718769ae2","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:be77d8b7345cb039d547f5c982bb4bb115276a84cc595883fb45b54beb9086bb"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:06c133f618223859999d6714600c36918c32dcf2c6b82817b79e994eec7bc25f","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:be77d8b7345cb039d547f5c982bb4bb115276a84cc595883fb45b54beb9086bb"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/code-generation/code-generation-plan.md","id":"R-05","fingerprint":"sha256:2bdc6abfc44f013153cb8b4a14b0bf2996e2c2792deec0e4c30989bc11523258","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:be77d8b7345cb039d547f5c982bb4bb115276a84cc595883fb45b54beb9086bb"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:2404ef8de76851e72a58a73ca3933320545caeae55fd87540238bb2a38f56a7d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:84b386454f9b07753f580828ea17af2250048f56cdc8a7603e69d6fc344649a5"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:355abafa498ecb4181938d34a2ee8ab58c11eb6da20860c00f18cd3e6fa5efff","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:84b386454f9b07753f580828ea17af2250048f56cdc8a7603e69d6fc344649a5"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:509e30d4e4b6ef1c018a31763ea849791a3c8ac940c0c0890b0541e5e1420d0f","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:84b386454f9b07753f580828ea17af2250048f56cdc8a7603e69d6fc344649a5"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:322c5f7c6919243dcec0f6b0ecebe62080fa2b3d29461d9e1ec3e60304adc2ff","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:84b386454f9b07753f580828ea17af2250048f56cdc8a7603e69d6fc344649a5"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:01357b07aea970a7cc746fb2af69bed706cb15d14004fcb2893674a736023c62","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:84b386454f9b07753f580828ea17af2250048f56cdc8a7603e69d6fc344649a5"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/cicd-pipeline.md","id":"R-01","fingerprint":"sha256:8a132078cdfacd7ea7fa49915e1eedaa3d6857dfe732bf6099ef19b301ac8cb7","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:0e7bf6f25f88017a7148539034007e191258fbeedad9fec7ca191b2fc33f9442"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/infrastructure-design/cicd-pipeline.md","id":"R-02","fingerprint":"sha256:56e769a66340474081daecf7110b107039343f04023b103e791abc0dda2f7d0e","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:0e7bf6f25f88017a7148539034007e191258fbeedad9fec7ca191b2fc33f9442"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/nfr-design/security-design.md","id":"R-01","fingerprint":"sha256:27c10d00d1ea969c6f5f06cd3f2c9000eaf861263df4bc9fdf2c406a0fea933a","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:d4d90c4d5e4fb2160c2cd4a9b3a9b3ad4503129cfeaac781b8c83f3f36a2674e"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/nfr-design/security-design.md","id":"R-02","fingerprint":"sha256:8635afcb63df3670161c896e35d4353cff7d6f7f684a213c228dd5d06d13678e","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:d4d90c4d5e4fb2160c2cd4a9b3a9b3ad4503129cfeaac781b8c83f3f36a2674e"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/nfr-design/security-design.md","id":"R-03","fingerprint":"sha256:08840c5f9a62f366dc5cbe6967fc88cf5948c3fc352b8d9430628bc969270929","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:d4d90c4d5e4fb2160c2cd4a9b3a9b3ad4503129cfeaac781b8c83f3f36a2674e"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/nfr-design/security-design.md","id":"R-04","fingerprint":"sha256:45120eef2325f445d1306cbd46316a3cd639a0c1e2c82bc50738727f61f94fc2","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:d4d90c4d5e4fb2160c2cd4a9b3a9b3ad4503129cfeaac781b8c83f3f36a2674e"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/nfr-requirements/security-requirements.md","id":"R-01","fingerprint":"sha256:341a89a921bc8fe95d501b2b6175960353eb0636c01e5991118231e2a30d397a","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:1612e098b92e77b84f496f76095da6ba8cf6c3a9b10cc29c898801e455649bed"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/nfr-requirements/security-requirements.md","id":"R-02","fingerprint":"sha256:40e94d5f465e4d7a170b4853e62ac5a9b749e45936b2f9f18d76e5dcbf2a4f1f","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:1612e098b92e77b84f496f76095da6ba8cf6c3a9b10cc29c898801e455649bed"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/nfr-requirements/security-requirements.md","id":"R-03","fingerprint":"sha256:77e136ebd1f024f4b1ca184b73bcb2e36de3ec5dae533242f06ae856be570d54","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:1612e098b92e77b84f496f76095da6ba8cf6c3a9b10cc29c898801e455649bed"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/nfr-requirements/security-requirements.md","id":"R-04","fingerprint":"sha256:6d42f2fa47a0da21c1b6f7d8136cfde92471800b513ef6a4829e4960b9d62f75","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:1612e098b92e77b84f496f76095da6ba8cf6c3a9b10cc29c898801e455649bed"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u11-settlement-dispute/nfr-requirements/security-requirements.md","id":"R-05","fingerprint":"sha256:1ccc56cce19b65ead654a3a91369616723c7fc06450d26e9727e9237a0de1400","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u11-settlement-dispute/1de8f7fd3c65264b/1.json","digest":"sha256:1612e098b92e77b84f496f76095da6ba8cf6c3a9b10cc29c898801e455649bed"}}]}
 
 ---
+
+## Workflow Parked
+**Timestamp**: 2026-11-29T02:11:31Z
+**Event**: WORKFLOW_PARKED
+**Stage**: functional-design
+**Person Reply**: 1
+**Message Id**: 6d5a5c1c
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T02:11:52Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a843ff90a6e147d51
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-29T02:12:44Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: 698ceec2
+**Open Questions**: afb42fc9, 2e48b65b, e7792707
+
+---
+
+## Workflow Unparked
+**Timestamp**: 2026-11-29T02:12:52Z
+**Event**: WORKFLOW_UNPARKED
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T02:14:42Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-design-questions.md
+**Context**: construction > u7-settlement-backfill > functional-design > functional-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-11-29T02:14:46Z
+**Event**: DECISION_RECORDED
+**Stage**: functional-design
+**Decision**: U7 Q1: 귀속 스냅샷이 없는 기존 예약의 귀속 기준
+**Options**: A. 연결 복원 CONFIRMED (권장) | B. 모두 확인 필요 | C. 사람이 확인한 숙소 목록만 CONFIRMED | X. Other
+**Unit**: u7-settlement-backfill
+**Question Id**: df153f65
+**Question Type**: stage-question
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:c5b9f1923436665e31a52fa5abd4cf0c965e1de44d3fa6af6229e223cb69b90d
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T02:15:01Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: af08dcf5d64ada5fd
+**Message**: A로 진행해 주세요
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-11-29T03:08:49Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: functional-design
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T03:10:03Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a72ce9fedb5726ccd
+**Message**: <analysis>\n**Timeline**\n\n1. **U11 plan approved.** The user replied "1", approving the U11 code-generation plan.\n   - I recorded it with `log answer ... --details "Approve Plan" --message 6d5a5c1c`.\n 
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-29T06:38:32Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: f0d50a75
+**Open Questions**: afb42fc9, 2e48b65b, e7792707, df153f65
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-design-questions.md","entries":{"Q1":"9c70ae1ced48292a"}}
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-11-29T06:38:38Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-design-questions.md
+**Context**: construction > u7-settlement-backfill > functional-design > functional-design-questions.md
+
+---
+
+## Error Logged
+**Timestamp**: 2026-11-29T06:38:39Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-log
+**Command**: aidlc-log engine log answer --stage functional-design --unit u7-settlement-backfill --questions-file aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-design-questions.md --message f0d50a75
+**Error**: Missing --details <text> (or --details-file <file>)
+
+---
+
+## Question Answered
+**Timestamp**: 2026-11-29T06:38:43Z
+**Event**: QUESTION_ANSWERED
+**Stage**: functional-design
+**Details**: Q1: A
+**Unit**: u7-settlement-backfill
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-11-29T06:41:22Z
+**Event**: DECISION_RECORDED
+**Stage**: functional-design
+**Decision**: Q2 운영 시작 전에 이미 결제 완료 사건이 기록된 예약을 초기 반영에서 어떻게 다룰지
+**Options**: A. 건너뛰고 U9 대사·환불 검사 수정,B. 있으면 작업 중단,C. 모두 보내고 충돌은 관리자 처리,X. Other (please specify)
+**Unit**: u7-settlement-backfill
+**Question Id**: 4a5387cd
+**Question Type**: stage-question
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:c1af36f94cf421b1d00527dbcd69a04768d8331f33c4aadfa07d8fe88f4d1db8
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-29T06:41:57Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: f512a11d
+**Open Questions**: afb42fc9, 2e48b65b, e7792707, df153f65, 4a5387cd
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-design-questions.md","entries":{"Q1":"9c70ae1ced48292a","Q2":"9b92d38596add302"}}
+
+---
+
+## Question Answered
+**Timestamp**: 2026-11-29T06:42:05Z
+**Event**: QUESTION_ANSWERED
+**Stage**: functional-design
+**Details**: Q2: A
+**Unit**: u7-settlement-backfill
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T06:43:27Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/entities.md
+**Context**: construction > u7-settlement-backfill > functional-design > entities.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T06:44:09Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/rules.md
+**Context**: construction > u7-settlement-backfill > functional-design > rules.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T06:44:37Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md
+**Context**: construction > u7-settlement-backfill > functional-design > functional-spec.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:44:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: a72b9ae3
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/traceability.json
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-29T06:44:49Z
+**Event**: SENSOR_FAILED
+**Fire id**: a72b9ae3
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/traceability.json
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/functional-design/traceability-a72b9ae3.md
+**Findings count**: 1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:44:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8d1cddd2
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:44:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8d1cddd2
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/entities.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:44:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: eac59a0f
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:44:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: eac59a0f
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/entities.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:44:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: b7ea055e
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:44:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: b7ea055e
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/rules.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:44:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9a2c0c85
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:44:50Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9a2c0c85
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/rules.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:44:50Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6f28b7d8
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:44:50Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6f28b7d8
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md
+**Duration ms**: 88
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:44:50Z
+**Event**: SENSOR_FIRED
+**Fire id**: c772ab91
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:44:50Z
+**Event**: SENSOR_PASSED
+**Fire id**: c772ab91
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md
+**Duration ms**: 77
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-29T06:44:52Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:45dfe47cf728ea096292bd25c021d61f56d647fc15f068c6ed374cb02be63347
+**Request Id**: review:9b28d7a95b83dec298a933cb826d657a
+**Review File**: .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.9b28d7a95b83dec298a933cb826d657a.review.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:45:03Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9a49273a
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:45:03Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9a49273a
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/traceability.json
+**Duration ms**: 83
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-29T06:45:05Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:cae5b439c7cdcfc6c6093f3c1e4fa47da7d1c2e14bcb77c966194886e0e67091
+**Request Id**: review:fc0ad9e1c8734bfe0c73f3b237824778
+**Replaces Request Id**: review:9b28d7a95b83dec298a933cb826d657a
+**Review File**: .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.fc0ad9e1c8734bfe0c73f3b237824778.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T06:45:06Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-29T06:45:15Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:45:21Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:45:25Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:45:52Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T06:48:35Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.fc0ad9e1c8734bfe0c73f3b237824778.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u7-settlement-backfill > 1de8f7fd3c65264b > 1.fc0ad9e1c8734bfe0c73f3b237824778.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T06:48:48Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T06:48:48Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: ac8f8abbb0fc05d8e
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.2b9c0f01d570c63e476108ba1c692a38.review.md=8265cec20df8ac643c7678dd78a0a8ee89043ab9a4face3cdf4a4f5154a3de33; .aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.de740f14adb14064670128120e95f90e.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.7766eb1c7bba1d8c214c971bd1fae94e.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.9b28d7a95b83dec298a933cb826d657a.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.fc0ad9e1c8734bfe0c73f3b237824778.review.md=fe3086865183b748d05769e2c9a9be238a184e5afcc7f840487b154ce6e09739
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-29T06:48:58Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:cae5b439c7cdcfc6c6093f3c1e4fa47da7d1c2e14bcb77c966194886e0e67091
+**Artifact Fingerprint**: sha256:cae5b439c7cdcfc6c6093f3c1e4fa47da7d1c2e14bcb77c966194886e0e67091
+**Request Id**: review:fc0ad9e1c8734bfe0c73f3b237824778
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:3bcc8a4b09626f8290d73936068cd673eaa9edb4a1652ca91765bf8ea8ad38cf
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-29T06:49:20Z
+**Event**: UNIT_STARTED
+**Stage**: functional-design
+**Unit**: u7-settlement-backfill
+**Run floor**: STAGE_STARTED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-29T06:49:20Z
+**Event**: UNIT_COMPLETED
+**Stage**: functional-design
+**Unit**: u7-settlement-backfill
+**Run floor**: STAGE_STARTED:2026-11-28T07:06:36Z#2
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:50:46Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: <project-dir>/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:47Z
+**Event**: SENSOR_FIRED
+**Fire id**: 49da22fa
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:47Z
+**Event**: SENSOR_PASSED
+**Fire id**: 49da22fa
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/observability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:47Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3daf4fa3
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:47Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3daf4fa3
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/observability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:47Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6e835ede
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:47Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6e835ede
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/performance-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:47Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5c0eef78
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5c0eef78
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/performance-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: a0d62dad
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_PASSED
+**Fire id**: a0d62dad
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/reliability-requirements.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7a2bf4a5
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7a2bf4a5
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/reliability-requirements.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: e340f142
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_PASSED
+**Fire id**: e340f142
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/scalability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: 69effd7b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_PASSED
+**Fire id**: 69effd7b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/scalability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: e75829dd
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_PASSED
+**Fire id**: e75829dd
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: 763c2dbd
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: 763c2dbd
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: caf0e731
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/tech-stack-decisions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: caf0e731
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/tech-stack-decisions.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: f3494a25
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/tech-stack-decisions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: f3494a25
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/tech-stack-decisions.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5192cecb
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/traceability.json
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-11-29T06:50:49Z
+**Event**: SENSOR_FAILED
+**Fire id**: 5192cecb
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/traceability.json
+**Detail path**: aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/sensors/nfr-requirements/traceability-5192cecb.md
+**Findings count**: 8
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:50:58Z
+**Event**: SENSOR_FIRED
+**Fire id**: 758fc5a2
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:50:58Z
+**Event**: SENSOR_PASSED
+**Fire id**: 758fc5a2
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/traceability.json
+**Duration ms**: 76
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-29T06:51:07Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:7ced79581332f66d3a51a343000b0453e0845782b2ba043d352ecc8425b3b315
+**Request Id**: review:81cf4310ec0e7cecb8d635ae498cf1ad
+**Review File**: .aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/1de8f7fd3c65264b/1.81cf4310ec0e7cecb8d635ae498cf1ad.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T06:51:08Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-29T06:51:16Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:52:01Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:52:03Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:52:06Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T06:52:52Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/1de8f7fd3c65264b/1.81cf4310ec0e7cecb8d635ae498cf1ad.review.md
+**Context**: .aidlc-engine > reviews > nfr-requirements > units > u7-settlement-backfill > 1de8f7fd3c65264b > 1.81cf4310ec0e7cecb8d635ae498cf1ad.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T06:53:01Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T06:53:01Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a18d97e65c2b4d9d0
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.2b9c0f01d570c63e476108ba1c692a38.review.md=8265cec20df8ac643c7678dd78a0a8ee89043ab9a4face3cdf4a4f5154a3de33; .aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.de740f14adb14064670128120e95f90e.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.7766eb1c7bba1d8c214c971bd1fae94e.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.9b28d7a95b83dec298a933cb826d657a.review.md=absent; .aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/1de8f7fd3c65264b/1.81cf4310ec0e7cecb8d635ae498cf1ad.review.md=f776fd070f72d94a678c02b87c92ee105e8d060c7a81ba1bad58277d5201edb8
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-29T06:53:13Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:7ced79581332f66d3a51a343000b0453e0845782b2ba043d352ecc8425b3b315
+**Artifact Fingerprint**: sha256:7ced79581332f66d3a51a343000b0453e0845782b2ba043d352ecc8425b3b315
+**Request Id**: review:81cf4310ec0e7cecb8d635ae498cf1ad
+**Review Record**: .aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:443812dccb515c0cbc4b89845274879828e55821c5d64e2be7e9ef1d973dae63
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-29T06:53:16Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-requirements
+**Unit**: u7-settlement-backfill
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-29T06:53:17Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-requirements
+**Unit**: u7-settlement-backfill
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:54:27Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir>/nfr-design/logical-components.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4f1d44ca
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/logical-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4f1d44ca
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/logical-components.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3e720a41
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/logical-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3e720a41
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/logical-components.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: 459f2570
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/observability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: 459f2570
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/observability-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: cb07690b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/observability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: cb07690b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/observability-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: 45cfb0ea
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: 45cfb0ea
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/performance-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: 52f1e8a8
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: 52f1e8a8
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/performance-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: 828a7c64
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/reliability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: 828a7c64
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/reliability-design.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: f845861d
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/reliability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: f845861d
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/reliability-design.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: a213ff95
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/scalability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: a213ff95
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/scalability-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: 672d6286
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/scalability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: 672d6286
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/scalability-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: b9be7a68
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: b9be7a68
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 2db5b0da
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: 2db5b0da
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T06:54:39Z
+**Event**: SENSOR_FIRED
+**Fire id**: 452e0349
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T06:54:40Z
+**Event**: SENSOR_PASSED
+**Fire id**: 452e0349
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/traceability.json
+**Duration ms**: 75
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-29T06:54:42Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:92e861a719cf3fb942bec9d96555ac14b11ac935334ceec71e41357acb83a021
+**Request Id**: review:89b309ff37364d78e92ed303b18deff1
+**Review File**: .aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.89b309ff37364d78e92ed303b18deff1.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-29T06:54:50Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:55:02Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:55:08Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:55:26Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:55:29Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:55:46Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T06:56:32Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T06:59:34Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.89b309ff37364d78e92ed303b18deff1.review.md
+**Context**: .aidlc-engine > reviews > nfr-design > units > u7-settlement-backfill > 1de8f7fd3c65264b > 1.89b309ff37364d78e92ed303b18deff1.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T06:59:48Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T06:59:48Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a9fef4f70a6578aea
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.2b9c0f01d570c63e476108ba1c692a38.review.md=8265cec20df8ac643c7678dd78a0a8ee89043ab9a4face3cdf4a4f5154a3de33; .aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.de740f14adb14064670128120e95f90e.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.7766eb1c7bba1d8c214c971bd1fae94e.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.9b28d7a95b83dec298a933cb826d657a.review.md=absent; .aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.89b309ff37364d78e92ed303b18deff1.review.md=11e28f774ee069a023dbb92f648ea57deb868664dca3708a468fb04d8ed06071
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-29T06:59:57Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:92e861a719cf3fb942bec9d96555ac14b11ac935334ceec71e41357acb83a021
+**Artifact Fingerprint**: sha256:92e861a719cf3fb942bec9d96555ac14b11ac935334ceec71e41357acb83a021
+**Request Id**: review:89b309ff37364d78e92ed303b18deff1
+**Review Record**: .aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:f14429d26656b3a02cdd887a721e12c897e68c3702ded71765a61c312a7b5f3c
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-29T07:00:01Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-design
+**Unit**: u7-settlement-backfill
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-29T07:00:01Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-design
+**Unit**: u7-settlement-backfill
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:00:51Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: infrastructure-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:00:51Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3d25f828
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:00:51Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3d25f828
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:00:51Z
+**Event**: SENSOR_FIRED
+**Fire id**: d4e5904c
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:00:51Z
+**Event**: SENSOR_PASSED
+**Fire id**: d4e5904c
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:00:51Z
+**Event**: SENSOR_FIRED
+**Fire id**: 222f40d1
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:00:51Z
+**Event**: SENSOR_PASSED
+**Fire id**: 222f40d1
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:00:51Z
+**Event**: SENSOR_FIRED
+**Fire id**: 805db73e
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:00:52Z
+**Event**: SENSOR_PASSED
+**Fire id**: 805db73e
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:00:52Z
+**Event**: SENSOR_FIRED
+**Fire id**: a05cd7d1
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:00:52Z
+**Event**: SENSOR_PASSED
+**Fire id**: a05cd7d1
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/monitoring-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:00:52Z
+**Event**: SENSOR_FIRED
+**Fire id**: ba2a8f99
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:00:52Z
+**Event**: SENSOR_PASSED
+**Fire id**: ba2a8f99
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/monitoring-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:01:02Z
+**Event**: SENSOR_FIRED
+**Fire id**: da4f5b3a
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:01:02Z
+**Event**: SENSOR_PASSED
+**Fire id**: da4f5b3a
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/traceability.json
+**Duration ms**: 75
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-29T07:01:04Z
+**Event**: REVIEW_REQUESTED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:5a5ab87b4f801abbd7a0825c7381fd5072018bf49222cc7e1ee1145426e7c162
+**Request Id**: review:063e82f593b3760592dcbd3d64e76210
+**Review File**: .aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.063e82f593b3760592dcbd3d64e76210.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-29T07:01:11Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:01:39Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: infrastructure-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:01:43Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: infrastructure-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:01:50Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: infrastructure-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:01:58Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: infrastructure-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T07:02:34Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.063e82f593b3760592dcbd3d64e76210.review.md
+**Context**: .aidlc-engine > reviews > infrastructure-design > units > u7-settlement-backfill > 1de8f7fd3c65264b > 1.063e82f593b3760592dcbd3d64e76210.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T07:02:43Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T07:02:44Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: aad4972cb1abb91f0
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.2b9c0f01d570c63e476108ba1c692a38.review.md=8265cec20df8ac643c7678dd78a0a8ee89043ab9a4face3cdf4a4f5154a3de33; .aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.de740f14adb14064670128120e95f90e.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.7766eb1c7bba1d8c214c971bd1fae94e.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.9b28d7a95b83dec298a933cb826d657a.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.063e82f593b3760592dcbd3d64e76210.review.md=039b66566e3239f3f7343ae2c19fe7694ad072226169585238a207e0e7c070a7
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-29T07:02:50Z
+**Event**: REVIEW_COMPLETED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:5a5ab87b4f801abbd7a0825c7381fd5072018bf49222cc7e1ee1145426e7c162
+**Artifact Fingerprint**: sha256:5a5ab87b4f801abbd7a0825c7381fd5072018bf49222cc7e1ee1145426e7c162
+**Request Id**: review:063e82f593b3760592dcbd3d64e76210
+**Review Record**: .aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.json
+**Review Record Digest**: sha256:4739b9b531ca4f5ba4f24e0b9e95163475a0470c8d2a424e59719e5390bfee7e
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-29T07:02:54Z
+**Event**: UNIT_STARTED
+**Stage**: infrastructure-design
+**Unit**: u7-settlement-backfill
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-29T07:02:54Z
+**Event**: UNIT_COMPLETED
+**Stage**: infrastructure-design
+**Unit**: u7-settlement-backfill
+**Run floor**: STAGE_JUMPED:2026-11-28T07:06:36Z#2
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-29T07:03:07Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: R=aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u6-reservation-expiry/code-generation; sed -n 200,260p $R/code-generation-plan.md; sed -
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: u7-settlement-backfill
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T07:03:52Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-generation-plan.md
+**Context**: construction > u7-settlement-backfill > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T07:04:04Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/unit-test-instructions.md
+**Context**: construction > u7-settlement-backfill > code-generation > unit-test-instructions.md
+
+---
+
+## Question Asked
+**Timestamp**: 2026-11-29T07:04:11Z
+**Event**: QUESTION_ASKED
+**Question Id**: 7aff6950
+**Question Type**: plan-approval
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:c003b72d11158b3cabf626689079a8a54b3875ce0733f63eb34b30e018473bd4
+**Stage**: code-generation
+**Unit**: u7-settlement-backfill
+**Ask Id**: 9c4cab74fc07218c9b23ff965647aca0
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: 79a5949a06ea57f2e81fb9bb4a96d991d8ea6ebbbc1d777c33c305210eca26d9
+**Questions File**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-generation-questions.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T07:04:23Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a2c6f4348e088998f
+**Message**: 1
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-29T07:06:27Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: c955978d
+**Open Questions**: afb42fc9, 2e48b65b, e7792707, df153f65, 4a5387cd, 7aff6950
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-generation-questions.md","entries":{"Plan Approval":"c0ca3238ca3795cf"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T07:06:45Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: abeaad2c9b3689fee
+**Message**: 네, 1~12번 그대로 진행해 주세요
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-29T07:07:09Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: e7000f70
+**Open Questions**: afb42fc9, 2e48b65b, e7792707, df153f65, 4a5387cd, 7aff6950
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-generation-questions.md","entries":{"Plan Approval":"c0ca3238ca3795cf"}}
+
+---
+
+## Question Answered
+**Timestamp**: 2026-11-29T07:07:15Z
+**Event**: QUESTION_ANSWERED
+**Stage**: code-generation
+**Details**: Request Changes
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u7-settlement-backfill
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Asked By**: engine
+**User Input**: U7 정책 변경(Q3). 결제 완료 사건이 없는 결제 COMPLETED 건은 NEEDS_REVIEW(CANCEL_UNCERTAIN). Functional Design부터 고치고 다시 리뷰, NFR·인프라·계획을 맞춰 재승인 요청. 안전장치 설정 두 개와 관련 전제 거부 제거. 전문은 사람이 확인한 변경 요청 1~12번
+**Person Reply**: pbcopy < /private/tmp/claude-501/-Users-joo-Documents-GitHub-room-reservation-fork/92ecb431-878f-4bdf-8a3e-27109ee482fe/scratchpad/u7-request-changes.txt\n네
+**Message Id**: e7000f70
+**Unit**: u7-settlement-backfill
+
+---
+
+## Gate Rejected
+**Timestamp**: 2026-11-29T07:07:45Z
+**Event**: GATE_REJECTED
+**Stage**: functional-design
+**Gate Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Scope**: unit-end
+**Unit**: u7-settlement-backfill
+**Reopen**: jump
+**Feedback**: Reopened Functional Design for unit u7-settlement-backfill (/aidlc --stage functional-design).
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-11-29T07:08:40Z
+**Event**: DECISION_RECORDED
+**Stage**: functional-design
+**Decision**: Q3 U5 이전 취소와 구분할 수 없는 결제 COMPLETED 건을 어떻게 보낼지
+**Options**: A. NEEDS_REVIEW(CANCEL_UNCERTAIN),B. CONFIRMED와 실행 전 확인 설정,X. Other (please specify)
+**Unit**: u7-settlement-backfill
+**Question Id**: 6da294da
+**Question Type**: stage-question
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:ed390b85860c95bbeaf548735a2d250609b5026603e59b16c8c25294690e0e19
+
+---
+
+## Question Answered
+**Timestamp**: 2026-11-29T07:08:40Z
+**Event**: QUESTION_ANSWERED
+**Stage**: functional-design
+**Details**: Q3: A
+**Unit**: u7-settlement-backfill
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: b77582f8
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: b77582f8
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/traceability.json
+**Duration ms**: 77
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8d67f705
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8d67f705
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/entities.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7ed37fee
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7ed37fee
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/entities.md
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: d0caea0c
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: d0caea0c
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/rules.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: b9535b1d
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: b9535b1d
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/rules.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: b3f2be31
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:08:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: b3f2be31
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:08:42Z
+**Event**: SENSOR_FIRED
+**Fire id**: d083fc70
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:08:42Z
+**Event**: SENSOR_PASSED
+**Fire id**: d083fc70
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md
+**Duration ms**: 72
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-29T07:08:53Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Recovery**: stale-receipt
+**Recovery Cause**: artifact
+**Artifact Fingerprint**: sha256:efe3068e09f4ac722c15129fb838f78e8a9942c796f3462261d1a2d068406a34
+**Request Id**: review:599d1d7c458987056b1f747c1a1e9091
+**Review File**: .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.599d1d7c458987056b1f747c1a1e9091.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-29T07:09:04Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:09:10Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:09:37Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:09:53Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:09:56Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:09:58Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:10:00Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:11:07Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: functional-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T07:11:39Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.599d1d7c458987056b1f747c1a1e9091.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u7-settlement-backfill > f3a060d2ee6be476 > 1.599d1d7c458987056b1f747c1a1e9091.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T07:11:50Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T07:11:50Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: ac3a072649827280f
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.2b9c0f01d570c63e476108ba1c692a38.review.md=8265cec20df8ac643c7678dd78a0a8ee89043ab9a4face3cdf4a4f5154a3de33; .aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.de740f14adb14064670128120e95f90e.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.7766eb1c7bba1d8c214c971bd1fae94e.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.9b28d7a95b83dec298a933cb826d657a.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.599d1d7c458987056b1f747c1a1e9091.review.md=5193d88dfe7db6a46bd03bcfb7a58aa54b12883f67481c1e167cf04e11ad456b
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-29T07:12:13Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:efe3068e09f4ac722c15129fb838f78e8a9942c796f3462261d1a2d068406a34
+**Artifact Fingerprint**: sha256:efe3068e09f4ac722c15129fb838f78e8a9942c796f3462261d1a2d068406a34
+**Request Id**: review:599d1d7c458987056b1f747c1a1e9091
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json
+**Review Record Digest**: sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-29T07:12:17Z
+**Event**: UNIT_STARTED
+**Stage**: functional-design
+**Unit**: u7-settlement-backfill
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-29T07:12:17Z
+**Event**: UNIT_COMPLETED
+**Stage**: functional-design
+**Unit**: u7-settlement-backfill
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:27Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8dd19d01
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:27Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8dd19d01
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/observability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:27Z
+**Event**: SENSOR_FIRED
+**Fire id**: 46ca6668
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/observability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:27Z
+**Event**: SENSOR_PASSED
+**Fire id**: 46ca6668
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/observability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:27Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0f9ff51d
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:27Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0f9ff51d
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/performance-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:27Z
+**Event**: SENSOR_FIRED
+**Fire id**: d3708fe7
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/performance-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:27Z
+**Event**: SENSOR_PASSED
+**Fire id**: d3708fe7
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/performance-requirements.md
+**Duration ms**: 74
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:27Z
+**Event**: SENSOR_FIRED
+**Fire id**: aefbce8b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: aefbce8b
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/reliability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: e3509cf1
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/reliability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: e3509cf1
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/reliability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: a23dc66e
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: a23dc66e
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/scalability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8aa4165b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/scalability-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8aa4165b
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/scalability-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: 23fa76e4
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: 23fa76e4
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: ee8b115a
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: ee8b115a
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: cd14c104
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/tech-stack-decisions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: cd14c104
+**Sensor ID**: required-sections
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/tech-stack-decisions.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: 78d1a2ff
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/tech-stack-decisions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: 78d1a2ff
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/tech-stack-decisions.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:12:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: 17aea28b
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:12:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: 17aea28b
+**Sensor ID**: traceability
+**Stage slug**: nfr-requirements
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/traceability.json
+**Duration ms**: 75
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-29T07:12:31Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Recovery**: stale-receipt
+**Recovery Cause**: artifact
+**Artifact Fingerprint**: sha256:6abd2b5b5090a243ff5f3ed859ad1adc298e33ca97ad72e8907efab213ecc14c
+**Request Id**: review:f489ee3e910fc93c579f3380579a878c
+**Review File**: .aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.f489ee3e910fc93c579f3380579a878c.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-29T07:12:38Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:12:57Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:12:59Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-requirements
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T07:13:23Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.f489ee3e910fc93c579f3380579a878c.review.md
+**Context**: .aidlc-engine > reviews > nfr-requirements > units > u7-settlement-backfill > f3a060d2ee6be476 > 1.f489ee3e910fc93c579f3380579a878c.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T07:13:29Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T07:13:29Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a26d28ed2d0b8995c
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.2b9c0f01d570c63e476108ba1c692a38.review.md=8265cec20df8ac643c7678dd78a0a8ee89043ab9a4face3cdf4a4f5154a3de33; .aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.de740f14adb14064670128120e95f90e.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.7766eb1c7bba1d8c214c971bd1fae94e.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.9b28d7a95b83dec298a933cb826d657a.review.md=absent; .aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.f489ee3e910fc93c579f3380579a878c.review.md=302ed90bed2fee8a8db85b99aa5c0e8a65ff91a712080efe8e472272eb487bd2
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-29T07:14:08Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-requirements
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:6abd2b5b5090a243ff5f3ed859ad1adc298e33ca97ad72e8907efab213ecc14c
+**Artifact Fingerprint**: sha256:6abd2b5b5090a243ff5f3ed859ad1adc298e33ca97ad72e8907efab213ecc14c
+**Request Id**: review:f489ee3e910fc93c579f3380579a878c
+**Review Record**: .aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json
+**Review Record Digest**: sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-29T07:14:11Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-requirements
+**Unit**: u7-settlement-backfill
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-29T07:14:11Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-requirements
+**Unit**: u7-settlement-backfill
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_FIRED
+**Fire id**: fa51c726
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_PASSED
+**Fire id**: fa51c726
+**Sensor ID**: traceability
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/traceability.json
+**Duration ms**: 75
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_FIRED
+**Fire id**: 166ab3e0
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/logical-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_PASSED
+**Fire id**: 166ab3e0
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/logical-components.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5eed6984
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/logical-components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5eed6984
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/logical-components.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_FIRED
+**Fire id**: 70eb0ec5
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/observability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_PASSED
+**Fire id**: 70eb0ec5
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/observability-design.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9527eab6
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/observability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9527eab6
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/observability-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:22Z
+**Event**: SENSOR_FIRED
+**Fire id**: 88460dee
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: 88460dee
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/performance-design.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: 36868625
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/performance-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: 36868625
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/performance-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: ae8e32e3
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/reliability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: ae8e32e3
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/reliability-design.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3557db9d
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/reliability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3557db9d
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/reliability-design.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: c2173037
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/scalability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: c2173037
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/scalability-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: 61b10d2d
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/scalability-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: 61b10d2d
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/scalability-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: a071bf73
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: a071bf73
+**Sensor ID**: required-sections
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:14:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1a5c01f4
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:14:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1a5c01f4
+**Sensor ID**: upstream-coverage
+**Stage slug**: nfr-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md
+**Duration ms**: 72
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-29T07:14:26Z
+**Event**: REVIEW_REQUESTED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Recovery**: stale-receipt
+**Recovery Cause**: artifact
+**Artifact Fingerprint**: sha256:a853da3fdca76f0c115345b5a59dc79a6ca9347f4583001887303c5a378659ec
+**Request Id**: review:bb46a5b4b87a5e32077770901d0316e0
+**Review File**: .aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.bb46a5b4b87a5e32077770901d0316e0.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-29T07:14:33Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:15:14Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: <project-dir> (unit u7-settlement-backfill)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:15:43Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: nfr-design
+**Tool**: Bash
+**Details**: . (unit u7-settlement-backfill)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T07:16:34Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.bb46a5b4b87a5e32077770901d0316e0.review.md
+**Context**: .aidlc-engine > reviews > nfr-design > units > u7-settlement-backfill > f3a060d2ee6be476 > 1.bb46a5b4b87a5e32077770901d0316e0.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T07:16:43Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T07:16:43Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: aa56160eb0b2e37e7
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.2b9c0f01d570c63e476108ba1c692a38.review.md=8265cec20df8ac643c7678dd78a0a8ee89043ab9a4face3cdf4a4f5154a3de33; .aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.de740f14adb14064670128120e95f90e.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.7766eb1c7bba1d8c214c971bd1fae94e.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.9b28d7a95b83dec298a933cb826d657a.review.md=absent; .aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.bb46a5b4b87a5e32077770901d0316e0.review.md=2d09746232140e2f9169ada94b25b8542158b13e474f4e4354bfdf4c6a3dab5e
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-29T07:17:16Z
+**Event**: REVIEW_COMPLETED
+**Stage**: nfr-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:a853da3fdca76f0c115345b5a59dc79a6ca9347f4583001887303c5a378659ec
+**Artifact Fingerprint**: sha256:a853da3fdca76f0c115345b5a59dc79a6ca9347f4583001887303c5a378659ec
+**Request Id**: review:bb46a5b4b87a5e32077770901d0316e0
+**Review Record**: .aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json
+**Review Record Digest**: sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-29T07:17:19Z
+**Event**: UNIT_STARTED
+**Stage**: nfr-design
+**Unit**: u7-settlement-backfill
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-29T07:17:19Z
+**Event**: UNIT_COMPLETED
+**Stage**: nfr-design
+**Unit**: u7-settlement-backfill
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:17:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: df88bc71
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:17:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: df88bc71
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/traceability.json
+**Duration ms**: 76
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:17:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0d5fae1b
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:17:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0d5fae1b
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:17:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 728da6db
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:17:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: 728da6db
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 73
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:17:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 27005ad9
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:17:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: 27005ad9
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:17:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8e92d4d9
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/infrastructure-specification.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:17:31Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8e92d4d9
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/infrastructure-specification.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:17:31Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4f1a6975
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:17:31Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4f1a6975
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/monitoring-design.md
+**Duration ms**: 72
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:17:31Z
+**Event**: SENSOR_FIRED
+**Fire id**: f5e7ed0b
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/monitoring-design.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:17:31Z
+**Event**: SENSOR_PASSED
+**Fire id**: f5e7ed0b
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/monitoring-design.md
+**Duration ms**: 73
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-29T07:17:33Z
+**Event**: REVIEW_REQUESTED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Recovery**: stale-receipt
+**Recovery Cause**: artifact
+**Artifact Fingerprint**: sha256:5902297047a432c61ebcfe728ee49e33c4ac87cd6c2bc6e71b6d048862c24025
+**Request Id**: review:44661cb113523e636d3cdf37fb25a096
+**Review File**: .aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.44661cb113523e636d3cdf37fb25a096.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-29T07:17:41Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:18:19Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: infrastructure-design
+**Tool**: Bash
+**Details**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/github-tracking.md (unit u7-settlement-backfill)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T07:18:35Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.44661cb113523e636d3cdf37fb25a096.review.md
+**Context**: .aidlc-engine > reviews > infrastructure-design > units > u7-settlement-backfill > f3a060d2ee6be476 > 1.44661cb113523e636d3cdf37fb25a096.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T07:18:39Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T07:18:39Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a42a3781b8b8cb123
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.2b9c0f01d570c63e476108ba1c692a38.review.md=8265cec20df8ac643c7678dd78a0a8ee89043ab9a4face3cdf4a4f5154a3de33; .aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.de740f14adb14064670128120e95f90e.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.7766eb1c7bba1d8c214c971bd1fae94e.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.9b28d7a95b83dec298a933cb826d657a.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.44661cb113523e636d3cdf37fb25a096.review.md=c863f413fe433e1d00fbe228b3edb324278dda15fac2ea9a18873262e7185557
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-29T07:19:04Z
+**Event**: REVIEW_COMPLETED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:5902297047a432c61ebcfe728ee49e33c4ac87cd6c2bc6e71b6d048862c24025
+**Artifact Fingerprint**: sha256:5902297047a432c61ebcfe728ee49e33c4ac87cd6c2bc6e71b6d048862c24025
+**Request Id**: review:44661cb113523e636d3cdf37fb25a096
+**Review Record**: .aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json
+**Review Record Digest**: sha256:055fa8bf70444860f25d4176ae7a9532ec1c018915a7a0dad85fe629e4d586b8
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-29T07:19:08Z
+**Event**: UNIT_STARTED
+**Stage**: infrastructure-design
+**Unit**: u7-settlement-backfill
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-29T07:19:08Z
+**Event**: UNIT_COMPLETED
+**Stage**: infrastructure-design
+**Unit**: u7-settlement-backfill
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Question Asked
+**Timestamp**: 2026-11-29T07:19:13Z
+**Event**: QUESTION_ASKED
+**Question Id**: f9c6df1f
+**Question Type**: plan-approval
+**Question Chat**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Question Shows**: sha256:d015a2f6ad08736dfad878ad15d807eddd87d9030db29c7e926ab5fdebd9664d
+**Stage**: code-generation
+**Unit**: u7-settlement-backfill
+**Ask Id**: 9f5de2ab49955fce69e32733e3d0ee10
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: 79a5949a06ea57f2e81fb9bb4a96d991d8ea6ebbbc1d777c33c305210eca26d9
+**Questions File**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-generation-questions.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-11-29T07:21:45Z
+**Event**: HUMAN_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: person
+**Source**: typed
+**Message Id**: b1897220
+**Open Questions**: afb42fc9, 2e48b65b, e7792707, df153f65, 4a5387cd, 6da294da, f9c6df1f
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-generation-questions.md","entries":{"Plan Approval":"41b05a68927bf52a"}}
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-11-29T07:21:48Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: Approve Plan
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u7-settlement-backfill
+**Intent**: 01a21caf-6457-72ea-bf7c-73990ad4e95c
+**Directive Epoch**: sha256:aed0b2b868fd1f23c2d702aa8f36bdcff5f98c7d488c11c5a6d8bb37cb13bec1
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+**Approval Fingerprint**: sha256:v3:e18a1500fa5cff60c11a5d351ff612ca20765d1111e77e87dacf88bb0b815dca
+**Questions File**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-generation-questions.md
+**Questions SHA-256**: f1814bc568df5f19f39ed62a2bdd0e03b19f0da13851c3b36acecac273decf67
+**Prompt SHA-256**: 577d45bdf7699a5464748c39e9735bee327bbe1734df21cc70db6a2e391818f4
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Asked By**: engine
+**Person Reply**: 1
+**Message Id**: b1897220
+**Unit**: u7-settlement-backfill
+**Git Name**: hceel
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T07:37:02Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a9f5993bb9f351bcd
+**Message**: U7 기존 데이터 초기 반영을 PR까지 마치는 것이 목표입니다. 구현과 U7 시험은 통과해 커밋했고 전체 검증을 실행 중입니다. 다음은 검증 결과를 확인하고 기준선 키트를 실행하는 것입니다.
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T07:39:37Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:41:20Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5f85bfbb
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:41:20Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5f85bfbb
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/traceability.json
+**Duration ms**: 81
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-11-29T07:41:20Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7796a71d
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-11-29T07:41:20Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7796a71d
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-summary.md
+**Duration ms**: 73
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-29T07:41:31Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: rules-arriving
+**Tool**: Bash
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-29T07:41:53Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u6-reservation-expiry
+**Checkpoint**: review-receipt
+**Changed**: scripts/e2e/run-e2e.sh, yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationExpireTasklet.java, yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ExpiryFixture.java, yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireCharacterizationTest.java
+**Recorded**: sha256:4839bdf95acb5e8c8e36ece238162921295f2801775b2daf2f3b48baf7aa5ce5
+**Current**: sha256:c0b62f9918433fff06b758f456a7226239311e71c4e55fed5f977be7d0550a05
+**Details**: scripts/e2e/run-e2e.sh, yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationExpireTasklet.java, yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ExpiryFixture.java, yeogi-batch/src/test/java/com/onerty/yeogi/batch/reservation/ReservationExpireCharacterizationTest.java changed after the reservation expiry Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-29T07:41:53Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u5-payment-integrity
+**Checkpoint**: review-receipt
+**Changed**: scripts/baseline/run-scenarios.sh, scripts/e2e/run-e2e.sh, settlement-service/src/settlement/source_ingestion/source.py, settlement-service/tests/db/source_ingestion/test_reconciliation.py, settlement-service/tests/e2e/test_skeleton.py, yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentFlowTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/payment/PaymentLockTimeoutTest.java, yeogi-customer/src/test/java/com/onerty/yeogi/customer/reservation/SettlementE2eProducerTest.java
+**Recorded**: sha256:31b0221f97e93e6d5b42f6e5b9758a5647cb9161fa0d775efcd31b3a96959649
+**Current**: sha256:9132bebd8235ce5311df508aa8af5c3c0ed63a368839a657a7faf48104d3158e
+**Details**: The payment integrity Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-29T07:41:53Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u10-settlement-statement
+**Checkpoint**: review-receipt
+**Changed**: settlement-service/pyproject.toml, settlement-service/src/settlement/statement/__main__.py, settlement-service/src/settlement/statement/api.py, settlement-service/src/settlement/statement/consistency.py, settlement-service/src/settlement/statement/generation.py, settlement-service/src/settlement/statement/views.py, settlement-service/tests/db/statement/test_api.py, settlement-service/tests/db/statement/test_jobs.py, settlement-service/tests/db/statement/test_payout_and_concurrency.py
+**Recorded**: sha256:af3505527380858ff4289d6fefe534e78491d4d67c01441686c73de7f2dcb046
+**Current**: sha256:27fe371183c35286188c18e0055bb674a8a8a37e97975cd96485bab8fab9e892
+**Details**: settlement-service/pyproject.toml, settlement-service/src/settlement/statement/__main__.py, settlement-service/src/settlement/statement/api.py, settlement-service/src/settlement/statement/consistency.py, settlement-service/src/settlement/statement/generation.py, settlement-service/src/settlement/statement/views.py, settlement-service/tests/db/statement/test_api.py, settlement-service/tests/db/statement/test_jobs.py, settlement-service/tests/db/statement/test_payout_and_concurrency.py changed after the settlement statement Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-29T07:41:53Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u9-source-ingestion
+**Checkpoint**: review-receipt
+**Changed**: scripts/e2e/run-e2e.sh, scripts/verify.sh, settlement-service/README.md, settlement-service/migrations/env.py, settlement-service/pyproject.toml, settlement-service/src/settlement/source_ingestion/api.py, settlement-service/src/settlement/source_ingestion/handlers.py, settlement-service/src/settlement/source_ingestion/ingest.py, settlement-service/src/settlement/source_ingestion/source.py, settlement-service/src/settlement/startup.py (and 9 more)
+**Recorded**: sha256:65a6819471f92a1b69662db2735ff7247d8e6ddd00d9b209f8c941c522bcbc65
+**Current**: sha256:d5b9fa180a03caa3a3135e0cabc11165dfa5ca8c11ef513a77107f3c353ba021
+**Details**: The source ingestion Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-11-29T07:41:53Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u8-commission-policy
+**Checkpoint**: review-receipt
+**Changed**: scripts/verify-settlement.sh, scripts/verify.sh, settlement-service/.gitignore, settlement-service/.python-version, settlement-service/README.md, settlement-service/alembic.ini, settlement-service/migrations/env.py, settlement-service/pyproject.toml, settlement-service/src/settlement/auth.py, settlement-service/src/settlement/startup.py (and 3 more)
+**Recorded**: sha256:90dbce56b563acff1c96198ba66373103899edeec6e56463a6499a655cb6a3f8
+**Current**: sha256:694509fcec2ebd1673aba287fc81e43649b516504a9d798b20b561b0fbc7ce54
+**Details**: The commission policy Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-11-29T07:41:53Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:d23d8f7987f051a0bb0138f9c652c86f06069517762cc59a663a71e48729c571
+**Request Id**: review:ac4ef52a0dab24d9452cd2aed3e11132
+**Source Fingerprint**: faf1216ef411b4b3992b07fa3827bbf5dcbae8734f07172286e7525e18647ac9
+**Unit Source Fingerprint**: sha256:83e7aab60d8e40b4e5a774dcad71c48a35030a40e891f9c14145a0531149041d
+**Review File**: .aidlc-engine/reviews/code-generation/units/u7-settlement-backfill/f3a060d2ee6be476/1.ac4ef52a0dab24d9452cd2aed3e11132.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T07:41:53Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-11-29T07:42:05Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-11-29T07:42:56Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: state-transition
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Tool**: Bash
+**Details**: dynamic shell command beyond guard inspection
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-11-29T07:44:04Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261127-host-settlement-spec/.aidlc-engine/reviews/code-generation/units/u7-settlement-backfill/f3a060d2ee6be476/1.ac4ef52a0dab24d9452cd2aed3e11132.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u7-settlement-backfill > f3a060d2ee6be476 > 1.ac4ef52a0dab24d9452cd2aed3e11132.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T07:44:10Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-11-29T07:44:10Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: afce93dc2d5926e66
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u6-reservation-expiry/1de8f7fd3c65264b/1.2b9c0f01d570c63e476108ba1c692a38.review.md=8265cec20df8ac643c7678dd78a0a8ee89043ab9a4face3cdf4a4f5154a3de33; .aidlc-engine/reviews/functional-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.de740f14adb14064670128120e95f90e.review.md=absent; .aidlc-engine/reviews/infrastructure-design/units/u11-settlement-dispute/1de8f7fd3c65264b/1.7766eb1c7bba1d8c214c971bd1fae94e.review.md=absent; .aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/1de8f7fd3c65264b/1.9b28d7a95b83dec298a933cb826d657a.review.md=absent; .aidlc-engine/reviews/code-generation/units/u7-settlement-backfill/f3a060d2ee6be476/1.ac4ef52a0dab24d9452cd2aed3e11132.review.md=a6776ed05bc2b8cfc954538cb27cb206df7704d768c590bf97798fef36400e7f
+
+---
+
+## Review Completed
+**Timestamp**: 2026-11-29T07:44:14Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u7-settlement-backfill
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:d23d8f7987f051a0bb0138f9c652c86f06069517762cc59a663a71e48729c571
+**Artifact Fingerprint**: sha256:d23d8f7987f051a0bb0138f9c652c86f06069517762cc59a663a71e48729c571
+**Request Id**: review:ac4ef52a0dab24d9452cd2aed3e11132
+**Request Source Fingerprint**: faf1216ef411b4b3992b07fa3827bbf5dcbae8734f07172286e7525e18647ac9
+**Source Fingerprint**: faf1216ef411b4b3992b07fa3827bbf5dcbae8734f07172286e7525e18647ac9
+**Source Listing**: sha256:f1472b2bd39ab1bfb41b9519e77d1326a2937ed943f5c592dd137a43e8d55be6
+**Unit Source Fingerprint**: sha256:83e7aab60d8e40b4e5a774dcad71c48a35030a40e891f9c14145a0531149041d
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u7-settlement-backfill/f3a060d2ee6be476/1.json
+**Review Record Digest**: sha256:fc2f64a44fdd9b11373bc26bf40a9d9ea699ee297ba43a1ebe9ea3b25c9c6a2c
+**Testing Contract**: sha256:66787a58114c62b511e9c2dbcb406550f7e2b1015922959e7cc7e93e3abdde1e
+
+---
+
+## Unit Started
+**Timestamp**: 2026-11-29T07:44:45Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u7-settlement-backfill
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-11-29T07:44:46Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u7-settlement-backfill
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-29T07:44:54Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: rules-arriving
+**Tool**: Bash
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-29T07:45:49Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: rules-arriving
+**Tool**: Bash
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-11-29T07:45:59Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: rules-arriving
+**Tool**: Bash
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-11-29T07:51:09Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u7-settlement-backfill
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Verification Id**: 4d7f6e7e-3738-45e6-8253-ce0fba2cc65c
+**Fingerprint**: sha256:390ea02b6c4881dd4176691eda943eb485dd33377ef92f14a79381dbd6fce5ad
+**Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+
+---
+
+## Host Turn
+**Timestamp**: 2026-11-29T07:51:12Z
+**Event**: HOST_TURN
+**Session**: bf1779b0-a0f1-4dba-8e8b-2b4a6083af1a
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-11-29T07:51:17Z
+**Event**: GATE_APPROVED
+**Unit**: u7-settlement-backfill
+**Stage**: code-generation
+**Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Stages**: functional-design, nfr-requirements, nfr-design, infrastructure-design, code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:390ea02b6c4881dd4176691eda943eb485dd33377ef92f14a79381dbd6fce5ad
+**Run floor**: GATE_REJECTED:2026-11-29T07:07:45Z#1
+**Run floors**: {"functional-design":"GATE_REJECTED:2026-11-29T07:07:45Z#1","nfr-requirements":"GATE_REJECTED:2026-11-29T07:07:45Z#1","nfr-design":"GATE_REJECTED:2026-11-29T07:07:45Z#1","infrastructure-design":"GATE_REJECTED:2026-11-29T07:07:45Z#1","code-generation":"GATE_REJECTED:2026-11-29T07:07:45Z#1"}
+**Verification Command SHA-256**: 724a626ac8ced85e6ca8bda57e45670a8c47c13dff9aee9424b1504faaf5be78
+**Verification Id**: 4d7f6e7e-3738-45e6-8253-ce0fba2cc65c
+**Approved Evidence**: {"functional-design":["sha256:efe3068e09f4ac722c15129fb838f78e8a9942c796f3462261d1a2d068406a34",null],"nfr-requirements":["sha256:6abd2b5b5090a243ff5f3ed859ad1adc298e33ca97ad72e8907efab213ecc14c",null],"nfr-design":["sha256:a853da3fdca76f0c115345b5a59dc79a6ca9347f4583001887303c5a378659ec",null],"infrastructure-design":["sha256:5902297047a432c61ebcfe728ee49e33c4ac87cd6c2bc6e71b6d048862c24025",null],"code-generation":["sha256:d23d8f7987f051a0bb0138f9c652c86f06069517762cc59a663a71e48729c571","sha256:83e7aab60d8e40b4e5a774dcad71c48a35030a40e891f9c14145a0531149041d",{"\u0000scripts/e2e/run-e2e.sh":"100755 a0f528db3457748ec01679237f76ce074142db6706202257bf4eed5760c39893","\u0000settlement-service/pyproject.toml":"100644 4739799bded17491cdb609e190f5f54b67351b23fa67312529bc482c2e04de82","\u0000settlement-service/src/settlement/source_ingestion/handlers.py":"100644 187d7a50d89782dad1fa54d53c3b66cc43b7aaf14e657b94d08baa74b47d678d","\u0000settlement-service/src/settlement/source_ingestion/source.py":"100644 81dfe7a23e910fcf962ad508c6fc8456c1ded9ec4395f12984e3d904f1bd5615","\u0000settlement-service/tests/backfill_e2e/__init__.py":"100644 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","\u0000settlement-service/tests/backfill_e2e/conftest.py":"100644 aa3e06df33bad4a509a2568971f7c5fa8411c7e8c174f1f5f6b1676902240683","\u0000settlement-service/tests/backfill_e2e/test_backfill.py":"100644 95073fa421614f0101b217a1480eab4ac87657d1821027c9e038e8d38f07efaa","\u0000settlement-service/tests/db/source_ingestion/test_handlers.py":"100644 4bfdaaf8b5173a3eb58132f0455b22933c65ca24f17cf2f14327b9e42e9a5f9f","\u0000settlement-service/tests/db/source_ingestion/test_reconciliation.py":"100644 b2c297fbc336f3b9730e374f57ab249f3397a78fe5a7d8b367f19602f9a9848c","\u0000yeogi-batch/README.md":"100644 12cc40368540b459859c8f74e25c8156eddd890f667c0611d1641c33d84c6bae","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/AttributionSource.java":"100644 8808d7e32313e0eabd1b6283488d55c8a1ccfec2e96eb4dce135f4652d4cae99","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillIssue.java":"100644 e19f1dbfafb9347668f3e400f38f6ee4d2417da954a9a334eb4a99275b2376d9","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillOutcome.java":"100644 ac81eae037c37b6a1893814b7443affae9cdfee92035b2b08194db0ced146287","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java":"100644 ca10b0e742faec64888823375b47d4757d1ada6ce3911734e38031ddb86a52c9","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillSource.java":"100644 ef217452d3dbc554ed48d9ac794fc4cc9319f13b3cec1ddfb29d79b42f9a2ee4","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillTargetQuery.java":"100644 376250c6c0cb84e50505defa9b3ec3b9dd48a9e89d3a97945f57857ea95c3aee","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillWindow.java":"100644 5ee3760c0ac62bc17d37ab0ca0e1694c2780ae1cea7e998f1079771c12b23cf7","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/ReservationBackfill.java":"100644 5ffcc2d97187cc07edd183c05236ea36d30665e4fb727e45e8a8c7596452f94d","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobConfig.java":"100644 6849968543a2c68218118b41d956a747861cc991ee302352a7542ee3d9ef6b55","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillProperties.java":"100644 7a25ad64d6a2647f89e1fe7080fc27c8d1042c6333bbeba82c6cf7f3135e795d","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillRunner.java":"100644 89405ea8741ca3c81dd121e7f5f0c9f9ad821df9b740d881616003317155a922","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillTasklet.java":"100644 f3af21e91456294aa63c166ff95113a012e8458829a92766e19ad0ff0f61aea4","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfilledPayload.java":"100644 a5b29653347d4bdbb0c5056099f5cfaec9c17b3b0807a275bb9a842fa86151ce","\u0000yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationExpireTasklet.java":"100644 1c95b75d0c1aad7d29aac70c30e499fab9aa5737fa2680fa0750d32fb1de2d1c","\u0000yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/BackfillFixture.java":"100644 b848417cc2c4193c12e88d355e20cb269864f4969ddab39b6eced3dd0b4e4964","\u0000yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/BackfillRestorerTest.java":"100644 11ce09b98a50c6e1e4152ad105baf02e1b2f808482645f0e86de8ae3557ba779","\u0000yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillConcurrencyTest.java":"100644 87416287ac43ad855f196323221ac824d004043967b1b313497e845fb74345da","\u0000yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillE2eProducerTest.java":"100644 1caba8bf2b0d3ccc37eb2066603824497d48abc6f5ba382cc1824d70d8f8ea7b","\u0000yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillEnabledTest.java":"100644 fa3007cdeec2112474a0e0e9bcf281db0a5de1cf66e96cb7a0804d79e8115bae","\u0000yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillFailureTest.java":"100644 922d43de84eebf6d227c4f4399714ebc24be635eefdb9eea2c078ccd9d73c0ec","\u0000yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillFlowTest.java":"100644 8fe4b01eecded476f5cc5812d0a1d3ccb00d6391bf0469d5bee8e37f11dcc7d8","\u0000yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobTest.java":"100644 55101a317731a99c45e8bd48c40b8ceba51e3415e27f98cda0254c059d01efaf","\u0000yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillPerformanceTest.java":"100644 f38bc58fbb4ebf9e8466d67c4c02fae6c34416c0c6f58ddcc3be3f3b29ec3dfe","\u0000yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillRunbookTest.java":"100644 38c09124b73a58c436bc6421a7a7f6cd1bece0857f5e06ceb67a11eb29c30b96"}]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:56beadc8617c4ea795a2bf02110721c281354fe133135e3d0db9c7f026184465","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:fc2f64a44fdd9b11373bc26bf40a9d9ea699ee297ba43a1ebe9ea3b25c9c6a2c"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:81a1d891f2b8adc3d78239b46fe492383eb1531f8f03682c4a5295a31b6e8255","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:fc2f64a44fdd9b11373bc26bf40a9d9ea699ee297ba43a1ebe9ea3b25c9c6a2c"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:a548f7a29db31aef806f035428a6a72a5a6ff1a52ef7f437999813c8267f92d2","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:fc2f64a44fdd9b11373bc26bf40a9d9ea699ee297ba43a1ebe9ea3b25c9c6a2c"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:a00ce2a17de1f76edbcae34c8a6a360ff17bdb39384db1c4ad28189b35f094de","status":"Approved autonomously","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:af3ebafcf80947a570fbbd30264a4845327bb4db48d67fea7de51e956c2388ce","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:d80699f48afa5ba86bae6de4b1696b072e900012b98fdf0ea8406e39419a7a83","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:bffd7fd3697082e8a49cd443de8c9acab5ac74daf26a9f95164517e48970298d","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:7a891ebb96b450d4d5460c6a8cdecfe9fc4e13f62a85918e0900ab3891b23d80","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-06","fingerprint":"sha256:a08c6c24fc68e41c8664d29d6fec45eb45eecce00b9e02e89d3c6ba6595185e2","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-07","fingerprint":"sha256:7308819697178d195fd6d62e8c7fbdd3b85baad3e49bca21e1d38b9ca81098c6","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-08","fingerprint":"sha256:c44940276c2fc8a336f48d03cecee722b73a0bd10a635a08860fb88b51eb7e84","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-09","fingerprint":"sha256:e77e0ea7d4f8e5f2c5974a054ad83ad609adfc29510fb089c11ec120c2c92582","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-10","fingerprint":"sha256:6b0bb550ebe39c57d5245e2d677dbacf1002940737bcd81dfd81d294f71b51de","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/functional-design/functional-spec.md","id":"R-11","fingerprint":"sha256:efea05ea4604f60f7633ce94ec898095eca33d439b64ad0af1372eeb683c493e","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:4a08088d2bd357e9c6308b81a4894e745500242a3257c9a07c65991b2a2bb9d1"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md","id":"R-01","fingerprint":"sha256:f80748f4f8e2c2f204b37443c0e4928c0f0f7c189b3e2ab05be87bcc06ec7c89","status":"Approved autonomously","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:055fa8bf70444860f25d4176ae7a9532ec1c018915a7a0dad85fe629e4d586b8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md","id":"R-02","fingerprint":"sha256:cec46da5432f3b0c9258b681f86b5121aafde6bc1664781cea415c0e3f1deb1f","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:055fa8bf70444860f25d4176ae7a9532ec1c018915a7a0dad85fe629e4d586b8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md","id":"R-03","fingerprint":"sha256:a7c57437bfdb522f0f1542331f87b1be581fc56ad95d241333bd4991763ea036","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:055fa8bf70444860f25d4176ae7a9532ec1c018915a7a0dad85fe629e4d586b8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md","id":"R-04","fingerprint":"sha256:590963569f96bf507785110daf76582e039bbe07b60cbc22e1447770b30f13c3","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:055fa8bf70444860f25d4176ae7a9532ec1c018915a7a0dad85fe629e4d586b8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md","id":"R-05","fingerprint":"sha256:3e721e66f92826dd5bde1c867e74680adc776449d99e9bacf92732913c09235b","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:055fa8bf70444860f25d4176ae7a9532ec1c018915a7a0dad85fe629e4d586b8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md","id":"R-06","fingerprint":"sha256:6d046dc7a20695534fb9dc97bef6d606f58dbf7017adc13faa0008cf49f948a7","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:055fa8bf70444860f25d4176ae7a9532ec1c018915a7a0dad85fe629e4d586b8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md","id":"R-07","fingerprint":"sha256:b3469fdaf93eb43c13b7a6fd34bb93fd8f0ab6f4ddcaf1d324141d59d4c66f44","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:055fa8bf70444860f25d4176ae7a9532ec1c018915a7a0dad85fe629e4d586b8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/infrastructure-design/cicd-pipeline.md","id":"R-08","fingerprint":"sha256:9be4da73af8161c04c4c411fdde3421658834e2bdc5ede27be1312ddd7ef8074","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/infrastructure-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:055fa8bf70444860f25d4176ae7a9532ec1c018915a7a0dad85fe629e4d586b8"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-01","fingerprint":"sha256:efe59414dd92005b3d31a25460ad57fa933cdff182f2e2af3e89fd7f94177451","status":"Approved autonomously","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-02","fingerprint":"sha256:e7553724594583bf83edc9ea976b63fbbeabc47927334117c97f345c6e477e29","status":"Approved autonomously","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-03","fingerprint":"sha256:6ea6eeb13a06c20f2495691eb8d84c34fae8567887c20a6f94ed7173ca3c2026","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-04","fingerprint":"sha256:10f868d6d6e3a6ae4aa1dcaab21b898f08c6f67c624ce2e0a02645157ece38eb","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-05","fingerprint":"sha256:8d89118797528d4e42d8fa5bac904323859a3e8127f41c2112603121c82566d6","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-06","fingerprint":"sha256:ed5668466fbcc3f3450f63b65932b4c22b20617b2925b1e368585b812ad832df","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-07","fingerprint":"sha256:e761aaa478ccdb608f8c4dc3c718b3922c82f49b46e15b8866b7d7bd0c89c7bd","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-08","fingerprint":"sha256:da95ed653245f46a7df87c3163ce25087183383736afc5c45868f9c7f1d5c58b","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-09","fingerprint":"sha256:ecc7f069b34b7ee0bace698535e5b96e76234a2a7d4d4a55d730578e726891a9","status":"Approved autonomously","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-10","fingerprint":"sha256:7e9b28a25046837ae935e71fcd6eb2bc5b6ba43ea750fcda4d87612754f9f2e5","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-11","fingerprint":"sha256:0a05795ece9c8f8323b26d9b6c9d1fa6e559e74edba507ae1a7ff70c8a0988b6","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-12","fingerprint":"sha256:1bd1a26a697885e46681cf56ac98eac399486b413d2ed88b9a7be01975314b1b","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-design/security-design.md","id":"R-13","fingerprint":"sha256:f23b9743a3ae8201b2680a809831a00c873000a1d3473cfc8809bda3a28b33cc","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-design/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:eda63f3855dc1bc43eb76f1ea0f49ca308560f2aeeb36f6aa0c18b78f13fe687"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md","id":"R-01","fingerprint":"sha256:9271afc7592ea31f6935d489b9d78d426833e0e78d336d40eb2c635c2d7d6310","status":"Approved autonomously","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md","id":"R-02","fingerprint":"sha256:416f21be4826003118442a936607a5cf611af24c3cb19ba46a0762a3c5f508bd","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md","id":"R-03","fingerprint":"sha256:ba9ffd9e8457c5f4c03904127c41a23830fffb0d670145c14f9a70de73f27684","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md","id":"R-04","fingerprint":"sha256:45d855912a62ae301503bdc0c607a5e640394f941f848c397782e88c554273f1","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md","id":"R-05","fingerprint":"sha256:2ed1144cc903362309eb7815ec7460f653c53aebaf563cc5f00eb00f67d98c77","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md","id":"R-06","fingerprint":"sha256:5076c34ec1fd2bcb888cc851cc4f652d417a9768535abbc5c6f6789459e8d648","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md","id":"R-07","fingerprint":"sha256:a2570925bb979f8ee588e446648a5948924236326c6e8219b52758908375a64a","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md","id":"R-08","fingerprint":"sha256:a78b19945fa25d3ceb7f7919c77dd8db590cb47e855a559296d040fb0c061395","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md","id":"R-09","fingerprint":"sha256:7bb601a4e90a5af512c221e9f52edce3fd382ab69eb93453270edae6783fbcdb","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd"}},{"artifact":"aidlc/spaces/default/intents/261127-host-settlement-spec/construction/u7-settlement-backfill/nfr-requirements/security-requirements.md","id":"R-10","fingerprint":"sha256:a285fb2fc1ff25fafe85c1e027e30fa58303fd1ee342e75307feb9f36dc4524a","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u7-settlement-backfill/f3a060d2ee6be476/1.json","digest":"sha256:435ec272a7f983440ab72dce92cb2c0db81cfcb99e35a19425b86e94d4d85fbd"}}]}
+
+---
+
+## Workflow Parked
+**Timestamp**: 2026-11-29T07:51:47Z
+**Event**: WORKFLOW_PARKED
+**Stage**: functional-design
+**Person Reply**: 1
+**Message Id**: b1897220
+
+---

@@ -1,0 +1,109 @@
+{
+  "stage": "code-generation",
+  "unit": "u7-settlement-backfill",
+  "version": 1,
+  "writes": [
+    {
+      "path": "scripts/e2e/run-e2e.sh"
+    },
+    {
+      "path": "settlement-service/pyproject.toml"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/handlers.py"
+    },
+    {
+      "path": "settlement-service/src/settlement/source_ingestion/source.py"
+    },
+    {
+      "path": "settlement-service/tests/backfill_e2e/__init__.py"
+    },
+    {
+      "path": "settlement-service/tests/backfill_e2e/conftest.py"
+    },
+    {
+      "path": "settlement-service/tests/backfill_e2e/test_backfill.py"
+    },
+    {
+      "path": "settlement-service/tests/db/source_ingestion/test_handlers.py"
+    },
+    {
+      "path": "settlement-service/tests/db/source_ingestion/test_reconciliation.py"
+    },
+    {
+      "path": "yeogi-batch/README.md"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/AttributionSource.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillIssue.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillOutcome.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillSource.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillTargetQuery.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillWindow.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/ReservationBackfill.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobConfig.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillProperties.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillRunner.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillTasklet.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfilledPayload.java"
+    },
+    {
+      "path": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/reservation/ReservationExpireTasklet.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/BackfillFixture.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/BackfillRestorerTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillConcurrencyTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillE2eProducerTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillEnabledTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillFailureTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillFlowTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillPerformanceTest.java"
+    },
+    {
+      "path": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillRunbookTest.java"
+    }
+  ]
+}
