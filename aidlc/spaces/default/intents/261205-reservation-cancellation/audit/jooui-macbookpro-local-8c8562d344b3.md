@@ -8959,3 +8959,73 @@
 **Answer Mode**: file (reused from intent-capture)
 
 ---
+
+## Memory Empty
+**Timestamp**: 2026-12-05T09:37:23Z
+**Event**: MEMORY_EMPTY
+**Stage**: user-stories
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-05T09:37:56Z
+**Event**: DECISION_RECORDED
+**Stage**: refined-mockups
+**Decision**: 화면 없는 API 전용 프로젝트에서 Refined Mockups 단계를 어떻게 할지
+**Options**: 건너뛰기,API 상호작용 명세로 다듬기
+**Question Id**: c1154577
+**Question Type**: stage-question
+**Question Chat**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Question Shows**: sha256:a746b798f0d00ed2e04f9cf332c0b2d1be61e29cab1c73d292b261342649ed8f
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T09:38:26Z
+**Event**: HUMAN_TURN
+**Session**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Origin**: person
+**Source**: picker
+**Picked**: ["건너뛰기"]
+**Message Id**: d9f34348
+**Open Questions**: c1154577
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-05T09:38:26Z
+**Event**: QUESTION_REPLIED
+**Session**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Question**: 화면 없는 API 전용 프로젝트인데, Refined Mockups 단계를 어떻게 할까요?
+**Reply**: 건너뛰기
+**Options**: ["건너뛰기","API 상호작용 명세로 다듬기"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-05T09:38:32Z
+**Event**: QUESTION_ANSWERED
+**Stage**: refined-mockups
+**Details**: 건너뛰기
+**Person Reply**: 건너뛰기
+**Message Id**: d9f34348
+
+---
+
+## Stage Skip
+**Timestamp**: 2026-12-05T09:38:32Z
+**Event**: STAGE_SKIPPED
+**Stage**: refined-mockups
+**Reason**: 화면 없는 API 전용 프로젝트이고, 상호작용 규칙(판정 순서·응답 상태·인증 처리)은 요구사항과 사용자 스토리에 이미 정의되어 있어 사람이 건너뛰기로 결정함
+**Skip Kind**: conditional-runtime
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-05T09:38:33Z
+**Event**: STAGE_STARTED
+**Stage**: domain-design
+**Agent**: aidlc-architect-agent
+**Answer Mode**: file (reused from intent-capture)
+
+---
