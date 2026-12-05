@@ -3306,3 +3306,411 @@
 **Answer Mode**: file (reused from intent-capture)
 
 ---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T07:56:14Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md
+**Context**: ideation > scope-definition > scope-definition-questions.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-05T07:56:23Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a276e1c38abcc0a67
+**Message**: done
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T07:59:13Z
+**Event**: HUMAN_TURN
+**Session**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Origin**: person
+**Source**: typed
+**Message Id**: 7d26dda4
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md","entries":{"Sources":"e32044cff016f1b8","지금까지 정해진 범위 (질문의 배경)":"c73f98b4d72b75a8","Q1":"f4ddc387e14a779d","Q2":"c52e62c1a51fd746","Q3":"fab80c7350b9b120","Q4":"17e5472291a79a1e","Q5":"11eef02331007df1"}}
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T08:00:28Z
+**Event**: HUMAN_TURN
+**Session**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Origin**: person
+**Source**: typed
+**Message Id**: d0fa9093
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md","entries":{"Sources":"e32044cff016f1b8","지금까지 정해진 범위 (질문의 배경)":"c73f98b4d72b75a8","Q1":"f4ddc387e14a779d","Q2":"c52e62c1a51fd746","Q3":"fab80c7350b9b120","Q4":"17e5472291a79a1e","Q5":"11eef02331007df1"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-05T08:00:51Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a7a23e4cb00017d25
+**Message**: done
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T08:01:23Z
+**Event**: HUMAN_TURN
+**Session**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Origin**: person
+**Source**: typed
+**Message Id**: cbe51c43
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md","entries":{"Sources":"e32044cff016f1b8","지금까지 정해진 범위 (질문의 배경)":"c73f98b4d72b75a8","Q1":"f4ddc387e14a779d","Q2":"c52e62c1a51fd746","Q3":"fab80c7350b9b120","Q4":"17e5472291a79a1e","Q5":"11eef02331007df1"}}
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-05T08:01:43Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md
+**Context**: ideation > scope-definition > scope-definition-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-05T08:01:45Z
+**Event**: DECISION_RECORDED
+**Stage**: scope-definition
+**Decision**: Does this all look correct before I generate the artifact?
+**Options**: Looks correct,Request changes
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md
+**Question Id**: c48c3f81
+**Question Type**: summary-confirmation
+**Question Chat**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Question Shows**: sha256:dacd4417075fde7bc36dd98482962880f9c37acb8dc48fc6df4089c4aca1df9f
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T08:02:34Z
+**Event**: HUMAN_TURN
+**Session**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Origin**: person
+**Source**: picker
+**Picked**: ["Looks correct"]
+**Message Id**: 1232cf11
+**Open Questions**: c48c3f81
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md","entries":{"Sources":"e32044cff016f1b8","지금까지 정해진 범위 (질문의 배경)":"c73f98b4d72b75a8","Q1":"f4ddc387e14a779d","Q2":"c52e62c1a51fd746","Q3":"fab80c7350b9b120","Q4":"17e5472291a79a1e","Q5":"11eef02331007df1","Consolidated Summary Confirmation":"48541e0f8dcf711e"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-05T08:02:35Z
+**Event**: QUESTION_REPLIED
+**Session**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Question**: 이 내용으로 산출물을 만들어도 될까요?
+**Reply**: Looks correct
+**Options**: ["Looks correct","Request changes"]
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-05T08:02:39Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md
+**Context**: ideation > scope-definition > scope-definition-questions.md
+
+---
+
+## Summary Confirmation Recorded
+**Timestamp**: 2026-12-05T08:02:41Z
+**Event**: SUMMARY_CONFIRMATION_RECORDED
+**Stage**: scope-definition
+**Details**: Looks correct
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md
+**Questions SHA-256**: 240b00bcc672a3fa8b663a0d3c2349747384ba9a2287722325a0c74dd916716b
+**Hash Scope**: confirmed-content-v2
+**Message Id**: 1232cf11
+**Message Ids**: 7d26dda4,d0fa9093,cbe51c43,1232cf11
+**Person Reply**: Q4 의 기준 차이를 구체적으로 알려줘\n5번도 답변별 차이를 알려줘\ndone\nLooks correct
+**Summary Authorization Id**: dfa884fc554b2200e9f12a470f6adf85e4a2edb6839ecfc215a52bd0be17cde3
+**Git Name**: onerty
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T08:03:17Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md
+**Context**: ideation > scope-definition > scope-document.md
+**Summary Authorization Id**: dfa884fc554b2200e9f12a470f6adf85e4a2edb6839ecfc215a52bd0be17cde3
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-05T08:03:37Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/intent-backlog.md
+**Context**: ideation > scope-definition > intent-backlog.md
+**Summary Authorization Id**: dfa884fc554b2200e9f12a470f6adf85e4a2edb6839ecfc215a52bd0be17cde3
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-05T08:03:44Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/memory.md
+**Context**: ideation > scope-definition > memory.md
+**Summary Authorization Id**: dfa884fc554b2200e9f12a470f6adf85e4a2edb6839ecfc215a52bd0be17cde3
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T08:03:45Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1412d54a
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T08:03:46Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1412d54a
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md
+**Duration ms**: 265
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T08:03:46Z
+**Event**: SENSOR_FIRED
+**Fire id**: e43f88c5
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/intent-backlog.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T08:03:46Z
+**Event**: SENSOR_PASSED
+**Fire id**: e43f88c5
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/intent-backlog.md
+**Duration ms**: 269
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T08:03:46Z
+**Event**: SENSOR_FIRED
+**Fire id**: 2731432d
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T08:03:47Z
+**Event**: SENSOR_PASSED
+**Fire id**: 2731432d
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md
+**Duration ms**: 261
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T08:03:47Z
+**Event**: SENSOR_FIRED
+**Fire id**: dfffbce1
+**Sensor ID**: upstream-coverage
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T08:03:47Z
+**Event**: SENSOR_PASSED
+**Fire id**: dfffbce1
+**Sensor ID**: upstream-coverage
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md
+**Duration ms**: 269
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T08:03:48Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0aacea27
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T08:03:48Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0aacea27
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md
+**Duration ms**: 277
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T08:03:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: 14764aeb
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/intent-backlog.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T08:03:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: 14764aeb
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/intent-backlog.md
+**Duration ms**: 324
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T08:03:49Z
+**Event**: SENSOR_FIRED
+**Fire id**: 2159efdc
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T08:03:49Z
+**Event**: SENSOR_PASSED
+**Fire id**: 2159efdc
+**Sensor ID**: required-sections
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md
+**Duration ms**: 264
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-05T08:03:50Z
+**Event**: SENSOR_FIRED
+**Fire id**: 271099ee
+**Sensor ID**: upstream-coverage
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-05T08:03:50Z
+**Event**: SENSOR_PASSED
+**Fire id**: 271099ee
+**Sensor ID**: upstream-coverage
+**Stage slug**: scope-definition
+**Output path**: aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md
+**Duration ms**: 260
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-05T08:03:50Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: scope-definition
+**Next Stage**: team-formation
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md=passed; required-sections@aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/intent-backlog.md=passed; required-sections@aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md=passed; upstream-coverage@aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-document.md=passed
+**Open Decisions**: 0
+**Question Id**: cfd74c50
+**Question Type**: gate
+**Question Chat**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Question Shows**: sha256:71e8a41fae194914aa0c110524ad5156523ce88289884e9efb6dc0a8d19cfcb6
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-05T08:04:15Z
+**Event**: HUMAN_TURN
+**Session**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: 9fafb33a
+**Open Questions**: cfd74c50
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261205-reservation-cancellation/ideation/scope-definition/scope-definition-questions.md","entries":{"Sources":"e32044cff016f1b8","지금까지 정해진 범위 (질문의 배경)":"c73f98b4d72b75a8","Q1":"f4ddc387e14a779d","Q2":"c52e62c1a51fd746","Q3":"fab80c7350b9b120","Q4":"17e5472291a79a1e","Q5":"11eef02331007df1","Consolidated Summary Confirmation":"48541e0f8dcf711e"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-05T08:04:16Z
+**Event**: QUESTION_REPLIED
+**Session**: 8bc2e726-0f3e-4179-aa6c-3bce91f94f98
+**Question**: Scope Definition 단계가 끝났습니다. 어떻게 진행할까요?
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-05T08:04:21Z
+**Event**: GATE_APPROVED
+**Stage**: scope-definition
+**User Input**: Approve
+**Person Reply**: Approve
+**Message Id**: 9fafb33a
+**Brief Digest**: none
+**Git Name**: onerty
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-05T08:04:21Z
+**Event**: STAGE_COMPLETED
+**Stage**: scope-definition
+**Validation Basis**: {"graphContract":"sha256:f507bca6811bab5a3fbe73663d1debe5d0de707829c0a8a0d3c77b97f91a29c7","inputs":[{"artifact":"constraint-register","contentHash":"sha256:a4c096fde3cb58121ff1119b44b74e547be5e1762ee8e897c17eff64c646c173","instanceCount":1,"presentCount":1,"producer":"feasibility","required":false,"structureHash":"sha256:2ab3aac84e0007381d564a9309122efa5b0c40ec82159874d38150e106625d14"},{"artifact":"feasibility-assessment","contentHash":"sha256:9aa9b3d7f61d23ac5ef2562dbb3ec2f56a5a6efaaa4f4b951c7e0e7234f466f5","instanceCount":1,"presentCount":1,"producer":"feasibility","required":false,"structureHash":"sha256:5834e489a2cb5985dd853fa125477d63d0ddb210934e4a50a1ad9bc23ea1dbc5"},{"artifact":"intent-statement","contentHash":"sha256:488c907df3aff1be328d50e022b5c6f2c03eb15ee023cfdceb8658e9b23cb860","instanceCount":1,"presentCount":1,"producer":"intent-capture","required":true,"structureHash":"sha256:4ae61b3e3e85199ab107688336f08c5671d6685d77bf6a24f105cb8b5f9da085"}],"outputs":[{"artifact":"intent-backlog","contentHash":"sha256:23f7a305b15e28b87d722aee62afd7971fa819e80e04534e3efe3aefae0e62af","instanceCount":1,"presentCount":1,"producer":"scope-definition","required":true,"structureHash":"sha256:104ef0dff674e7d749bec38be7dff91bfff45a02d9eeb8521e835afa6a3e1fcd"},{"artifact":"scope-definition-questions","contentHash":"sha256:919ca08e7c4f17142f378e02d08a133ef0357ba2d73fe368c4e54a886f05a941","instanceCount":1,"presentCount":1,"producer":"scope-definition","required":true,"structureHash":"sha256:04a25754fcc3fb58b5a4c1c6bf3bec814ee1af1cc90f60e7504c798ae734f428"},{"artifact":"scope-document","contentHash":"sha256:b058ce0094d6db00a1c609ebc5d2650409b4b571b6123d920b0391b6f2bdbc76","instanceCount":1,"presentCount":1,"producer":"scope-definition","required":true,"structureHash":"sha256:05a031f304dba0d526dd933925d1f0157a892e7d4f0005a3134c0a00cf544cc6"}],"projectType":"brownfield","schema":3}
+**Details**: Stage Scope Definition approved by gate
+**Tokens In**: 32
+**Tokens Out**: 19633
+**Cache Read**: 3463549
+**Cache Write**: 27099
+**Cost USD**: 1.30
+**By Model**: opus-5-5=1.30
+**By Agent**: main=1.30
+**Tokens By Model**: opus-5-5=32/19.6k/3.5M/27.1k
+**Tokens By Agent**: main=32/19.6k/3.5M/27.1k
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-05T08:04:21Z
+**Event**: STAGE_STARTED
+**Stage**: team-formation
+**Agent**: aidlc-delivery-agent
+**Answer Mode**: file (reused from intent-capture)
+
+---
