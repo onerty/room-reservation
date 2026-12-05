@@ -68,3 +68,4 @@
 
 <!-- Project-specific corrections from human feedback. -->
 <!-- Format: NEVER/ALWAYS [behavior] (learned [date]) -->
+- 코드 분석(Reverse Engineering) 결과에서 이번 작업 범위 밖의 지적(CI, 빌드 환경, 작업과 무관한 보안·기술 부채)은 지우지 말고 code-quality-assessment.md의 별도 절로 모아 두고, 요약에는 작업 관련 핵심을 먼저 둔다 (learned 2026-12-05) <!-- cid:261205-reservation-cancellation:reverse-engineering:4865c0abe981943351d790058a0613afc8fdab57c3f9d48715718653286fdb86 -->
