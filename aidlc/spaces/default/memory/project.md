@@ -58,6 +58,12 @@
 <!-- Format: - NEVER [behavior] (affirmed [date]) -->
 <!-- Example: - NEVER throw exceptions across service layer boundaries (affirmed 2026-05-17) -->
 
+- NEVER `main`, `dev`, upstream(`f-lab-edu/room-reservation`)에 직접 push하거나 병합하는 일 — 이 브랜치들로 가는 변경은 사람이 따로 결정한다. (affirmed 2026-12-05)
+
+- NEVER AI가 PR을 병합하는 일 — PR 승인과 병합은 사람이 직접 한다. (affirmed 2026-12-05)
+
+- NEVER 앞 백로그 항목의 PR이 통합 브랜치에 병합되기 전에 다음 백로그 항목을 시작하는 일. (affirmed 2026-12-05)
+
 ## Mandated
 
 <!-- Populated by practices-discovery affirmation gate. -->
