@@ -2,3 +2,6 @@
 .idea
 build
 .env
+
+bin/
+*.class
