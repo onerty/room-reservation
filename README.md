@@ -1,4 +1,4 @@
-# f-lab-springboot-jpa-project-template
+# 숙박 예약 서비스 
 
 ## 기존 서비스 기능 검증 현황
 

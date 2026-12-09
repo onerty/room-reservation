@@ -227,14 +227,14 @@ rules:
     source: NFR7
     rationale: 늦게 커밋된 결제 사건보다 환불이 먼저 읽힐 수 있습니다(계약 1.1절). 결제 없는 환불은 정산에 쓸 수 없습니다.
   - id: BR5.3
-    statement: 운영 시작 시각 전에 취소된 환불은 초기 반영 합산에 이미 들어갔으므로 반영하지 않고 충돌로 기록합니다.
+    statement: 초기 반영에서 만들어진 원천 거래(BACKFILL, ADMIN)의 환불 중 운영 시작 시각 전에 취소된 것은 합산에 이미 들어갔으므로 반영하지 않고 충돌로 기록합니다.
     category: policy
     applies_to: PaymentRefunded
-    trigger: canceledAt < 운영 시작 시각
-    logic: 운영 시작 시각(설정, UTC)이 있을 때만 적용합니다. CONFLICT(REFUND_BEFORE_OPERATION_START)입니다. 운영 시작 시각이 없으면 이 검사를 하지 않습니다.
+    trigger: 원천 거래의 origin이 EVENT가 아니고 canceledAt < 운영 시작 시각
+    logic: 운영 시작 시각(설정, UTC)이 있을 때만 적용합니다. CONFLICT(REFUND_BEFORE_OPERATION_START)입니다. 운영 시작 시각이 없거나 원천 거래의 origin이 EVENT이면 이 검사를 하지 않습니다.
     violation: 충돌로 격리
     source: FR22.1
-    rationale: 계약 1.3절. 운영 시작 시각은 B7 직전에 사람이 정합니다. 그 전에는 초기 반영이 없어 중복 차감도 생길 수 없습니다.
+    rationale: 계약 1.3절. 운영 시작 시각은 B7 직전에 사람이 정합니다. 그 전에는 초기 반영이 없어 중복 차감도 생길 수 없습니다. EVENT 거래에는 합산 환불이 없으므로 검사하면 환불이 빠져 과다 지급될 수 있습니다(U7 BR6.2, 사람 결정 Q2 A).
   - id: BR5.4
     statement: 반영하면 누적 환불이 결제 금액을 넘는 환불은 반영하지 않고 충돌로 기록합니다.
     category: validation
@@ -337,7 +337,7 @@ rules:
       - 원천 쪽: 기존 스키마의 확정 결제 수(status가 COMPLETED 또는 CANCELED이고 paid_at이 있는 결제, paid_at 기준), 환불 기록 수(payment_cancel, canceled_at 기준), 미결제 만료 수(cancel_type=UNPAID_EXPIRED, updated_at 기준)
       - 정산 쪽: 사건 occurredAt 기준의 원천 거래(EVENT) 수, 원천 환불 수, 만료 기록 수
       원천 쪽은 운영 시작 시각이 있으면 그 이후만 셉니다.
-      초기 반영은 원천 거래(BACKFILL) 수 + 귀속 확인 건 수입니다. 원천 쪽 대상 수는 운영 시작 시각이 있을 때만 계산합니다.
+      초기 반영은 원천 거래(BACKFILL) 수 + 귀속 확인 건 수입니다. 원천 쪽 대상 수는 운영 시작 시각이 있을 때만 계산하고, 결제 완료 사건(PAYMENT_COMPLETED)이 있는 결제는 뺍니다(U7 BR6.1).
       확인 대기는 OPEN 귀속 확인 건 수입니다.
       미처리는 PENDING 빈틈, EXPIRED 빈틈, OPEN 격리(MALFORMED·CONFLICT·HELD 각각) 수입니다.
       불일치 목록은 원천 쪽과 정산 쪽이 다른 (날짜, 유형)입니다.

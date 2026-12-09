@@ -275,7 +275,8 @@ def _payment_refunded(ctx: Context, row: OutboxRow, event: events.PaymentRefunde
     if transaction.reservation_id != event.reservationId:
         return _conflict("RESERVATION_MISMATCH", event.reservationId)
     started = ctx.settings.operation_started_at
-    if started is not None and event.canceledAt < started:
+    # 초기 반영에서 만들어진 거래(BACKFILL, ADMIN)만 운영 시작 전 환불이 합산에 들어 있습니다(U7 BR6.2).
+    if started is not None and transaction.origin != "EVENT" and event.canceledAt < started:
         return _conflict("REFUND_BEFORE_OPERATION_START", event.reservationId)
     if refunded_total(session, transaction) + event.refundAmount > transaction.amount:
         return _conflict("REFUND_EXCEEDS_PAYMENT", event.reservationId)

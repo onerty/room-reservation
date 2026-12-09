@@ -199,6 +199,40 @@ def test_backfill_and_review_categories(
     assert result["categories"]["needsReview"] == {"source": 1, "settlement": 1}
 
 
+def test_backfill_source_excludes_payments_with_a_payment_completed_event(
+    session_factory, source_writer, source_schema, settings, outbox, run, rate
+) -> None:
+    # U7 BR6.1: 결제 완료 사건이 있는 결제만 빠지고, 환불·상태 변경 사건만 있거나 다른 집계의 같은 ID면 남습니다.
+    from dataclasses import replace
+
+    started = replace(settings, operation_started_at=AT_MIDNIGHT)
+    source_rows(
+        source_writer,
+        source_schema,
+        "INSERT INTO {s}.`reservation` (id, check_out, status) VALUES "
+        "(401, '2026-12-10', 'RESERVED'), (402, '2026-12-10', 'RESERVED'), (403, '2026-12-10', 'RESERVED')",
+    )
+    source_rows(
+        source_writer,
+        source_schema,
+        "INSERT INTO {s}.`payment` (id, amount, paid_at, status, reservation_id) VALUES "
+        "(901, 1, '2026-11-30 00:00:00', 'COMPLETED', 401), (902, 1, '2026-11-30 00:00:00', 'CANCELED', 402), "
+        "(903, 1, '2026-11-30 00:00:00', 'COMPLETED', 403)",
+    )
+    outbox(
+        "PAYMENT_COMPLETED", payment_completed(401, 901), aggregate_type="PAYMENT", aggregate_id=901
+    )
+    outbox(
+        "PAYMENT_REFUNDED",
+        payment_refunded(402, 902),
+        aggregate_type="PAYMENT",
+        aggregate_id=902,
+    )
+    outbox("RESERVATION_STATUS_CHANGED", status_changed(903), aggregate_id=903)
+    with session_factory() as session:
+        assert reconcile(session, started)["categories"]["backfill"]["source"] == 2
+
+
 def test_queries_for_statement_side(session_factory, outbox, run, rate) -> None:
     outbox("PAYMENT_COMPLETED", payment_completed())  # 숙소 11·호스트 21·체크아웃 2026-12-10
     outbox("PAYMENT_REFUNDED", payment_refunded(refundAmount=30000))

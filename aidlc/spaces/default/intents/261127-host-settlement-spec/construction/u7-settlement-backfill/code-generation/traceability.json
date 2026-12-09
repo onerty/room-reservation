@@ -1,0 +1,278 @@
+{
+  "stage": "code-generation",
+  "unit": "u7-settlement-backfill",
+  "upstream_ids": [
+    "FR23.2",
+    "NFR8.23",
+    "NFR8.24",
+    "NFR7.76",
+    "NFR7.77",
+    "NFR7.78",
+    "NFR7.79",
+    "NFR5.8",
+    "NFR3.26",
+    "NFR3.27",
+    "NFR3.28",
+    "NFR3.29",
+    "NFR7.80",
+    "NFR7.81",
+    "NFR7.82",
+    "NFR7.83",
+    "NFR7.84",
+    "NFR7.85",
+    "NFR7.86",
+    "NFR7.87",
+    "NFR7.88",
+    "NFR7.89",
+    "NFR8.25",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR3.4",
+    "BR3.5",
+    "BR4.1",
+    "BR4.2",
+    "BR5.1",
+    "BR5.2",
+    "BR6.1",
+    "BR6.2",
+    "NFR7.90",
+    "NFR7.91",
+    "NFR7.92",
+    "NFR7.93"
+  ],
+  "coverage": [
+    {
+      "id": "FR23.2",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/ReservationBackfill.java"
+    },
+    {
+      "id": "NFR8.23",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillPerformanceTest.java"
+    },
+    {
+      "id": "NFR8.24",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillConcurrencyTest.java"
+    },
+    {
+      "id": "NFR7.76",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillProperties.java"
+    },
+    {
+      "id": "NFR7.77",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillRunner.java"
+    },
+    {
+      "id": "NFR7.78",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobTest.java"
+    },
+    {
+      "id": "NFR7.79",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/BackfillRestorerTest.java"
+    },
+    {
+      "id": "NFR5.8",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillFlowTest.java"
+    },
+    {
+      "id": "NFR3.26",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillConcurrencyTest.java"
+    },
+    {
+      "id": "NFR3.27",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillConcurrencyTest.java"
+    },
+    {
+      "id": "NFR3.28",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobTest.java"
+    },
+    {
+      "id": "NFR3.29",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobTest.java"
+    },
+    {
+      "id": "NFR7.80",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobTest.java"
+    },
+    {
+      "id": "NFR7.81",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/BackfillRestorerTest.java"
+    },
+    {
+      "id": "NFR7.82",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillFlowTest.java"
+    },
+    {
+      "id": "NFR7.83",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobTest.java"
+    },
+    {
+      "id": "NFR7.84",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillFailureTest.java"
+    },
+    {
+      "id": "NFR7.85",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillFlowTest.java"
+    },
+    {
+      "id": "NFR7.86",
+      "status": "OK",
+      "target": "settlement-service/tests/db/source_ingestion/test_handlers.py"
+    },
+    {
+      "id": "NFR7.87",
+      "status": "OK",
+      "target": "settlement-service/tests/db/source_ingestion/test_reconciliation.py"
+    },
+    {
+      "id": "NFR7.88",
+      "status": "OK",
+      "target": "scripts/e2e/run-e2e.sh"
+    },
+    {
+      "id": "NFR7.89",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/BackfillRestorerTest.java"
+    },
+    {
+      "id": "NFR8.25",
+      "status": "OK",
+      "target": "scripts/e2e/run-e2e.sh"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillTasklet.java"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillTargetQuery.java"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/ReservationBackfill.java"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/ReservationBackfill.java"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java"
+    },
+    {
+      "id": "BR3.4",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java"
+    },
+    {
+      "id": "BR3.5",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/ReservationBackfill.java"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/BackfillRestorer.java"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillTasklet.java"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "yeogi-batch/src/main/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobConfig.java"
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "settlement-service/src/settlement/source_ingestion/source.py"
+    },
+    {
+      "id": "BR6.2",
+      "status": "OK",
+      "target": "settlement-service/src/settlement/source_ingestion/handlers.py"
+    },
+    {
+      "id": "NFR7.90",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobTest.java"
+    },
+    {
+      "id": "NFR7.91",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobTest.java"
+    },
+    {
+      "id": "NFR7.92",
+      "status": "OK",
+      "target": "yeogi-batch/src/test/java/com/onerty/yeogi/batch/backfill/SettlementBackfillJobTest.java"
+    },
+    {
+      "id": "NFR7.93",
+      "status": "OK",
+      "target": "yeogi-batch/README.md"
+    }
+  ]
+}

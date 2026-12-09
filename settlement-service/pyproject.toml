@@ -45,6 +45,7 @@ max-line-length = 120
 # U9 DB·끝단 간 시험은 시험이 만든 격리 스키마 이름과 고정 표 이름으로 SQL을 만듭니다(값은 바인드 변수).
 "tests/db/**" = ["S101", "S105", "S106", "S311", "S608"]
 "tests/e2e/**" = ["S101", "S608"]
+"tests/backfill_e2e/**" = ["S101", "S608"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

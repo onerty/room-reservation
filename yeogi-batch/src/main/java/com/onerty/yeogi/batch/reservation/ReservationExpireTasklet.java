@@ -108,7 +108,7 @@ public class ReservationExpireTasklet implements Tasklet {
     }
 
     /** {@code failedIds=1,2,3 (total=N)}. 길이 제한을 넘으면 앞부분과 전체 수만 남깁니다. */
-    static String failedIds(List<Long> failed) {
+    public static String failedIds(List<Long> failed) {
         String suffix = " (total=" + failed.size() + ")";
         StringBuilder ids = new StringBuilder("failedIds=");
         for (int i = 0; i < failed.size(); i++) {
@@ -123,7 +123,7 @@ public class ReservationExpireTasklet implements Tasklet {
     }
 
     /** 오류 분류(로그용). 메시지에는 SQL 값이 섞일 수 있어 클래스 이름만 씁니다(NFR7.61). */
-    static String classify(Throwable error) {
+    public static String classify(Throwable error) {
         if (LockFailures.isLockFailure(error)) {
             return "lock_timeout";
         }

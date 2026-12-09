@@ -54,7 +54,10 @@ STATEMENTS: dict[str, str] = {
     "source_backfill_targets": (
         "SELECT COUNT(*) FROM {s}.`reservation` r JOIN {s}.`payment` p ON p.reservation_id = r.id "
         "WHERE p.status IN ('COMPLETED', 'CANCELED') AND p.paid_at IS NOT NULL "
-        "AND p.paid_at < :started_at AND r.check_out >= :first_day"
+        "AND p.paid_at < :started_at AND r.check_out >= :first_day "
+        # 결제 완료 사건이 있는 결제는 평상시 경로로 들어오므로 초기 반영 대상이 아닙니다(U7 BR6.1).
+        "AND NOT EXISTS (SELECT 1 FROM {s}.`settlement_event` e WHERE e.aggregate_type = 'PAYMENT' "
+        "AND e.aggregate_id = p.id AND e.event_type = 'PAYMENT_COMPLETED')"
     ),
 }
 

@@ -1,0 +1,164 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u7-settlement-backfill",
+  "upstream_ids": [
+    "NFR8.23",
+    "NFR8.24",
+    "NFR7.76",
+    "NFR7.77",
+    "NFR3.26",
+    "NFR3.28",
+    "NFR7.80",
+    "NFR7.89",
+    "NFR7.78",
+    "NFR7.79",
+    "NFR5.8",
+    "NFR3.27",
+    "NFR3.29",
+    "NFR7.83",
+    "NFR7.84",
+    "NFR7.81",
+    "NFR7.85",
+    "NFR7.82",
+    "NFR7.86",
+    "NFR7.87",
+    "NFR7.88",
+    "NFR8.25",
+    "NFR7.93",
+    "NFR7.90",
+    "NFR7.91",
+    "NFR7.92"
+  ],
+  "coverage": [
+    {
+      "id": "NFR8.23",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 SettlementBackfillPerformanceTest"
+    },
+    {
+      "id": "NFR8.24",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 SettlementBackfillConcurrencyTest"
+    },
+    {
+      "id": "NFR7.76",
+      "status": "OK",
+      "target": "infrastructure-specification 1절, 4절"
+    },
+    {
+      "id": "NFR7.77",
+      "status": "OK",
+      "target": "infrastructure-specification 2절, 3절"
+    },
+    {
+      "id": "NFR3.26",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 SettlementBackfillConcurrencyTest"
+    },
+    {
+      "id": "NFR3.28",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 SettlementBackfillJobTest"
+    },
+    {
+      "id": "NFR7.78",
+      "status": "OK",
+      "target": "monitoring-design 로그 제한"
+    },
+    {
+      "id": "NFR7.79",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 BackfillRestorerTest"
+    },
+    {
+      "id": "NFR5.8",
+      "status": "OK",
+      "target": "infrastructure-specification 1절"
+    },
+    {
+      "id": "NFR3.27",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 SettlementBackfillConcurrencyTest"
+    },
+    {
+      "id": "NFR3.29",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 SettlementBackfillFlowTest"
+    },
+    {
+      "id": "NFR7.83",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 SettlementBackfillFailureTest"
+    },
+    {
+      "id": "NFR7.84",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 SettlementBackfillFailureTest"
+    },
+    {
+      "id": "NFR7.81",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 BackfillRestorerTest"
+    },
+    {
+      "id": "NFR7.85",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 SettlementBackfillFlowTest"
+    },
+    {
+      "id": "NFR7.82",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 SettlementBackfillFlowTest"
+    },
+    {
+      "id": "NFR7.86",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 test_handlers.py"
+    },
+    {
+      "id": "NFR7.87",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 test_reconciliation.py"
+    },
+    {
+      "id": "NFR7.88",
+      "status": "OK",
+      "target": "cicd-pipeline 2절"
+    },
+    {
+      "id": "NFR8.25",
+      "status": "OK",
+      "target": "cicd-pipeline 3절"
+    },
+    {
+      "id": "NFR7.89",
+      "status": "OK",
+      "target": "cicd-pipeline 1절 BackfillRestorerTest, 2절"
+    },
+    {
+      "id": "NFR7.80",
+      "status": "OK",
+      "target": "infrastructure-specification 2절 실행 전제"
+    },
+    {
+      "id": "NFR7.90",
+      "status": "OK",
+      "target": "monitoring-design 실행 직후 확인"
+    },
+    {
+      "id": "NFR7.91",
+      "status": "OK",
+      "target": "monitoring-design Metrics"
+    },
+    {
+      "id": "NFR7.92",
+      "status": "OK",
+      "target": "monitoring-design Metrics, infrastructure-specification 3절"
+    },
+    {
+      "id": "NFR7.93",
+      "status": "OK",
+      "target": "monitoring-design 실행 뒤 대조, cicd-pipeline 1절 README"
+    }
+  ]
+}
