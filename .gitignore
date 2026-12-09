@@ -36,3 +36,5 @@ aidlc/diagnostics/
 # Java compiled output
 bin/
 *.class
+.agents/
+.codex/
